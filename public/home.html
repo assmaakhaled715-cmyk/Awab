@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
-  <meta name="description" content="أوّاب.. طريق العودة إلى الله. مساحة إيمانية للتعلّم والتدبّر والذكر.">
+  <meta name="description" content="أوّاب.. مساحة هادئة للتعلّم والتدبّر والذكر.">
   <title>أوّاب | الصفحة الرئيسية</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 24px;
     }
 
     body {
@@ -58,88 +58,7 @@
       margin-inline: auto;
     }
 
-    /* الشريط العلوي */
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(7, 63, 56, .97);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
-    }
-
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: white;
-      flex-shrink: 0;
-    }
-
-    .brand img {
-      width: 45px;
-      height: 45px;
-      object-fit: contain;
-    }
-
-    .brand-name {
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: .3px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 23px;
-    }
-
-    .nav-links a {
-      color: rgba(255,255,255,.88);
-      font-size: 14px;
-      transition: color .2s;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .nav-account {
-      border: 1px solid rgba(201,164,95,.7);
-      color: #F4DDAF;
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 13px;
-      white-space: nowrap;
-      transition: .2s;
-    }
-
-    .nav-account:hover {
-      background: var(--gold);
-      color: var(--green);
-    }
-
-    .menu-button {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.3);
-      color: white;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 21px;
-    }
-
-    /* مقدمة الصفحة */
+    /* منطقة الترحيب */
 
     .hero {
       padding: 76px 0 82px;
@@ -187,17 +106,10 @@
       max-width: 610px;
     }
 
-    .eyebrow {
-      color: #E4C98F;
-      font-size: 14px;
-      margin-bottom: 14px;
-      letter-spacing: .5px;
-    }
-
     .hero h1 {
       font-size: clamp(32px, 5vw, 53px);
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 17px;
       font-weight: 700;
     }
 
@@ -206,7 +118,7 @@
     }
 
     .hero-copy p {
-      color: rgba(255,255,255,.83);
+      color: rgba(255,255,255,.86);
       font-size: 17px;
       line-height: 2;
       max-width: 540px;
@@ -240,14 +152,15 @@
 
     .free-note {
       font-size: 13px;
-      color: rgba(255,255,255,.7);
+      color: rgba(255,255,255,.76);
     }
 
-    /* رسم المحراب المؤقت */
+    /* المحراب */
 
     .hero-art {
-      min-height: 350px;
+      min-height: 390px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
@@ -305,7 +218,14 @@
       line-height: 2;
     }
 
-    /* العناوين */
+    .return-phrase {
+      color: #E8D5AE;
+      font-size: 18px;
+      margin-top: 22px;
+      letter-spacing: .2px;
+    }
+
+    /* عناوين الأقسام */
 
     .section {
       padding: 76px 0;
@@ -581,102 +501,121 @@
       margin-top: 24px;
     }
 
-    /* الخلوة اليومية */
+    /* بطاقة الخلوة اليومية المختصرة */
 
     .daily-section {
       background: var(--white);
     }
 
-    .daily-panel {
-      max-width: 900px;
+    .daily-card {
+      max-width: 850px;
       margin: auto;
-      background: #fff;
-      border: 1px solid var(--line);
+      padding: 38px 30px;
+      background: linear-gradient(135deg, #073F38, #0B6658);
+      border: 1px solid rgba(201,164,95,.65);
       border-radius: 25px;
-      padding: 30px;
       box-shadow: var(--shadow);
-    }
-
-    .daily-intro {
       text-align: center;
-      margin-bottom: 26px;
+      color: white;
+      position: relative;
+      overflow: hidden;
     }
 
-    .daily-intro h3 {
-      color: var(--green);
-      font-size: 22px;
-      margin-bottom: 7px;
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(201,164,95,.22);
+      transform: rotate(45deg);
+      top: -150px;
+      right: -60px;
     }
 
-    .daily-intro p {
-      color: var(--muted);
-      font-size: 14px;
+    .daily-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(201,164,95,.18);
+      transform: rotate(45deg);
+      bottom: -130px;
+      left: -40px;
     }
 
-    .daily-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .daily-card-content {
+      position: relative;
+      z-index: 1;
     }
 
-    .daily-item {
+    .daily-symbol {
+      width: 66px;
+      height: 66px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: #FFFCF6;
-      transition: background .2s;
+      justify-content: center;
+      color: #E8D5AE;
+      font-size: 27px;
+      margin: 0 auto 15px;
     }
 
-    .daily-item:has(input:checked) {
-      background: #EEF5EF;
-      border-color: #B9D2C1;
+    .daily-card h3 {
+      font-size: 25px;
+      margin-bottom: 8px;
+      color: #F0D9A8;
     }
 
-    .daily-item input {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--emerald);
-      flex-shrink: 0;
-      cursor: pointer;
+    .daily-card p {
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      margin-bottom: 22px;
     }
 
-    .daily-item label {
-      cursor: pointer;
-      font-size: 14px;
-      flex: 1;
+    .daily-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--green);
+      padding: 11px 27px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: .2s;
     }
 
-    .daily-item input:checked + label {
-      color: #6D8176;
-      text-decoration: line-through;
+    .daily-button:hover {
+      background: #E0C184;
+      transform: translateY(-2px);
     }
 
-    .daily-note {
+    /* عن أوّاب والتذييل */
+
+    .about-section {
+      background: #F0E8D9;
+      padding: 58px 0;
       text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 20px;
     }
 
-    .daily-reset {
-      display: block;
-      margin: 20px auto 0;
-      border: 0;
-      background: transparent;
-      color: var(--emerald);
-      text-decoration: underline;
-      font-size: 13px;
+    .about-section h2 {
+      color: var(--green);
+      font-size: 27px;
+      margin-bottom: 12px;
     }
 
-    /* التذييل */
+    .about-section p {
+      max-width: 700px;
+      margin: auto;
+      color: #61746A;
+      line-height: 2.1;
+      font-size: 15px;
+    }
 
     footer {
       background: var(--green);
       color: rgba(255,255,255,.8);
-      padding: 38px 0;
+      padding: 30px 0;
       text-align: center;
     }
 
@@ -692,22 +631,9 @@
       line-height: 2;
     }
 
-    .footer-phrase {
-      color: #E6C98D;
-      margin-top: 12px;
-    }
-
     /* الشاشات الصغيرة */
 
     @media (max-width: 950px) {
-      .nav-links {
-        gap: 13px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
-
       .hero-inner {
         gap: 25px;
       }
@@ -722,51 +648,6 @@
         width: min(100% - 28px, 560px);
       }
 
-      .nav {
-        min-height: 67px;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px 0;
-      }
-
-      .brand img {
-        width: 38px;
-        height: 38px;
-      }
-
-      .brand-name {
-        font-size: 21px;
-      }
-
-      .menu-button {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 5px 0 12px;
-      }
-
-      .nav-links.show {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 10px 5px;
-        border-top: 1px solid rgba(255,255,255,.1);
-        font-size: 14px;
-      }
-
-      .nav-account {
-        margin-right: auto;
-        font-size: 12px;
-        padding: 6px 12px;
-      }
-
       .hero {
         padding: 55px 0 45px;
       }
@@ -774,7 +655,7 @@
       .hero-inner {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 28px;
+        gap: 25px;
       }
 
       .hero-copy {
@@ -790,7 +671,7 @@
       }
 
       .hero-art {
-        min-height: 275px;
+        min-height: 315px;
       }
 
       .mihrab {
@@ -842,12 +723,12 @@
         font-size: 24px;
       }
 
-      .daily-panel {
-        padding: 20px 14px;
+      .daily-card {
+        padding: 30px 18px;
       }
 
-      .daily-list {
-        grid-template-columns: 1fr;
+      .daily-card h3 {
+        font-size: 22px;
       }
     }
 
@@ -858,10 +739,6 @@
 
       .card-art {
         height: 175px;
-      }
-
-      .nav-account {
-        display: none;
       }
     }
 
@@ -879,48 +756,17 @@
 
 <body>
 
-  <!-- الشريط العلوي الثابت -->
-  <header class="topbar">
-    <div class="container nav">
-
-      <a class="brand" href="#home" aria-label="أوّاب - الرئيسية">
-        <img src="logo.png" alt="شعار أوّاب">
-        <span class="brand-name">أوّاب</span>
-      </a>
-
-      <button class="menu-button" id="menuButton" aria-label="فتح القائمة" aria-expanded="false">
-        ☰
-      </button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">الرئيسية</a>
-        <a href="#departments">أبواب أوّاب</a>
-        <a href="#message">رسالة إلى قلبك</a>
-        <a href="#daily">خلوتك اليومية</a>
-        <a href="#footer">عن أوّاب</a>
-      </nav>
-
-      <a class="nav-account" href="#" id="accountLink">إنشاء حساب</a>
-
-    </div>
-  </header>
-
   <main>
 
-    <!-- منطقة الترحيب -->
+    <!-- الترحيب -->
     <section class="hero" id="home">
       <div class="container hero-inner">
 
         <div class="hero-copy">
-          <div class="eyebrow">أوّاب.. طريق العودة إلى الله</div>
-
-          <h1>
-            أهلًا بك في <span>أوّاب</span>
-          </h1>
+          <h1>أهلًا بك في <span>أوّاب</span></h1>
 
           <p>
-            عُد إلى الله، ولو ألف مرة.
-            هنا مساحة هادئة للتعلّم والتدبّر والذكر،
+            هنا مساحة هادئة للتعلّم والتدبّر،
             تجمع لك أبوابًا من الخير في مكان واحد.
           </p>
 
@@ -934,9 +780,9 @@
           <div class="mihrab">
             <div class="mihrab-inner">
               <div class="mihrab-ornament"></div>
-              <p>كلما ابتعدت،<br>عُد إلى الله.</p>
             </div>
           </div>
+          <p class="return-phrase">كلما ابتعدت، عُد.</p>
         </div>
 
       </div>
@@ -956,9 +802,7 @@
 
           <article class="department-card">
             <a href="#department-1">
-              <div class="card-art art-1">
-                <div class="art-symbol">✧</div>
-              </div>
+              <div class="card-art art-1"><div class="art-symbol">✧</div></div>
               <div class="department-info">
                 <h3>معرفة الله</h3>
                 <p>نتعرّف إلى الله من خلال أسمائه وصفاته وآياته.</p>
@@ -969,9 +813,7 @@
 
           <article class="department-card">
             <a href="#department-2">
-              <div class="card-art art-2">
-                <div class="art-symbol">۞</div>
-              </div>
+              <div class="card-art art-2"><div class="art-symbol">۞</div></div>
               <div class="department-info">
                 <h3>القرآن</h3>
                 <p>مساحة للقراءة والتعلّم والارتباط بكتاب الله.</p>
@@ -982,9 +824,7 @@
 
           <article class="department-card">
             <a href="#department-3">
-              <div class="card-art art-3">
-                <div class="art-symbol">❖</div>
-              </div>
+              <div class="card-art art-3"><div class="art-symbol">❖</div></div>
               <div class="department-info">
                 <h3>الحديث النبوي</h3>
                 <p>من هدي النبي ﷺ وأحاديثه وشمائله.</p>
@@ -995,9 +835,7 @@
 
           <article class="department-card">
             <a href="#department-4">
-              <div class="card-art art-4">
-                <div class="art-symbol">◇</div>
-              </div>
+              <div class="card-art art-4"><div class="art-symbol">◇</div></div>
               <div class="department-info">
                 <h3>الصلاة</h3>
                 <p>ما يعين على العناية بالصلاة والمحافظة عليها.</p>
@@ -1008,9 +846,7 @@
 
           <article class="department-card">
             <a href="#department-5">
-              <div class="card-art art-5">
-                <div class="art-symbol">⌂</div>
-              </div>
+              <div class="card-art art-5"><div class="art-symbol">⌂</div></div>
               <div class="department-info">
                 <h3>السيرة النبوية</h3>
                 <p>نتعلّم من سيرة رسول الله ﷺ ومواقفه.</p>
@@ -1021,9 +857,7 @@
 
           <article class="department-card">
             <a href="#department-6">
-              <div class="card-art art-6">
-                <div class="art-symbol">❀</div>
-              </div>
+              <div class="card-art art-6"><div class="art-symbol">❀</div></div>
               <div class="department-info">
                 <h3>التزكية</h3>
                 <p>خطوات في إصلاح النفس وتزكية القلب.</p>
@@ -1034,9 +868,7 @@
 
           <article class="department-card">
             <a href="#department-7">
-              <div class="card-art art-7">
-                <div class="art-symbol">۞</div>
-              </div>
+              <div class="card-art art-7"><div class="art-symbol">۞</div></div>
               <div class="department-info">
                 <h3>تدبّر القرآن</h3>
                 <p>نتوقف مع الآيات ونتأمل معانيها.</p>
@@ -1047,9 +879,7 @@
 
           <article class="department-card">
             <a href="#department-8">
-              <div class="card-art art-8">
-                <div class="art-symbol">☾</div>
-              </div>
+              <div class="card-art art-8"><div class="art-symbol">☾</div></div>
               <div class="department-info">
                 <h3>مواسم الطاعات</h3>
                 <p>أبواب الخير في الأيام والمواسم المباركة.</p>
@@ -1060,9 +890,7 @@
 
           <article class="department-card">
             <a href="#department-9">
-              <div class="card-art art-9">
-                <div class="art-symbol">▤</div>
-              </div>
+              <div class="card-art art-9"><div class="art-symbol">▤</div></div>
               <div class="department-info">
                 <h3>علوم شرعية</h3>
                 <p>مواد تعليمية للتعرّف إلى العلوم الشرعية.</p>
@@ -1073,9 +901,7 @@
 
           <article class="department-card">
             <a href="#department-10">
-              <div class="card-art art-10">
-                <div class="art-symbol">◇</div>
-              </div>
+              <div class="card-art art-10"><div class="art-symbol">◇</div></div>
               <div class="department-info">
                 <h3>محرابك</h3>
                 <p>مساحة للأذكار والمناجاة والسبحة الإلكترونية.</p>
@@ -1086,9 +912,7 @@
 
           <article class="department-card">
             <a href="#department-11">
-              <div class="card-art art-11">
-                <div class="art-symbol">♫</div>
-              </div>
+              <div class="card-art art-11"><div class="art-symbol">♫</div></div>
               <div class="department-info">
                 <h3>تلاوات قرآنية</h3>
                 <p>مساحة للاستماع إلى تلاوات قرآنية متنوعة.</p>
@@ -1135,143 +959,53 @@
       </div>
     </section>
 
-    <!-- الخلوة اليومية -->
+    <!-- مدخل الخلوة اليومية -->
     <section class="section daily-section" id="daily">
       <div class="container">
 
         <div class="section-heading">
           <div class="small-title">مساحتك الشخصية</div>
           <h2>خلوتك اليومية مع الله</h2>
-          <p>مساحة بسيطة تساعدك على تنظيم وردك ومتابعة ما تريد إنجازه.</p>
+          <p>وقتك الخاص لترتيب وردك ومتابعة خطواتك اليومية.</p>
         </div>
 
-        <div class="daily-panel">
-
-          <div class="daily-intro">
-            <h3>خطوات صغيرة كل يوم</h3>
-            <p>اختر ما أنجزته، واترك لنفسك مساحة للبدء من جديد.</p>
+        <div class="daily-card">
+          <div class="daily-card-content">
+            <div class="daily-symbol">✧</div>
+            <h3>خلوتك اليومية مع الله</h3>
+            <p>
+              مساحة خاصة بك، تجمع ما تحب أن تحافظ عليه من أوراد وعبادات وأهداف.
+            </p>
+            <a class="daily-button" href="daily.html">افتح خلوتك اليومية</a>
           </div>
-
-          <div class="daily-list">
-
-            <div class="daily-item">
-              <input type="checkbox" id="task1">
-              <label for="task1">ورد القرآن</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task2">
-              <label for="task2">أذكار الصباح والمساء</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task3">
-              <label for="task3">درس اليوم</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task4">
-              <label for="task4">التعرّف إلى اسم من أسماء الله</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task5">
-              <label for="task5">المناجاة والدعاء</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task6">
-              <label for="task6">ورد القراءة</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task7">
-              <label for="task7">صدقة اليوم</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task8">
-              <label for="task8">أهدافي وإضافاتي الشخصية</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task9">
-              <label for="task9">صلاة الفجر</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task10">
-              <label for="task10">صلاة الظهر</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task11">
-              <label for="task11">صلاة العصر</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task12">
-              <label for="task12">صلاة المغرب</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task13">
-              <label for="task13">صلاة العشاء</label>
-            </div>
-
-            <div class="daily-item">
-              <input type="checkbox" id="task14">
-              <label for="task14">قيام الليل والشفع والوتر</label>
-            </div>
-
-          </div>
-
-          <p class="daily-note">
-            هذه القائمة تحفظ اختياراتك على هذا الجهاز فقط في هذه النسخة.
-            لا توجد مزامنة بين الأجهزة حاليًا.
-          </p>
-
-          <button class="daily-reset" id="resetDaily">
-            إعادة ضبط القائمة
-          </button>
-
         </div>
+
+      </div>
+    </section>
+
+    <!-- عن أوّاب -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <h2>عن أوّاب</h2>
+        <p>
+          أوّاب مساحة إيمانية للتعلّم والتدبّر والذكر،
+          نرجو أن تجمع أبوابًا من الخير في مكان واحد،
+          وأن تكون عونًا لنا على صلة دائمة بالله،
+          مع الحرص على التوثيق والتحقق من المصادر.
+        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- التذييل -->
-  <footer id="footer">
+  <footer>
     <div class="container">
       <div class="footer-brand">أوّاب</div>
-      <p>طريق العودة إلى الله</p>
-      <p class="footer-phrase">كلما ابتعدت، عُد.</p>
-      <p style="margin-top:15px;">
-        نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
-      </p>
+      <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</p>
     </div>
   </footer>
 
   <script>
-    // قائمة التنقل في الهاتف
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
-
-    menuButton.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("show");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "☰";
-      });
-    });
-
     // فتح وإغلاق رسالة إلى قلبك
     const messageButton = document.getElementById("messageButton");
     const messageContent = document.getElementById("messageContent");
@@ -1285,66 +1019,14 @@
     }
 
     messageButton.addEventListener("click", toggleMessage);
+
     envelope.addEventListener("click", toggleMessage);
-    envelope.addEventListener("keydown", function (event) {
+
+    envelope.addEventListener("keydown", function(event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         toggleMessage();
       }
-    });
-
-    // قائمة المتابعة اليومية على الجهاز الحالي
-    const dailyCheckboxes = document.querySelectorAll(".daily-item input");
-    const storageKey = "awab-daily-checklist";
-
-    function loadDailyTasks() {
-      try {
-        const savedTasks = JSON.parse(localStorage.getItem(storageKey) || "{}");
-
-        dailyCheckboxes.forEach(function (checkbox) {
-          checkbox.checked = savedTasks[checkbox.id] === true;
-        });
-      } catch (error) {
-        console.warn("تعذر تحميل القائمة المحفوظة.");
-      }
-    }
-
-    function saveDailyTasks() {
-      const tasks = {};
-
-      dailyCheckboxes.forEach(function (checkbox) {
-        tasks[checkbox.id] = checkbox.checked;
-      });
-
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(tasks));
-      } catch (error) {
-        console.warn("تعذر حفظ القائمة على هذا الجهاز.");
-      }
-    }
-
-    dailyCheckboxes.forEach(function (checkbox) {
-      checkbox.addEventListener("change", saveDailyTasks);
-    });
-
-    document.getElementById("resetDaily").addEventListener("click", function () {
-      dailyCheckboxes.forEach(function (checkbox) {
-        checkbox.checked = false;
-      });
-
-      try {
-        localStorage.removeItem(storageKey);
-      } catch (error) {
-        console.warn("تعذر إعادة ضبط القائمة المحفوظة.");
-      }
-    });
-
-    loadDailyTasks();
-
-    // الحسابات غير مفعلة في هذه المرحلة
-    document.getElementById("accountLink").addEventListener("click", function (event) {
-      event.preventDefault();
-      alert("إنشاء الحسابات سيكون متاحًا في مرحلة لاحقة. يمكنك تصفح أوّاب دون حساب.");
     });
   </script>
 
