@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
-  <meta name="description" content="أوّاب.. مساحة هادئة للتعلّم والتدبّر والذكر.">
   <title>أوّاب | الصفحة الرئيسية</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +16,11 @@
       --emerald: #0B6658;
       --gold: #C9A45F;
       --ivory: #F6F0E4;
-      --white: #FFFCF6;
+      --cream: #FBF9F4;
       --text: #183D35;
-      --muted: #71827A;
-      --line: #E9E1D2;
-      --shadow: 0 12px 35px rgba(7, 63, 56, .08);
+      --muted: #718078;
+      --white: #FFFFFF;
+      --shadow: 0 12px 35px rgba(7, 63, 56, .09);
       --radius: 22px;
     }
 
@@ -33,67 +32,136 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 24px;
+      scroll-padding-top: 100px;
     }
 
     body {
       font-family: "IBM Plex Sans Arabic", sans-serif;
-      background: var(--ivory);
+      background: var(--cream);
       color: var(--text);
       line-height: 1.8;
     }
 
     a {
-      color: inherit;
       text-decoration: none;
+      color: inherit;
     }
 
     button {
-      font: inherit;
+      font-family: inherit;
       cursor: pointer;
     }
 
     .container {
       width: min(1160px, calc(100% - 40px));
-      margin-inline: auto;
+      margin: auto;
+    }
+
+    /* الشريط العلوي */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 63, 56, .97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.88);
+      font-size: 14px;
+      transition: color .2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-account {
+      border: 1px solid rgba(201,164,95,.7);
+      color: #F4DDAF;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+      background: transparent;
+    }
+
+    .nav-account:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    .menu-button {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.3);
+      color: white;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 21px;
     }
 
     /* منطقة الترحيب */
 
     .hero {
-      padding: 76px 0 82px;
-      background:
-        radial-gradient(circle at 10% 15%, rgba(201,164,95,.13), transparent 30%),
-        linear-gradient(135deg, #073F38, #0B6658);
-      color: white;
-      overflow: hidden;
       position: relative;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(201,164,95,.22);
-      border-radius: 50%;
-      pointer-events: none;
+      overflow: hidden;
+      padding: 75px 0 85px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(201,164,95,.12), transparent 30%),
+        linear-gradient(135deg, #F6F0E4 0%, #FBF9F4 60%, #F0E9D9 100%);
     }
 
     .hero::before {
-      width: 430px;
-      height: 430px;
-      top: -230px;
-      right: -130px;
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(201,164,95,.16);
+      border-radius: 50%;
+      top: -250px;
+      left: -130px;
     }
 
-    .hero::after {
-      width: 320px;
-      height: 320px;
-      bottom: -220px;
-      left: -80px;
-    }
-
-    .hero-inner {
+    .hero-content {
       display: grid;
       grid-template-columns: 1.1fr .9fr;
       align-items: center;
@@ -102,133 +170,164 @@
       z-index: 1;
     }
 
-    .hero-copy {
-      max-width: 610px;
+    .hero-text {
+      text-align: right;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 5vw, 53px);
-      line-height: 1.45;
-      margin-bottom: 17px;
-      font-weight: 700;
+      color: var(--green);
+      font-size: clamp(34px, 4.5vw, 52px);
+      line-height: 1.4;
+      margin-bottom: 18px;
+      animation: welcomeRise .9s ease-out both;
     }
 
-    .hero h1 span {
-      color: #E5C88C;
+    @keyframes welcomeRise {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .hero-copy p {
-      color: rgba(255,255,255,.86);
+    .hero-description {
+      color: #536A61;
       font-size: 17px;
-      line-height: 2;
-      max-width: 540px;
+      max-width: 560px;
+      line-height: 2.1;
       margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 18px;
       flex-wrap: wrap;
+      gap: 16px;
     }
 
     .primary-button {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      background: var(--gold);
-      color: #173D34;
-      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 12px 30px;
       border-radius: 30px;
-      padding: 12px 28px;
+      font-size: 15px;
       font-weight: 600;
-      transition: transform .2s, background .2s;
+      border: 1px solid var(--green);
+      transition: .25s;
+      box-shadow: 0 7px 18px rgba(7,63,56,.14);
     }
 
     .primary-button:hover {
-      background: #D9B978;
+      background: var(--emerald);
       transform: translateY(-2px);
     }
 
-    .free-note {
+    .account-note {
+      color: var(--muted);
       font-size: 13px;
-      color: rgba(255,255,255,.76);
     }
 
     /* المحراب */
 
-    .hero-art {
-      min-height: 390px;
+    .mihrab-area {
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      flex-direction: column;
     }
 
     .mihrab {
-      width: min(310px, 100%);
-      height: 340px;
+      width: min(100%, 365px);
+      height: 390px;
       position: relative;
-      border: 2px solid rgba(201,164,95,.8);
-      border-radius: 160px 160px 18px 18px;
-      padding: 12px;
-      background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(0,0,0,.08));
-      box-shadow: 0 0 0 9px rgba(201,164,95,.08), 0 22px 60px rgba(0,0,0,.18);
-    }
-
-    .mihrab-inner {
-      height: 100%;
-      border: 1px solid rgba(201,164,95,.5);
-      border-radius: 148px 148px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
+      overflow: hidden;
+      border: 7px solid #D2B77F;
+      border-bottom: 0;
+      border-radius: 190px 190px 0 0;
       background:
-        radial-gradient(ellipse at 50% 35%, rgba(201,164,95,.18), transparent 55%),
-        rgba(4,49,43,.35);
+        radial-gradient(ellipse at 50% 25%, rgba(201,164,95,.23), transparent 50%),
+        linear-gradient(160deg, #0D695A, #073F38 72%);
+      box-shadow:
+        0 0 0 5px rgba(201,164,95,.16),
+        0 18px 38px rgba(7,63,56,.17);
     }
 
-    .mihrab-ornament {
-      width: 78px;
-      height: 78px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
-      margin-bottom: 35px;
-      position: relative;
-    }
-
-    .mihrab-ornament::before,
-    .mihrab-ornament::after {
+    .mihrab::before {
       content: "";
       position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(201,164,95,.75);
+      inset: 18px 18px 0;
+      border: 1px solid rgba(230,205,151,.65);
+      border-bottom: 0;
+      border-radius: 170px 170px 0 0;
     }
 
-    .mihrab-ornament::after {
-      inset: 20px;
+    .mihrab::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(230,205,151,.34);
+      transform: rotate(45deg);
+      top: 70px;
+      left: 50%;
+      margin-left: -95px;
+      box-shadow:
+        0 0 0 12px rgba(230,205,151,.045),
+        0 0 0 24px rgba(230,205,151,.035);
     }
 
-    .mihrab-inner p {
-      color: #E8D5AE;
-      font-size: 17px;
-      line-height: 2;
+    .mihrab-pattern {
+      position: absolute;
+      inset: 28px 30px auto;
+      height: 95px;
+      opacity: .65;
+      border-top: 1px solid rgba(230,205,151,.7);
+      border-bottom: 1px solid rgba(230,205,151,.7);
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent 0 12px,
+          rgba(230,205,151,.25) 12px 13px,
+          transparent 13px 24px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0 12px,
+          rgba(230,205,151,.2) 12px 13px,
+          transparent 13px 24px
+        );
     }
 
-    .return-phrase {
-      color: #E8D5AE;
-      font-size: 18px;
-      margin-top: 22px;
+    .mihrab-light {
+      position: absolute;
+      width: 170px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(235,203,139,.12);
+      filter: blur(35px);
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .mihrab-caption {
+      color: var(--green);
+      font-size: 19px;
+      font-weight: 600;
+      margin-top: 20px;
       letter-spacing: .2px;
     }
 
-    /* عناوين الأقسام */
+    /* العناوين المشتركة */
 
     .section {
-      padding: 76px 0;
+      padding: 78px 0;
     }
 
     .section-heading {
@@ -236,16 +335,10 @@
       margin-bottom: 38px;
     }
 
-    .section-heading .small-title {
-      color: var(--emerald);
-      font-size: 13px;
-      margin-bottom: 7px;
-    }
-
     .section-heading h2 {
-      font-size: clamp(25px, 4vw, 34px);
       color: var(--green);
-      margin-bottom: 9px;
+      font-size: clamp(25px, 3vw, 34px);
+      margin-bottom: 8px;
     }
 
     .section-heading p {
@@ -253,24 +346,35 @@
       font-size: 15px;
     }
 
-    /* بطاقات الأقسام */
-
-    .departments {
-      background: var(--white);
+    .heading-line {
+      width: 58px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 5px;
+      margin: 14px auto 0;
     }
 
-    .cards-grid {
+    /* بطاقات الأقسام */
+
+    .departments-section {
+      background: #FBF9F4;
+    }
+
+    .departments-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
     }
 
     .department-card {
-      background: #fff;
-      border: 1px solid var(--line);
+      background: white;
+      border: 1px solid rgba(201,164,95,.18);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: 0 5px 20px rgba(7,63,56,.045);
       transition: transform .25s, box-shadow .25s;
+      text-align: center;
+      min-width: 0;
     }
 
     .department-card:hover {
@@ -278,103 +382,90 @@
       box-shadow: var(--shadow);
     }
 
-    .card-art {
-      height: 190px;
+    .department-art {
+      height: 155px;
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
       justify-content: center;
-      background: linear-gradient(145deg, #0B6658, #073F38);
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(201,164,95,.28), transparent 40%),
+        linear-gradient(145deg, #0B6658, #073F38);
     }
 
-    .card-art::before {
+    .department-art::before {
       content: "";
       position: absolute;
-      width: 175px;
-      height: 175px;
-      border: 1px solid rgba(235,210,157,.55);
+      width: 112px;
+      height: 112px;
+      border: 1px solid rgba(239,218,174,.65);
       transform: rotate(45deg);
     }
 
-    .card-art::after {
+    .department-art::after {
       content: "";
       position: absolute;
-      width: 120px;
-      height: 120px;
-      border: 1px solid rgba(235,210,157,.38);
-      transform: rotate(45deg);
+      width: 75px;
+      height: 75px;
+      border: 1px solid rgba(239,218,174,.5);
+      border-radius: 50%;
     }
 
-    .art-symbol {
+    .art-mark {
       position: relative;
       z-index: 1;
-      width: 90px;
-      height: 90px;
-      border: 1px solid rgba(235,210,157,.8);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #E8D5AE;
-      font-size: 30px;
-      background: rgba(255,255,255,.06);
+      color: #F0D9A7;
+      font-size: 37px;
+      font-weight: 500;
+      text-shadow: 0 2px 12px rgba(0,0,0,.2);
     }
 
-    .art-2 { background: linear-gradient(145deg, #42695A, #173D34); }
-    .art-3 { background: linear-gradient(145deg, #9A8050, #51452F); }
-    .art-4 { background: linear-gradient(145deg, #477B70, #16483F); }
-    .art-5 { background: linear-gradient(145deg, #637B70, #263F36); }
-    .art-6 { background: linear-gradient(145deg, #779078, #345443); }
-    .art-7 { background: linear-gradient(145deg, #B69A69, #536D5A); }
-    .art-8 { background: linear-gradient(145deg, #243F50, #0B6658); }
-    .art-9 { background: linear-gradient(145deg, #8B7656, #3C493C); }
-    .art-10 { background: linear-gradient(145deg, #0B6658, #477B70); }
-    .art-11 { background: linear-gradient(145deg, #665C43, #173D34); }
+    .department-card:nth-child(2n) .department-art {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(201,164,95,.3), transparent 42%),
+        linear-gradient(145deg, #174E45, #092F2A);
+    }
+
+    .department-card:nth-child(3n) .department-art {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(201,164,95,.28), transparent 42%),
+        linear-gradient(145deg, #477366, #0B5147);
+    }
 
     .department-info {
-      padding: 19px 20px 22px;
+      padding: 17px 12px 20px;
     }
 
     .department-info h3 {
       color: var(--green);
-      font-size: 19px;
-      margin-bottom: 6px;
+      font-size: 17px;
+      font-weight: 600;
     }
 
     .department-info p {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin-bottom: 13px;
-    }
-
-    .card-link {
-      color: var(--emerald);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .card-link span {
-      margin-right: 5px;
+      font-size: 12px;
+      margin-top: 5px;
     }
 
     /* رسالة إلى قلبك */
 
     .message-section {
-      background: #F0E8D9;
-      padding: 78px 0;
+      background: #F2ECDF;
     }
 
     .message-card {
-      max-width: 800px;
+      max-width: 790px;
       margin: auto;
-      padding: 34px 35px;
-      background: #FFFCF6;
-      border: 1px solid rgba(201,164,95,.55);
-      border-radius: 26px;
-      box-shadow: var(--shadow);
+      padding: 38px 35px;
+      border-radius: 25px;
       text-align: center;
+      background:
+        linear-gradient(rgba(255,255,255,.91), rgba(255,255,255,.91)),
+        repeating-linear-gradient(45deg, #D6C39A 0 1px, transparent 1px 12px);
+      border: 1px solid rgba(201,164,95,.5);
+      box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
     }
@@ -383,362 +474,358 @@
     .message-card::after {
       content: "";
       position: absolute;
-      left: 9%;
-      right: 9%;
-      height: 14px;
-      opacity: .55;
+      right: 0;
+      left: 0;
+      height: 12px;
+      opacity: .65;
       background:
-        repeating-linear-gradient(135deg, transparent 0 9px, var(--gold) 10px 11px, transparent 12px 20px);
+        repeating-linear-gradient(
+          135deg,
+          transparent 0 8px,
+          #C9A45F 8px 9px,
+          transparent 9px 16px
+        );
     }
 
-    .message-card::before { top: 13px; }
-    .message-card::after { bottom: 13px; }
+    .message-card::before {
+      top: 0;
+    }
 
-    .message-label {
-      color: #9A7840;
-      font-size: 13px;
-      margin-bottom: 5px;
+    .message-card::after {
+      bottom: 0;
     }
 
     .message-card h2 {
       color: var(--green);
-      font-size: 28px;
-      margin-bottom: 14px;
+      font-size: 27px;
+      margin-bottom: 15px;
     }
 
     .message-divider {
-      width: 120px;
+      width: 110px;
       height: 1px;
       margin: 0 auto 22px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      background: linear-gradient(to left, transparent, var(--gold), transparent);
       position: relative;
     }
 
     .message-divider::after {
-      content: "";
+      content: "◇";
       position: absolute;
-      width: 9px;
-      height: 9px;
-      background: var(--gold);
-      transform: rotate(45deg);
-      top: -4px;
-      left: calc(50% - 4px);
-    }
-
-    .envelope {
-      width: 125px;
-      height: 85px;
-      margin: 15px auto 20px;
-      position: relative;
-      background: #E8D8B8;
-      border: 1px solid #C9A45F;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: transform .3s;
-    }
-
-    .envelope:hover {
-      transform: translateY(-4px);
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 0;
-      width: 0;
-      height: 0;
-      border-left: 62px solid transparent;
-      border-right: 62px solid transparent;
-      border-top: 48px solid #D6BD8D;
-      transform-origin: top;
-      transition: transform .5s;
-      z-index: 2;
-    }
-
-    .envelope.open::before {
-      transform: rotateX(180deg);
-    }
-
-    .envelope::after {
-      content: "✦";
-      color: #9A7840;
-      font-size: 24px;
-      position: absolute;
-      top: 34px;
+      top: -15px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 3;
+      color: var(--gold);
+      background: white;
+      padding: 0 9px;
+      font-size: 17px;
     }
 
-    .message-button {
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--green);
-      padding: 10px 24px;
+    .message-intro {
+      color: #64746B;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .message-open {
+      background: var(--green);
+      color: white;
+      border: 0;
       border-radius: 30px;
-      font-weight: 600;
+      padding: 11px 27px;
+      font-size: 14px;
       transition: .2s;
     }
 
-    .message-button:hover {
-      background: var(--gold);
+    .message-open:hover {
+      background: var(--emerald);
+      transform: translateY(-2px);
     }
 
     .message-content {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height .65s ease, opacity .4s ease, margin .4s ease;
-      color: #53675E;
-      line-height: 2.2;
-      font-size: 16px;
+      display: none;
+      margin-top: 25px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(201,164,95,.4);
+      color: var(--text);
+      line-height: 2.1;
+      animation: messageAppear .45s ease both;
     }
 
-    .message-content.visible {
-      max-height: 350px;
-      opacity: 1;
-      margin-top: 24px;
+    .message-content.show {
+      display: block;
     }
 
-    /* بطاقة الخلوة اليومية المختصرة */
+    @keyframes messageAppear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* الخلوة اليومية */
 
     .daily-section {
-      background: var(--white);
+      background: #FBF9F4;
     }
 
     .daily-card {
-      max-width: 850px;
+      max-width: 900px;
       margin: auto;
-      padding: 38px 30px;
-      background: linear-gradient(135deg, #073F38, #0B6658);
-      border: 1px solid rgba(201,164,95,.65);
-      border-radius: 25px;
-      box-shadow: var(--shadow);
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 25px;
+      padding: 35px 38px;
+      border-radius: 24px;
+      background: linear-gradient(120deg, #073F38, #0B6658);
       color: white;
+      box-shadow: 0 15px 35px rgba(7,63,56,.15);
       position: relative;
       overflow: hidden;
-    }
-
-    .daily-card::before {
-      content: "";
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      border: 1px solid rgba(201,164,95,.22);
-      transform: rotate(45deg);
-      top: -150px;
-      right: -60px;
     }
 
     .daily-card::after {
       content: "";
       position: absolute;
-      width: 180px;
-      height: 180px;
-      border: 1px solid rgba(201,164,95,.18);
-      transform: rotate(45deg);
-      bottom: -130px;
-      left: -40px;
-    }
-
-    .daily-card-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .daily-symbol {
-      width: 66px;
-      height: 66px;
-      border: 1px solid var(--gold);
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(230,205,151,.18);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #E8D5AE;
-      font-size: 27px;
-      margin: 0 auto 15px;
+      left: -80px;
+      top: -100px;
+      box-shadow: 0 0 0 18px rgba(230,205,151,.035),
+                  0 0 0 36px rgba(230,205,151,.025);
     }
 
-    .daily-card h3 {
+    .daily-card h2 {
+      color: #F0D9A7;
       font-size: 25px;
       margin-bottom: 8px;
-      color: #F0D9A8;
     }
 
     .daily-card p {
       color: rgba(255,255,255,.82);
-      font-size: 15px;
-      margin-bottom: 22px;
+      font-size: 14px;
+      max-width: 570px;
     }
 
     .daily-button {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
       background: var(--gold);
       color: var(--green);
-      padding: 11px 27px;
+      padding: 11px 24px;
       border-radius: 30px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       transition: .2s;
     }
 
     .daily-button:hover {
-      background: #E0C184;
+      background: #E2C78F;
       transform: translateY(-2px);
     }
 
-    /* عن أوّاب والتذييل */
-
-    .about-section {
-      background: #F0E8D9;
-      padding: 58px 0;
-      text-align: center;
-    }
-
-    .about-section h2 {
-      color: var(--green);
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .about-section p {
-      max-width: 700px;
-      margin: auto;
-      color: #61746A;
-      line-height: 2.1;
-      font-size: 15px;
-    }
+    /* التذييل */
 
     footer {
-      background: var(--green);
+      background: #052F2A;
       color: rgba(255,255,255,.8);
       padding: 30px 0;
       text-align: center;
     }
 
     .footer-brand {
-      color: #E6C98D;
-      font-size: 24px;
+      color: #F0D9A7;
+      font-size: 23px;
       font-weight: 700;
       margin-bottom: 7px;
     }
 
     footer p {
-      font-size: 13px;
+      font-size: 14px;
       line-height: 2;
     }
 
-    /* الشاشات الصغيرة */
+    /* الاستجابة للشاشات */
 
     @media (max-width: 950px) {
-      .hero-inner {
-        gap: 25px;
+      .nav-links {
+        gap: 13px;
       }
 
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-content {
+        gap: 30px;
       }
     }
 
     @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 85px;
+      }
+
       .container {
-        width: min(100% - 28px, 560px);
+        width: min(100% - 30px, 560px);
+      }
+
+      .nav {
+        min-height: 67px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 5px 0 12px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 5px;
+        border-top: 1px solid rgba(255,255,255,.1);
+        font-size: 14px;
+      }
+
+      .nav-account {
+        margin-right: auto;
+        font-size: 12px;
+        padding: 6px 12px;
       }
 
       .hero {
-        padding: 55px 0 45px;
+        padding: 52px 0 60px;
       }
 
-      .hero-inner {
+      .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 25px;
+        gap: 38px;
       }
 
-      .hero-copy {
-        margin: auto;
+      .hero-text {
+        text-align: center;
       }
 
-      .hero-copy p {
+      .hero-description {
         font-size: 15px;
+        margin-right: auto;
+        margin-left: auto;
       }
 
       .hero-actions {
         justify-content: center;
       }
 
-      .hero-art {
-        min-height: 315px;
-      }
-
       .mihrab {
-        width: 235px;
-        height: 270px;
+        width: min(85%, 310px);
+        height: 330px;
       }
 
-      .mihrab-ornament {
-        width: 58px;
-        height: 58px;
-        margin-bottom: 25px;
+      .mihrab-caption {
+        font-size: 17px;
       }
 
       .section {
-        padding: 55px 0;
+        padding: 58px 0;
       }
 
-      .cards-grid {
+      .departments-grid {
+        grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
 
-      .card-art {
-        height: 145px;
-      }
-
-      .art-symbol {
-        width: 68px;
-        height: 68px;
-        font-size: 24px;
+      .department-art {
+        height: 125px;
       }
 
       .department-info {
-        padding: 13px;
+        padding: 13px 7px 15px;
       }
 
       .department-info h3 {
-        font-size: 16px;
+        font-size: 15px;
       }
 
       .department-info p {
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .message-card {
-        padding: 30px 18px;
+        padding: 32px 18px;
       }
 
       .message-card h2 {
-        font-size: 24px;
+        font-size: 23px;
       }
 
       .daily-card {
-        padding: 30px 18px;
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 22px;
       }
 
-      .daily-card h3 {
-        font-size: 22px;
+      .daily-card p {
+        margin: auto;
+      }
+
+      .daily-button {
+        justify-self: center;
       }
     }
 
-    @media (max-width: 380px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 360px) {
+      .departments-grid {
+        gap: 10px;
       }
 
-      .card-art {
-        height: 175px;
+      .department-art {
+        height: 110px;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+
+      .nav-account {
+        padding: 5px 9px;
       }
     }
 
@@ -747,8 +834,13 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .hero h1 {
+        animation: none;
       }
     }
   </style>
@@ -756,277 +848,293 @@
 
 <body>
 
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="container nav">
+
+      <a class="brand" href="#home" aria-label="أوّاب - الرئيسية">
+        <img src="logo.png" alt="شعار أوّاب">
+        <span class="brand-name">أوّاب</span>
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="فتح القائمة"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#message">رسالة إلى قلبك</a>
+        <a href="#daily">خلوتك اليومية</a>
+        <a href="#footer">عن أوّاب</a>
+      </nav>
+
+      <button class="nav-account" id="accountLink">
+        إنشاء حساب
+      </button>
+
+    </div>
+  </header>
+
   <main>
 
     <!-- الترحيب -->
     <section class="hero" id="home">
-      <div class="container hero-inner">
+      <div class="container hero-content">
 
-        <div class="hero-copy">
-          <h1>أهلًا بك في <span>أوّاب</span></h1>
+        <div class="hero-text">
+          <h1>أهلًا بك في أوّاب</h1>
 
-          <p>
-            هنا مساحة هادئة للتعلّم والتدبّر،
-            تجمع لك أبوابًا من الخير في مكان واحد.
+          <p class="hero-description">
+            هنا مساحة هادئة للتعلّم والتدبّر، تجمع لك أبوابًا من الخير في مكان واحد.
           </p>
 
           <div class="hero-actions">
             <a href="#departments" class="primary-button">ابدأ التصفح</a>
-            <span class="free-note">تصفّح المحتوى لا يحتاج إلى حساب.</span>
+            <span class="account-note">تصفّح المحتوى لا يحتاج إلى حساب.</span>
           </div>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="mihrab">
-            <div class="mihrab-inner">
-              <div class="mihrab-ornament"></div>
-            </div>
+        <div class="mihrab-area">
+          <div class="mihrab" aria-label="محراب بزخارف إسلامية">
+            <div class="mihrab-pattern"></div>
+            <div class="mihrab-light"></div>
           </div>
-          <p class="return-phrase">كلما ابتعدت، عُد.</p>
+          <p class="mihrab-caption">كلما ابتعدت، عُد.</p>
         </div>
 
       </div>
     </section>
 
     <!-- الأقسام الرئيسية -->
-    <section class="section departments" id="departments">
+    <section class="section departments-section" id="departments">
       <div class="container">
 
         <div class="section-heading">
-          <div class="small-title">أبواب من الخير</div>
-          <h2>استكشف أوّاب</h2>
-          <p>اختر الباب الذي تحب أن تبدأ منه رحلتك.</p>
+          <h2>مساحات للخير</h2>
+          <p>تصفّح ما يعين قلبك على التعلّم والذكر والعمل.</p>
+          <div class="heading-line"></div>
         </div>
 
-        <div class="cards-grid">
+        <div class="departments-grid">
 
-          <article class="department-card">
-            <a href="#department-1">
-              <div class="card-art art-1"><div class="art-symbol">✧</div></div>
-              <div class="department-info">
-                <h3>معرفة الله</h3>
-                <p>نتعرّف إلى الله من خلال أسمائه وصفاته وآياته.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">الله</span>
+            </div>
+            <div class="department-info">
+              <h3>معرفة الله</h3>
+              <p>لنتعرّف إلى ربنا</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-2">
-              <div class="card-art art-2"><div class="art-symbol">۞</div></div>
-              <div class="department-info">
-                <h3>القرآن</h3>
-                <p>مساحة للقراءة والتعلّم والارتباط بكتاب الله.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">۞</span>
+            </div>
+            <div class="department-info">
+              <h3>القرآن</h3>
+              <p>آيات نتلوها ونتعلّمها</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-3">
-              <div class="card-art art-3"><div class="art-symbol">❖</div></div>
-              <div class="department-info">
-                <h3>الحديث النبوي</h3>
-                <p>من هدي النبي ﷺ وأحاديثه وشمائله.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">ﷺ</span>
+            </div>
+            <div class="department-info">
+              <h3>الحديث النبوي</h3>
+              <p>من هدي النبي ﷺ</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-4">
-              <div class="card-art art-4"><div class="art-symbol">◇</div></div>
-              <div class="department-info">
-                <h3>الصلاة</h3>
-                <p>ما يعين على العناية بالصلاة والمحافظة عليها.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">۩</span>
+            </div>
+            <div class="department-info">
+              <h3>الصلاة</h3>
+              <p>صلة القلب بربه</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-5">
-              <div class="card-art art-5"><div class="art-symbol">⌂</div></div>
-              <div class="department-info">
-                <h3>السيرة النبوية</h3>
-                <p>نتعلّم من سيرة رسول الله ﷺ ومواقفه.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">﷽</span>
+            </div>
+            <div class="department-info">
+              <h3>السيرة النبوية</h3>
+              <p>من حياة خير الخلق</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-6">
-              <div class="card-art art-6"><div class="art-symbol">❀</div></div>
-              <div class="department-info">
-                <h3>التزكية</h3>
-                <p>خطوات في إصلاح النفس وتزكية القلب.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">♡</span>
+            </div>
+            <div class="department-info">
+              <h3>التزكية</h3>
+              <p>تزكية النفس وإصلاح القلب</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-7">
-              <div class="card-art art-7"><div class="art-symbol">۞</div></div>
-              <div class="department-info">
-                <h3>تدبّر القرآن</h3>
-                <p>نتوقف مع الآيات ونتأمل معانيها.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">۞</span>
+            </div>
+            <div class="department-info">
+              <h3>تدبر القرآن</h3>
+              <p>وقفة مع آيات الله</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-8">
-              <div class="card-art art-8"><div class="art-symbol">☾</div></div>
-              <div class="department-info">
-                <h3>مواسم الطاعات</h3>
-                <p>أبواب الخير في الأيام والمواسم المباركة.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">✧</span>
+            </div>
+            <div class="department-info">
+              <h3>مواسم الطاعات</h3>
+              <p>أوقات تتضاعف فيها فرص الخير</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-9">
-              <div class="card-art art-9"><div class="art-symbol">▤</div></div>
-              <div class="department-info">
-                <h3>علوم شرعية</h3>
-                <p>مواد تعليمية للتعرّف إلى العلوم الشرعية.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">⌘</span>
+            </div>
+            <div class="department-info">
+              <h3>علوم شرعية</h3>
+              <p>مدخل إلى العلم النافع</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-10">
-              <div class="card-art art-10"><div class="art-symbol">◇</div></div>
-              <div class="department-info">
-                <h3>محرابك</h3>
-                <p>مساحة للأذكار والمناجاة والسبحة الإلكترونية.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">◈</span>
+            </div>
+            <div class="department-info">
+              <h3>محرابك</h3>
+              <p>مساحة للذكر والمناجاة</p>
+            </div>
+          </a>
 
-          <article class="department-card">
-            <a href="#department-11">
-              <div class="card-art art-11"><div class="art-symbol">♫</div></div>
-              <div class="department-info">
-                <h3>تلاوات قرآنية</h3>
-                <p>مساحة للاستماع إلى تلاوات قرآنية متنوعة.</p>
-                <span class="card-link">اكتشف القسم <span>←</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="#" class="department-card coming-soon">
+            <div class="department-art">
+              <span class="art-mark">♫</span>
+            </div>
+            <div class="department-info">
+              <h3>تلاوات قرآنية</h3>
+              <p>تلاوات تلامس القلب</p>
+            </div>
+          </a>
 
         </div>
       </div>
     </section>
 
     <!-- رسالة إلى قلبك -->
-    <section class="message-section" id="message">
+    <section class="section message-section" id="message">
       <div class="container">
 
         <div class="message-card">
-          <div class="message-label">وقفة قصيرة مع قلبك</div>
           <h2>رسالة إلى قلبك</h2>
           <div class="message-divider"></div>
 
-          <div
-            class="envelope"
-            id="envelope"
-            role="button"
-            tabindex="0"
-            aria-label="افتح الرسالة"
-          ></div>
+          <p class="message-intro">
+            لعلّ كلمات بسيطة تكون سببًا في طمأنينة قلبك اليوم.
+          </p>
 
-          <button class="message-button" id="messageButton" aria-expanded="false">
-            افتح الرسالة
+          <button class="message-open" id="messageButton">
+            افتح رسالتك
           </button>
 
           <div class="message-content" id="messageContent">
-            <p>
-              لا تجعل تعثّرك يحجب عنك باب العودة،
-              ولا تظن أن كثرة تقصيرك تعني أن الطريق لم يعد مفتوحًا.
-              خذ بيد قلبك برفق، وابدأ من جديد،
-              واسأل الله العون والثبات.
-            </p>
+            لا تجعل بُعدك عن الله يمنعك من العودة إليه،
+            ولا تجعل تعثّرك يحول بينك وبين بداية جديدة.
+            باب الله مفتوح، ورحمته واسعة، فاستعن به وابدأ من جديد.
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- مدخل الخلوة اليومية -->
+    <!-- الخلوة اليومية -->
     <section class="section daily-section" id="daily">
       <div class="container">
 
-        <div class="section-heading">
-          <div class="small-title">مساحتك الشخصية</div>
-          <h2>خلوتك اليومية مع الله</h2>
-          <p>وقتك الخاص لترتيب وردك ومتابعة خطواتك اليومية.</p>
-        </div>
-
         <div class="daily-card">
-          <div class="daily-card-content">
-            <div class="daily-symbol">✧</div>
-            <h3>خلوتك اليومية مع الله</h3>
+          <div>
+            <h2>خلوتك اليومية مع الله</h2>
             <p>
-              مساحة خاصة بك، تجمع ما تحب أن تحافظ عليه من أوراد وعبادات وأهداف.
+              مساحة صغيرة تنظّم فيها أورادك وعباداتك وأهدافك اليومية،
+              وتتابع خطواتك بهدوء دون ضغط أو تكلف.
             </p>
-            <a class="daily-button" href="daily.html">افتح خلوتك اليومية</a>
           </div>
+
+          <a href="daily.html" class="daily-button">
+            افتح خلوتك اليومية
+          </a>
         </div>
 
-      </div>
-    </section>
-
-    <!-- عن أوّاب -->
-    <section class="about-section" id="about">
-      <div class="container">
-        <h2>عن أوّاب</h2>
-        <p>
-          أوّاب مساحة إيمانية للتعلّم والتدبّر والذكر،
-          نرجو أن تجمع أبوابًا من الخير في مكان واحد،
-          وأن تكون عونًا لنا على صلة دائمة بالله،
-          مع الحرص على التوثيق والتحقق من المصادر.
-        </p>
       </div>
     </section>
 
   </main>
 
-  <footer>
+  <!-- التذييل -->
+  <footer id="footer">
     <div class="container">
       <div class="footer-brand">أوّاب</div>
-      <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</p>
+      <p>
+        أوّاب.. نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
+      </p>
     </div>
   </footer>
 
   <script>
-    // فتح وإغلاق رسالة إلى قلبك
+    // فتح وإغلاق قائمة الهاتف
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // إغلاق القائمة بعد اختيار أحد الروابط
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // تنبيه مؤقت لميزة إنشاء الحساب
+    document.getElementById("accountLink").addEventListener("click", function () {
+      alert("ميزة إنشاء الحساب قيد الإعداد، ويمكنك تصفّح أوّاب دون حساب.");
+    });
+
+    // فتح رسالة إلى قلبك
     const messageButton = document.getElementById("messageButton");
     const messageContent = document.getElementById("messageContent");
-    const envelope = document.getElementById("envelope");
 
-    function toggleMessage() {
-      const isOpen = messageContent.classList.toggle("visible");
-      envelope.classList.toggle("open", isOpen);
-      messageButton.textContent = isOpen ? "إغلاق الرسالة" : "افتح الرسالة";
-      messageButton.setAttribute("aria-expanded", String(isOpen));
-    }
+    messageButton.addEventListener("click", function () {
+      const isVisible = messageContent.classList.toggle("show");
+      messageButton.textContent = isVisible ? "أغلق الرسالة" : "افتح رسالتك";
+    });
 
-    messageButton.addEventListener("click", toggleMessage);
-
-    envelope.addEventListener("click", toggleMessage);
-
-    envelope.addEventListener("keydown", function(event) {
-      if (event.key === "Enter" || event.key === " ") {
+    // تنبيه مؤقت للأقسام التي لم يتم تجهيز صفحاتها بعد
+    document.querySelectorAll(".coming-soon").forEach(function (card) {
+      card.addEventListener("click", function (event) {
         event.preventDefault();
-        toggleMessage();
-      }
+        alert("هذا القسم قيد الإعداد، وسيُتاح قريبًا بإذن الله.");
+      });
     });
   </script>
 
