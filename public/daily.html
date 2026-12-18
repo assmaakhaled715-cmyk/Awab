@@ -309,78 +309,45 @@
       accent-color: var(--emerald);
     }
 
-    .lesson-panel {
-      padding-top: 5px;
-    }
-
     .lesson-panel[hidden] {
       display: none;
     }
 
-    .lesson-hint {
-      color: #87928A;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    .suggestion-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 13px;
-    }
-
-    .suggestion-chip {
-      border: 1px solid rgba(201,164,95,.35);
-      background: #FFFCF5;
-      color: #9B8150;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .suggestion-chip:hover,
-    .suggestion-chip:focus-visible {
-      background: #F3EBD9;
-      border-color: var(--gold);
-      color: var(--green);
-    }
-
-    .lesson-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #DDD8CA;
-      border-radius: 9px;
+    .lesson-placeholder {
       background: white;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
+      border: 1px solid rgba(201,164,95,.25);
+      border-radius: 11px;
+      padding: 15px;
+      margin-top: 8px;
     }
 
-    .lesson-input:focus,
-    .personal-notes:focus,
-    .extra-input:focus {
-      border-color: var(--gold);
+    .lesson-placeholder h3 {
+      color: var(--green);
+      font-size: 15px;
+      margin-bottom: 6px;
     }
 
-    .lesson-input::placeholder {
-      color: #A2AAA3;
-    }
-
-    .lesson-browse {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--emerald);
+    .lesson-placeholder p {
+      color: var(--muted);
       font-size: 12px;
-      border-bottom: 1px solid rgba(11,102,88,.35);
-      transition: .2s;
+      line-height: 1.9;
     }
 
-    .lesson-browse:hover {
-      color: var(--gold);
-      border-color: var(--gold);
+    .lesson-categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .lesson-category {
+      background: white;
+      border: 1px solid rgba(201,164,95,.3);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 12px;
+      text-align: center;
     }
 
     .extra-tasks {
@@ -420,7 +387,13 @@
       outline: none;
     }
 
-    .extra-input::placeholder {
+    .extra-input:focus,
+    .personal-notes:focus {
+      border-color: var(--gold);
+    }
+
+    .extra-input::placeholder,
+    .personal-notes::placeholder {
       color: #A2AAA3;
     }
 
@@ -520,10 +493,6 @@
       outline: none;
     }
 
-    .personal-notes::placeholder {
-      color: #A2AAA3;
-    }
-
     .save-note {
       text-align: center;
       color: var(--muted);
@@ -619,6 +588,10 @@
 
       .add-task-button {
         padding: 0 13px;
+      }
+
+      .lesson-categories {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -729,55 +702,46 @@
               </label>
             </div>
 
-            <!-- اقتراحات أوّاب -->
+            <!-- درس تقترحه أوّاب -->
             <div class="lesson-panel" id="suggestedPanel">
-              <p class="lesson-hint">
-                إليك بعض الموضوعات التي يمكنك البدء بها:
-              </p>
-
-              <div class="suggestion-list">
-                <button type="button" class="suggestion-chip" data-topic="تزكية النفس">تزكية النفس</button>
-                <button type="button" class="suggestion-chip" data-topic="أسماء الله الحسنى">أسماء الله الحسنى</button>
-                <button type="button" class="suggestion-chip" data-topic="تدبّر القرآن">تدبّر القرآن</button>
-                <button type="button" class="suggestion-chip" data-topic="السيرة النبوية">السيرة النبوية</button>
-                <button type="button" class="suggestion-chip" data-topic="فقه العبادات">فقه العبادات</button>
-                <button type="button" class="suggestion-chip" data-topic="قصص الأنبياء">قصص الأنبياء</button>
-                <button type="button" class="suggestion-chip" data-topic="الأخلاق والآداب">الأخلاق والآداب</button>
-                <button type="button" class="suggestion-chip" data-topic="الصبر والتوبة">الصبر والتوبة</button>
+              <div class="lesson-placeholder">
+                <h3>درس اليوم من اقتراح أوّاب</h3>
+                <p>
+                  سيظهر هنا درس محدد من مكتبة أوّاب،
+                  مع عنوانه واسم الشيخ وموضوعه ورابط مشاهدته.
+                </p>
+                <p>
+                  سيتم تفعيل الاقتراحات التلقائية بعد اكتمال
+                  هيكل المنصة وإضافة مكتبة الدروس المعتمدة.
+                </p>
               </div>
-
-              <p class="lesson-hint">
-                اضغط على موضوع ليُضاف إلى خانة الدرس، ويمكنك تغييره أو كتابة موضوع آخر.
-              </p>
             </div>
 
-            <!-- اختيار المستخدم -->
+            <!-- درس أختاره بنفسي -->
             <div class="lesson-panel" id="personalPanel" hidden>
-              <p class="lesson-hint">
-                اكتب اسم الدرس أو الموضوع الذي ترغب في التعلّم عنه،
-                أو استعن بهذه الأفكار:
-              </p>
+              <div class="lesson-placeholder">
+                <h3>اختاري القسم الذي ترغبين في التعلّم منه</h3>
+                <p>
+                  عند اكتمال صفحات الأقسام وإضافة محتواها،
+                  ستتمكنين من الدخول إلى القسم واختيار درس من دروسه.
+                </p>
 
-              <div class="suggestion-list">
-                <button type="button" class="suggestion-chip" data-topic="الصبر">الصبر</button>
-                <button type="button" class="suggestion-chip" data-topic="التوبة">التوبة</button>
-                <button type="button" class="suggestion-chip" data-topic="حسن الظن بالله">حسن الظن بالله</button>
-                <button type="button" class="suggestion-chip" data-topic="الخشوع في الصلاة">الخشوع في الصلاة</button>
-                <button type="button" class="suggestion-chip" data-topic="التوكل على الله">التوكل على الله</button>
-                <button type="button" class="suggestion-chip" data-topic="بر الوالدين">بر الوالدين</button>
+                <div class="lesson-categories">
+                  <div class="lesson-category">معرفة الله</div>
+                  <div class="lesson-category">القرآن</div>
+                  <div class="lesson-category">الحديث النبوي</div>
+                  <div class="lesson-category">الصلاة</div>
+                  <div class="lesson-category">السيرة النبوية</div>
+                  <div class="lesson-category">التزكية</div>
+                  <div class="lesson-category">تدبر القرآن</div>
+                  <div class="lesson-category">مواسم الطاعات</div>
+                  <div class="lesson-category">علوم شرعية</div>
+                  <div class="lesson-category">محرابك</div>
+                  <div class="lesson-category">تلاوات قرآنية</div>
+                </div>
               </div>
             </div>
 
-            <input
-              type="text"
-              class="lesson-input"
-              id="lessonTitle"
-              maxlength="160"
-              placeholder="اكتب اسم الدرس أو الموضوع الذي اخترته...">
-
-            <a href="home.html" class="lesson-browse">
-              تصفّح محتوى أوّاب واختر ما يناسبك ←
-            </a>
           </div>
         </div>
 
@@ -927,7 +891,6 @@
     const progressTrack = document.getElementById("progressTrack");
 
     const personalNotes = document.getElementById("personalNotes");
-    const lessonTitle = document.getElementById("lessonTitle");
     const lessonModes = document.querySelectorAll('input[name="lessonMode"]');
 
     const suggestedPanel = document.getElementById("suggestedPanel");
@@ -983,7 +946,6 @@
         tasks: tasks.map(task => task.checked),
         extraTasks: extraTasks,
         notes: personalNotes.value,
-        lessonTitle: lessonTitle.value,
         lessonMode:
           document.querySelector('input[name="lessonMode"]:checked')?.value
           || "suggested"
@@ -1136,14 +1098,6 @@
       personalPanel.hidden = selectedMode !== "personal";
     }
 
-    // اختيار موضوع من الاقتراحات
-    document.querySelectorAll(".suggestion-chip").forEach(button => {
-      button.addEventListener("click", function () {
-        lessonTitle.value = button.dataset.topic || "";
-        saveData();
-      });
-    });
-
     function restoreData() {
       const data = loadData();
 
@@ -1162,7 +1116,6 @@
           : [];
 
         personalNotes.value = data.notes || "";
-        lessonTitle.value = data.lessonTitle || "";
 
         const selectedMode = data.lessonMode || "suggested";
 
@@ -1185,7 +1138,6 @@
     });
 
     personalNotes.addEventListener("input", saveData);
-    lessonTitle.addEventListener("input", saveData);
 
     lessonModes.forEach(mode => {
       mode.addEventListener("change", function () {
@@ -1208,7 +1160,6 @@
       extraTasks = [];
 
       personalNotes.value = "";
-      lessonTitle.value = "";
 
       lessonModes.forEach(mode => {
         mode.checked = mode.value === "suggested";
