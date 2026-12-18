@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>معرفة الله | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --text: #183D35;
+      --muted: #718078;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .top-bar {
+      background: var(--green);
+      padding: 15px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      color: var(--white);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .back-home {
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .back-home:hover {
+      background: var(--gold);
+      color: var(--green);
+      border-color: var(--gold);
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 35px auto 65px;
+    }
+
+    .hero {
+      background: var(--green);
+      border-radius: 25px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 310px;
+      box-shadow: 0 12px 35px rgba(7,63,56,.12);
+    }
+
+    .hero-content {
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero-description {
+      color: rgba(255,255,255,.85);
+      font-size: 16px;
+      max-width: 460px;
+    }
+
+    .hero-art {
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(201,164,95,.2), transparent 58%),
+        linear-gradient(145deg, #0B6658, #073F38);
+    }
+
+    .arch {
+      width: 65%;
+      height: 82%;
+      max-width: 290px;
+      position: absolute;
+      bottom: -3%;
+      border: 2px solid var(--gold);
+      border-bottom: none;
+      border-radius: 160px 160px 0 0;
+      opacity: .8;
+    }
+
+    .arch::before {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border: 1px solid rgba(201,164,95,.6);
+      border-bottom: none;
+      border-radius: 150px 150px 0 0;
+    }
+
+    .arch-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--gold);
+      font-size: clamp(42px, 7vw, 75px);
+      font-weight: 500;
+      padding-top: 75px;
+    }
+
+    .arch-inner span {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+      color: rgba(246,240,228,.8);
+    }
+
+    .quote-card {
+      margin: 30px 0 45px;
+      background: var(--white);
+      border: 1px solid rgba(201,164,95,.45);
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .quote-label {
+      color: var(--emerald);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .verse {
+      color: var(--green);
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: 600;
+      line-height: 2;
+    }
+
+    .verse-source {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 24px;
+      color: var(--green);
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .branch-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(7,63,56,.09);
+      transition: transform .25s, box-shadow .25s;
+      display: block;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(7,63,56,.1);
+    }
+
+    .branch-image {
+      height: 170px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(201,164,95,.3), transparent 40%),
+        linear-gradient(135deg, #0B6658, #073F38);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .branch-image::before,
+    .branch-image::after {
+      content: "";
+      position: absolute;
+      width: 125px;
+      height: 125px;
+      border: 1px solid rgba(201,164,95,.6);
+      transform: rotate(45deg);
+    }
+
+    .branch-image::after {
+      width: 90px;
+      height: 90px;
+    }
+
+    .branch-symbol {
+      position: relative;
+      z-index: 1;
+      color: var(--gold);
+      font-size: 38px;
+    }
+
+    .branch-info {
+      padding: 20px;
+    }
+
+    .branch-info h3 {
+      color: var(--green);
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .branch-info p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .open-branch {
+      color: var(--emerald);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .open-branch span {
+      margin-right: 5px;
+    }
+
+    footer {
+      background: var(--green);
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 700px) {
+      .top-bar {
+        padding: 12px 5%;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .back-home {
+        font-size: 12px;
+        padding: 7px 12px;
+      }
+
+      main {
+        width: 92%;
+        margin-top: 22px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding: 30px 25px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-art {
+        min-height: 210px;
+      }
+
+      .arch {
+        width: 55%;
+        height: 90%;
+      }
+
+      .arch-inner {
+        padding-top: 48px;
+      }
+
+      .quote-card {
+        padding: 20px 15px;
+        margin: 22px 0 35px;
+      }
+
+      .section-heading h2 {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <a href="home.html" class="brand">أوّاب</a>
+    <a href="home.html" class="back-home">العودة للرئيسية</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">من أبواب أوّاب</p>
+        <h1>معرفة الله</h1>
+        <p class="hero-description">
+          نتعرّف إلى الله من خلال أسمائه الحسنى وصفاته،
+          ونزداد معرفةً به ومحبةً له.
+        </p>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="تصميم زخرفي إسلامي باللون الأخضر والذهبي">
+        <div class="arch"></div>
+        <div class="arch-inner">
+          الله
+          <span>معرفة · محبة · عبودية</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-card">
+      <p class="quote-label">من كتاب الله</p>
+      <p class="verse">
+        ﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا﴾
+      </p>
+      <p class="verse-source">سورة الأعراف · الآية 180</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>ماذا نتعلّم؟</h2>
+        <p>اختر الموضوع الذي تريد التعرّف إليه.</p>
+      </div>
+
+      <div class="branches">
+
+        <a href="asmaa-wa-sifat.html" class="branch-card">
+          <div class="branch-image">
+            <span class="branch-symbol">✦</span>
+          </div>
+
+          <div class="branch-info">
+            <h3>أسماء الله الحسنى وصفاته</h3>
+            <p>
+              نتعرّف إلى أسماء الله الحسنى ومعانيها،
+              وما ثبت في الكتاب والسنة من صفاته.
+            </p>
+            <span class="open-branch">
+              استكشف الموضوع <span>←</span>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>أوّاب</strong>
+    <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</p>
+  </footer>
+
+</body>
+</html>
