@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>خلوتك اليومية مع الله | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --cream: #FBF9F4;
+      --text: #183D35;
+      --muted: #718078;
+      --border: rgba(201,164,95,.28);
+      --shadow: 0 8px 25px rgba(7,63,56,.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    /* الشريط العلوي */
+
+    .topbar {
+      background: rgba(7,63,56,.98);
+      box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+
+    .topbar-inner {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .back-link {
+      color: #F0D9A7;
+      border: 1px solid rgba(201,164,95,.6);
+      border-radius: 30px;
+      padding: 7px 17px;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .back-link:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    /* مقدمة الصفحة */
+
+    .intro {
+      padding: 45px 0 25px;
+      text-align: center;
+    }
+
+    .intro h1 {
+      color: var(--green);
+      font-size: clamp(27px, 4vw, 37px);
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .today-date {
+      color: #9B8150;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* مؤشر الإنجاز */
+
+    .progress-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 25px;
+      margin: 20px 0 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-top h2 {
+      font-size: 17px;
+      color: var(--green);
+    }
+
+    .progress-number {
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 18px;
+      direction: ltr;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 20px;
+      background: #EAEDE8;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to left, var(--gold), var(--emerald));
+      border-radius: 20px;
+      transition: width .35s ease;
+    }
+
+    .progress-caption {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 9px;
+    }
+
+    /* بطاقات المهام */
+
+    .task-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 15px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #EEE9DE;
+    }
+
+    .section-symbol {
+      width: 39px;
+      height: 39px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--ivory);
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .section-title h2 {
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 3px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .task-item:hover {
+      background: #F8F6F0;
+    }
+
+    .task-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border: 1.7px solid #B9C4BB;
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      background: white;
+      transition: .2s;
+    }
+
+    .task-item input[type="checkbox"]:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .task-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      color: white;
+      font-size: 14px;
+      position: absolute;
+      top: -2px;
+      right: 3px;
+    }
+
+    .task-name {
+      color: var(--text);
+      font-size: 15px;
+      flex: 1;
+    }
+
+    .task-item.completed .task-name {
+      color: #89968E;
+      text-decoration: line-through;
+    }
+
+    .optional-label {
+      color: #A1844D;
+      background: #F7F0E2;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* اختيار درس اليوم */
+
+    .lesson-choice {
+      background: #F9F7F1;
+      border-radius: 13px;
+      padding: 16px;
+      margin: 8px 0 10px 35px;
+    }
+
+    .lesson-choice p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .choice-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 12px;
+    }
+
+    .choice-options label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .choice-options input {
+      accent-color: var(--emerald);
+    }
+
+    .lesson-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #DDD8CA;
+      border-radius: 9px;
+      background: white;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .lesson-input:focus,
+    .personal-notes:focus,
+    .extra-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* المهام الإضافية داخل الخلوة */
+
+    .extra-tasks {
+      margin-top: 22px;
+      padding-top: 19px;
+      border-top: 1px solid #EEE9DE;
+    }
+
+    .extra-heading {
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .extra-description {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .extra-add-row {
+      display: flex;
+      gap: 9px;
+      align-items: stretch;
+    }
+
+    .extra-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      border: 1px solid #DDD8CA;
+      border-radius: 10px;
+      background: #FFFDF9;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .extra-input::placeholder {
+      color: #A2AAA3;
+    }
+
+    .add-task-button {
+      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 0 19px;
+      border-radius: 10px;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .add-task-button:hover {
+      background: var(--emerald);
+    }
+
+    .extra-list {
+      display: grid;
+      gap: 3px;
+      margin-top: 12px;
+    }
+
+    .extra-task-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px;
+      border-radius: 10px;
+    }
+
+    .extra-task-row:hover {
+      background: #F8F6F0;
+    }
+
+    .extra-task-row .task-item {
+      flex: 1;
+      min-width: 0;
+      padding: 3px;
+    }
+
+    .delete-task-button {
+      border: 0;
+      background: transparent;
+      color: #A66E5B;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .delete-task-button:hover {
+      background: #F8ECE7;
+    }
+
+    .no-extra-tasks {
+      color: #9AA39C;
+      font-size: 12px;
+      padding: 8px 4px;
+    }
+
+    /* المساحة الشخصية */
+
+    .personal-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .personal-card h2 {
+      color: var(--green);
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .personal-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .personal-notes {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      padding: 13px;
+      border: 1px solid #DDD8CA;
+      border-radius: 12px;
+      background: #FFFDF9;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.9;
+      outline: none;
+    }
+
+    .personal-notes::placeholder {
+      color: #A2AAA3;
+    }
+
+    /* الحفظ وإعادة الضبط */
+
+    .save-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 15px 0 20px;
+    }
+
+    .reset-area {
+      text-align: center;
+      padding-bottom: 45px;
+    }
+
+    .reset-button {
+      border: 1px solid #D6B6A8;
+      color: #9B5947;
+      background: transparent;
+      padding: 9px 22px;
+      border-radius: 25px;
+      font-size: 13px;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .reset-button:hover {
+      background: #F8ECE7;
+    }
+
+    footer {
+      background: #052F2A;
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      display: block;
+      color: #F0D9A7;
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 26px);
+      }
+
+      .topbar-inner {
+        min-height: 65px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .intro {
+        padding-top: 35px;
+      }
+
+      .intro p {
+        font-size: 14px;
+      }
+
+      .task-section,
+      .personal-card {
+        padding: 18px 14px;
+      }
+
+      .section-title h2 {
+        font-size: 17px;
+      }
+
+      .task-name {
+        font-size: 14px;
+      }
+
+      .lesson-choice {
+        margin-left: 0;
+      }
+
+      .progress-card {
+        padding: 18px;
+      }
+
+      .extra-add-row {
+        gap: 7px;
+      }
+
+      .add-task-button {
+        padding: 0 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+
+      <a href="home.html" class="brand">
+        <img src="logo.png" alt="شعار أوّاب">
+        <span>أوّاب</span>
+      </a>
+
+      <a href="home.html" class="back-link">
+        العودة للرئيسية
+      </a>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- مقدمة الخلوة -->
+    <section class="intro">
+      <h1>خلوتك اليومية مع الله</h1>
+
+      <p>
+        لحظات صغيرة تجمع فيها قلبك على الطاعة،
+        وتتابع خطواتك اليومية برفق وطمأنينة.
+        ليس المطلوب الكمال، وإنما صدق السعي والعودة كلما تعثّرت.
+      </p>
+
+      <div class="today-date" id="todayDate"></div>
+    </section>
+
+    <!-- مؤشر الإنجاز -->
+    <section class="progress-card">
+
+      <div class="progress-top">
+        <h2>إنجازك اليومي</h2>
+        <span class="progress-number" id="progressNumber">0 / 14</span>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="نسبة إنجاز المهام اليومية"
+        aria-valuemin="0"
+        aria-valuemax="14"
+        aria-valuenow="0"
+        id="progressTrack">
+
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p class="progress-caption" id="progressCaption">
+        ابدأ يومك بخطوة صغيرة، فكل عمل صالح له أثر.
+      </p>
+
+    </section>
+
+    <!-- الأوراد اليومية والمهام الإضافية -->
+    <section class="task-section">
+
+      <div class="section-title">
+        <div class="section-symbol">۞</div>
+        <div>
+          <h2>أورادك ومهامك اليومية</h2>
+          <p>اجعل لنفسك نصيبًا من الذكر والعلم والقراءة والعمل.</p>
+        </div>
+      </div>
+
+      <div class="task-list">
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">ورد القرآن الكريم</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">أذكار الصباح</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">أذكار المساء</span>
+        </label>
+
+        <div>
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="task-name">درس اليوم</span>
+          </label>
+
+          <div class="lesson-choice">
+            <p>اختَر ما يناسبك اليوم:</p>
+
+            <div class="choice-options">
+              <label>
+                <input type="radio" name="lessonMode" value="suggested" checked>
+                درس تقترحه أوّاب
+              </label>
+
+              <label>
+                <input type="radio" name="lessonMode" value="personal">
+                درس أختاره بنفسي
+              </label>
+            </div>
+
+            <input
+              type="text"
+              class="lesson-input"
+              id="lessonTitle"
+              placeholder="اسم الدرس أو رابطه (اختياري)">
+          </div>
+        </div>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">التعرّف إلى اسم من أسماء الله الحسنى</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">المناجاة والدعاء</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">ورد القراءة</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صدقة اليوم</span>
+        </label>
+
+      </div>
+
+      <!-- المهام الإضافية جزء من الخلوة نفسها -->
+      <div class="extra-tasks">
+
+        <h3 class="extra-heading">مهام إضافية اليوم</h3>
+
+        <p class="extra-description">
+          أضف أي عمل تحب إنجازه اليوم، وسيتاح لك متابعته ضمن قائمة الخلوة.
+        </p>
+
+        <div class="extra-add-row">
+          <input
+            type="text"
+            id="extraTaskInput"
+            class="extra-input"
+            maxlength="120"
+            placeholder="اكتب المهمة التي تريد إضافتها...">
+
+          <button
+            type="button"
+            class="add-task-button"
+            id="addTaskButton">
+            + إضافة المهمة
+          </button>
+        </div>
+
+        <div class="extra-list" id="extraTaskList">
+          <p class="no-extra-tasks">
+            لم تضف مهام إضافية بعد.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- الصلوات -->
+    <section class="task-section">
+
+      <div class="section-title">
+        <div class="section-symbol">۩</div>
+        <div>
+          <h2>صلواتك الخمس</h2>
+          <p>متابعة يومية للصلوات المفروضة.</p>
+        </div>
+      </div>
+
+      <div class="task-list">
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صلاة الفجر</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صلاة الظهر</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صلاة العصر</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صلاة المغرب</span>
+        </label>
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">صلاة العشاء</span>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- قيام الليل -->
+    <section class="task-section">
+
+      <div class="section-title">
+        <div class="section-symbol">✧</div>
+        <div>
+          <h2>من قيام الليل</h2>
+          <p>باب خير مفتوح، وخطوة اختيارية بحسب استطاعتك.</p>
+        </div>
+      </div>
+
+      <div class="task-list">
+
+        <label class="task-item">
+          <input type="checkbox" class="daily-task">
+          <span class="task-name">قيام الليل أو صلاة الشفع والوتر</span>
+          <span class="optional-label">اختياري</span>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- المساحة الشخصية -->
+    <section class="personal-card">
+
+      <h2>مساحتك الخاصة</h2>
+
+      <p>
+        اكتب دعاءً تريد تذكّره، أو فكرة تحب الاحتفاظ بها،
+        أو ملاحظة تخص يومك.
+      </p>
+
+      <textarea
+        class="personal-notes"
+        id="personalNotes"
+        placeholder="مساحة خاصة بك... اكتب ما تحب أن تتذكره اليوم."></textarea>
+
+    </section>
+
+    <p class="save-note">
+      ✓ يتم حفظ إنجازاتك ومهامك وملاحظاتك تلقائيًا على هذا الجهاز.
+    </p>
+
+    <div class="reset-area">
+      <button class="reset-button" id="resetButton">
+        إعادة ضبط اليوم
+      </button>
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>أوّاب</strong>
+    نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "awab-daily-checklist";
+
+    const tasks = Array.from(
+      document.querySelectorAll(".daily-task")
+    );
+
+    const progressNumber = document.getElementById("progressNumber");
+    const progressFill = document.getElementById("progressFill");
+    const progressCaption = document.getElementById("progressCaption");
+    const progressTrack = document.getElementById("progressTrack");
+
+    const personalNotes = document.getElementById("personalNotes");
+    const lessonTitle = document.getElementById("lessonTitle");
+    const lessonModes = document.querySelectorAll('input[name="lessonMode"]');
+
+    const extraTaskInput = document.getElementById("extraTaskInput");
+    const addTaskButton = document.getElementById("addTaskButton");
+    const extraTaskList = document.getElementById("extraTaskList");
+
+    const resetButton = document.getElementById("resetButton");
+
+    let extraTasks = [];
+
+    // تاريخ اليوم المحلي
+    function getTodayKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    document.getElementById("todayDate").textContent =
+      new Date().toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+    // قراءة البيانات المحفوظة
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) return null;
+
+        const data = JSON.parse(saved);
+
+        if (data.date !== getTodayKey()) {
+          return null;
+        }
+
+        return data;
+
+      } catch (error) {
+        return null;
+      }
+    }
+
+    // حفظ جميع بيانات الخلوة
+    function saveData() {
+      const data = {
+        date: getTodayKey(),
+
+        tasks: tasks.map(task => task.checked),
+
+        extraTasks: extraTasks,
+
+        notes: personalNotes.value,
+
+        lessonTitle: lessonTitle.value,
+
+        lessonMode:
+          document.querySelector('input[name="lessonMode"]:checked')?.value
+          || "suggested"
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (error) {
+        console.warn("تعذّر حفظ البيانات محليًا.");
+      }
+
+      updateProgress();
+    }
+
+    // تحديث مؤشر الإنجاز
+    function updateProgress() {
+      const completedBase = tasks.filter(task => task.checked).length;
+      const completedExtra = extraTasks.filter(task => task.done).length;
+
+      const total = tasks.length + extraTasks.length;
+      const completed = completedBase + completedExtra;
+
+      const percentage = total === 0 ? 0 : (completed / total) * 100;
+
+      progressNumber.textContent = `${completed} / ${total}`;
+      progressFill.style.width = `${percentage}%`;
+
+      progressTrack.setAttribute("aria-valuemax", total);
+      progressTrack.setAttribute("aria-valuenow", completed);
+
+      if (completed === 0) {
+        progressCaption.textContent =
+          "ابدأ يومك بخطوة صغيرة، فكل عمل صالح له أثر.";
+
+      } else if (completed < total) {
+        progressCaption.textContent =
+          `أحسنت، أنجزت ${completed} من ${total}. واصل برفق وعلى قدر استطاعتك.`;
+
+      } else {
+        progressCaption.textContent =
+          "ما شاء الله، أتممت قائمة اليوم. نسأل الله القبول والثبات.";
+      }
+    }
+
+    // تحديث شكل المهام الأساسية
+    function updateTaskStyles() {
+      tasks.forEach(task => {
+        const label = task.closest(".task-item");
+
+        if (label) {
+          label.classList.toggle("completed", task.checked);
+        }
+      });
+    }
+
+    // عرض المهام الإضافية
+    function renderExtraTasks() {
+      extraTaskList.replaceChildren();
+
+      if (extraTasks.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "no-extra-tasks";
+        emptyMessage.textContent = "لم تضف مهام إضافية بعد.";
+        extraTaskList.appendChild(emptyMessage);
+        return;
+      }
+
+      extraTasks.forEach((task, index) => {
+        const row = document.createElement("div");
+        row.className = "extra-task-row";
+
+        const label = document.createElement("label");
+        label.className = "task-item";
+
+        if (task.done) {
+          label.classList.add("completed");
+        }
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.setAttribute("aria-label", "إنجاز المهمة");
+
+        checkbox.addEventListener("change", function () {
+          extraTasks[index].done = checkbox.checked;
+          renderExtraTasks();
+          saveData();
+        });
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.text;
+
+        label.appendChild(checkbox);
+        label.appendChild(name);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-task-button";
+        deleteButton.textContent = "حذف";
+        deleteButton.setAttribute("aria-label", "حذف المهمة");
+
+        deleteButton.addEventListener("click", function () {
+          extraTasks.splice(index, 1);
+          renderExtraTasks();
+          saveData();
+        });
+
+        row.appendChild(label);
+        row.appendChild(deleteButton);
+
+        extraTaskList.appendChild(row);
+      });
+    }
+
+    // إضافة مهمة جديدة
+    function addExtraTask() {
+      const taskText = extraTaskInput.value.trim();
+
+      if (!taskText) {
+        extraTaskInput.focus();
+        return;
+      }
+
+      extraTasks.push({
+        text: taskText,
+        done: false
+      });
+
+      extraTaskInput.value = "";
+
+      renderExtraTasks();
+      saveData();
+
+      extraTaskInput.focus();
+    }
+
+    addTaskButton.addEventListener("click", addExtraTask);
+
+    extraTaskInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addExtraTask();
+      }
+    });
+
+    // استعادة البيانات المحفوظة
+    function restoreData() {
+      const data = loadData();
+
+      if (data) {
+        tasks.forEach((task, index) => {
+          task.checked = Boolean(data.tasks?.[index]);
+        });
+
+        extraTasks = Array.isArray(data.extraTasks)
+          ? data.extraTasks
+              .filter(item => item && typeof item.text === "string")
+              .map(item => ({
+                text: item.text,
+                done: Boolean(item.done)
+              }))
+          : [];
+
+        personalNotes.value = data.notes || "";
+        lessonTitle.value = data.lessonTitle || "";
+
+        const selectedMode = data.lessonMode || "suggested";
+
+        lessonModes.forEach(mode => {
+          mode.checked = mode.value === selectedMode;
+        });
+      }
+
+      updateTaskStyles();
+      renderExtraTasks();
+      updateProgress();
+    }
+
+    // حفظ تغييرات المهام الأساسية
+    tasks.forEach(task => {
+      task.addEventListener("change", function () {
+        updateTaskStyles();
+        saveData();
+      });
+    });
+
+    personalNotes.addEventListener("input", saveData);
+    lessonTitle.addEventListener("input", saveData);
+
+    lessonModes.forEach(mode => {
+      mode.addEventListener("change", saveData);
+    });
+
+    // إعادة ضبط اليوم
+    resetButton.addEventListener("click", function () {
+      const confirmed = confirm(
+        "هل تريد إعادة ضبط إنجازات اليوم ومهامك الإضافية وملاحظاتك؟"
+      );
+
+      if (!confirmed) return;
+
+      tasks.forEach(task => {
+        task.checked = false;
+      });
+
+      extraTasks = [];
+
+      personalNotes.value = "";
+      lessonTitle.value = "";
+
+      lessonModes.forEach(mode => {
+        mode.checked = mode.value === "suggested";
+      });
+
+      updateTaskStyles();
+      renderExtraTasks();
+      saveData();
+    });
+
+    // تشغيل الصفحة
+    restoreData();
+
+  </script>
+
+</body>
+</html>
