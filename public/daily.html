@@ -50,8 +50,6 @@
       margin: auto;
     }
 
-    /* الشريط العلوي */
-
     .topbar {
       background: rgba(7,63,56,.98);
       box-shadow: 0 4px 18px rgba(0,0,0,.12);
@@ -94,8 +92,6 @@
       color: var(--green);
     }
 
-    /* مقدمة الصفحة */
-
     .intro {
       padding: 45px 0 25px;
       text-align: center;
@@ -119,8 +115,6 @@
       font-size: 14px;
       margin-top: 12px;
     }
-
-    /* مؤشر الإنجاز */
 
     .progress-card {
       background: white;
@@ -172,8 +166,6 @@
       font-size: 12px;
       margin-top: 9px;
     }
-
-    /* بطاقات المهام */
 
     .task-section {
       background: white;
@@ -288,21 +280,21 @@
     .lesson-choice {
       background: #F9F7F1;
       border-radius: 13px;
-      padding: 16px;
+      padding: 17px;
       margin: 8px 0 10px 35px;
     }
 
-    .lesson-choice p {
+    .lesson-choice > p {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .choice-options {
       display: flex;
       flex-wrap: wrap;
       gap: 15px;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
 
     .choice-options label {
@@ -315,6 +307,45 @@
 
     .choice-options input {
       accent-color: var(--emerald);
+    }
+
+    .lesson-panel {
+      padding-top: 5px;
+    }
+
+    .lesson-panel[hidden] {
+      display: none;
+    }
+
+    .lesson-hint {
+      color: #87928A;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .suggestion-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .suggestion-chip {
+      border: 1px solid rgba(201,164,95,.35);
+      background: #FFFCF5;
+      color: #9B8150;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .suggestion-chip:hover,
+    .suggestion-chip:focus-visible {
+      background: #F3EBD9;
+      border-color: var(--gold);
+      color: var(--green);
     }
 
     .lesson-input {
@@ -334,7 +365,23 @@
       border-color: var(--gold);
     }
 
-    /* المهام الإضافية داخل الخلوة */
+    .lesson-input::placeholder {
+      color: #A2AAA3;
+    }
+
+    .lesson-browse {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--emerald);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(11,102,88,.35);
+      transition: .2s;
+    }
+
+    .lesson-browse:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
 
     .extra-tasks {
       margin-top: 22px;
@@ -438,8 +485,6 @@
       padding: 8px 4px;
     }
 
-    /* المساحة الشخصية */
-
     .personal-card {
       background: white;
       border: 1px solid var(--border);
@@ -478,8 +523,6 @@
     .personal-notes::placeholder {
       color: #A2AAA3;
     }
-
-    /* الحفظ وإعادة الضبط */
 
     .save-note {
       text-align: center;
@@ -593,40 +636,30 @@
 
 <body>
 
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="container topbar-inner">
-
       <a href="home.html" class="brand">
         <img src="logo.png" alt="شعار أوّاب">
         <span>أوّاب</span>
       </a>
 
-      <a href="home.html" class="back-link">
-        العودة للرئيسية
-      </a>
-
+      <a href="home.html" class="back-link">العودة للرئيسية</a>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- مقدمة الخلوة -->
     <section class="intro">
       <h1>خلوتك اليومية مع الله</h1>
-
       <p>
         لحظات صغيرة تجمع فيها قلبك على الطاعة،
         وتتابع خطواتك اليومية برفق وطمأنينة.
         ليس المطلوب الكمال، وإنما صدق السعي والعودة كلما تعثّرت.
       </p>
-
       <div class="today-date" id="todayDate"></div>
     </section>
 
-    <!-- مؤشر الإنجاز -->
     <section class="progress-card">
-
       <div class="progress-top">
         <h2>إنجازك اليومي</h2>
         <span class="progress-number" id="progressNumber">0 / 14</span>
@@ -640,17 +673,14 @@
         aria-valuemax="14"
         aria-valuenow="0"
         id="progressTrack">
-
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
       <p class="progress-caption" id="progressCaption">
         ابدأ يومك بخطوة صغيرة، فكل عمل صالح له أثر.
       </p>
-
     </section>
 
-    <!-- الأوراد اليومية والمهام الإضافية -->
     <section class="task-section">
 
       <div class="section-title">
@@ -685,7 +715,7 @@
           </label>
 
           <div class="lesson-choice">
-            <p>اختَر ما يناسبك اليوم:</p>
+            <p>كيف تحب أن تختار درس اليوم؟</p>
 
             <div class="choice-options">
               <label>
@@ -699,11 +729,55 @@
               </label>
             </div>
 
+            <!-- اقتراحات أوّاب -->
+            <div class="lesson-panel" id="suggestedPanel">
+              <p class="lesson-hint">
+                إليك بعض الموضوعات التي يمكنك البدء بها:
+              </p>
+
+              <div class="suggestion-list">
+                <button type="button" class="suggestion-chip" data-topic="تزكية النفس">تزكية النفس</button>
+                <button type="button" class="suggestion-chip" data-topic="أسماء الله الحسنى">أسماء الله الحسنى</button>
+                <button type="button" class="suggestion-chip" data-topic="تدبّر القرآن">تدبّر القرآن</button>
+                <button type="button" class="suggestion-chip" data-topic="السيرة النبوية">السيرة النبوية</button>
+                <button type="button" class="suggestion-chip" data-topic="فقه العبادات">فقه العبادات</button>
+                <button type="button" class="suggestion-chip" data-topic="قصص الأنبياء">قصص الأنبياء</button>
+                <button type="button" class="suggestion-chip" data-topic="الأخلاق والآداب">الأخلاق والآداب</button>
+                <button type="button" class="suggestion-chip" data-topic="الصبر والتوبة">الصبر والتوبة</button>
+              </div>
+
+              <p class="lesson-hint">
+                اضغط على موضوع ليُضاف إلى خانة الدرس، ويمكنك تغييره أو كتابة موضوع آخر.
+              </p>
+            </div>
+
+            <!-- اختيار المستخدم -->
+            <div class="lesson-panel" id="personalPanel" hidden>
+              <p class="lesson-hint">
+                اكتب اسم الدرس أو الموضوع الذي ترغب في التعلّم عنه،
+                أو استعن بهذه الأفكار:
+              </p>
+
+              <div class="suggestion-list">
+                <button type="button" class="suggestion-chip" data-topic="الصبر">الصبر</button>
+                <button type="button" class="suggestion-chip" data-topic="التوبة">التوبة</button>
+                <button type="button" class="suggestion-chip" data-topic="حسن الظن بالله">حسن الظن بالله</button>
+                <button type="button" class="suggestion-chip" data-topic="الخشوع في الصلاة">الخشوع في الصلاة</button>
+                <button type="button" class="suggestion-chip" data-topic="التوكل على الله">التوكل على الله</button>
+                <button type="button" class="suggestion-chip" data-topic="بر الوالدين">بر الوالدين</button>
+              </div>
+            </div>
+
             <input
               type="text"
               class="lesson-input"
               id="lessonTitle"
-              placeholder="اسم الدرس أو رابطه (اختياري)">
+              maxlength="160"
+              placeholder="اكتب اسم الدرس أو الموضوع الذي اخترته...">
+
+            <a href="home.html" class="lesson-browse">
+              تصفّح محتوى أوّاب واختر ما يناسبك ←
+            </a>
           </div>
         </div>
 
@@ -729,11 +803,8 @@
 
       </div>
 
-      <!-- المهام الإضافية جزء من الخلوة نفسها -->
       <div class="extra-tasks">
-
         <h3 class="extra-heading">مهام إضافية اليوم</h3>
-
         <p class="extra-description">
           أضف أي عمل تحب إنجازه اليوم، وسيتاح لك متابعته ضمن قائمة الخلوة.
         </p>
@@ -746,27 +817,19 @@
             maxlength="120"
             placeholder="اكتب المهمة التي تريد إضافتها...">
 
-          <button
-            type="button"
-            class="add-task-button"
-            id="addTaskButton">
+          <button type="button" class="add-task-button" id="addTaskButton">
             + إضافة المهمة
           </button>
         </div>
 
         <div class="extra-list" id="extraTaskList">
-          <p class="no-extra-tasks">
-            لم تضف مهام إضافية بعد.
-          </p>
+          <p class="no-extra-tasks">لم تضف مهام إضافية بعد.</p>
         </div>
-
       </div>
 
     </section>
 
-    <!-- الصلوات -->
     <section class="task-section">
-
       <div class="section-title">
         <div class="section-symbol">۩</div>
         <div>
@@ -776,7 +839,6 @@
       </div>
 
       <div class="task-list">
-
         <label class="task-item">
           <input type="checkbox" class="daily-task">
           <span class="task-name">صلاة الفجر</span>
@@ -801,13 +863,10 @@
           <input type="checkbox" class="daily-task">
           <span class="task-name">صلاة العشاء</span>
         </label>
-
       </div>
     </section>
 
-    <!-- قيام الليل -->
     <section class="task-section">
-
       <div class="section-title">
         <div class="section-symbol">✧</div>
         <div>
@@ -817,21 +876,16 @@
       </div>
 
       <div class="task-list">
-
         <label class="task-item">
           <input type="checkbox" class="daily-task">
           <span class="task-name">قيام الليل أو صلاة الشفع والوتر</span>
           <span class="optional-label">اختياري</span>
         </label>
-
       </div>
     </section>
 
-    <!-- المساحة الشخصية -->
     <section class="personal-card">
-
       <h2>مساحتك الخاصة</h2>
-
       <p>
         اكتب دعاءً تريد تذكّره، أو فكرة تحب الاحتفاظ بها،
         أو ملاحظة تخص يومك.
@@ -841,7 +895,6 @@
         class="personal-notes"
         id="personalNotes"
         placeholder="مساحة خاصة بك... اكتب ما تحب أن تتذكره اليوم."></textarea>
-
     </section>
 
     <p class="save-note">
@@ -877,6 +930,9 @@
     const lessonTitle = document.getElementById("lessonTitle");
     const lessonModes = document.querySelectorAll('input[name="lessonMode"]');
 
+    const suggestedPanel = document.getElementById("suggestedPanel");
+    const personalPanel = document.getElementById("personalPanel");
+
     const extraTaskInput = document.getElementById("extraTaskInput");
     const addTaskButton = document.getElementById("addTaskButton");
     const extraTaskList = document.getElementById("extraTaskList");
@@ -885,7 +941,6 @@
 
     let extraTasks = [];
 
-    // تاريخ اليوم المحلي
     function getTodayKey() {
       const now = new Date();
       const year = now.getFullYear();
@@ -903,7 +958,6 @@
         day: "numeric"
       });
 
-    // قراءة البيانات المحفوظة
     function loadData() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -923,19 +977,13 @@
       }
     }
 
-    // حفظ جميع بيانات الخلوة
     function saveData() {
       const data = {
         date: getTodayKey(),
-
         tasks: tasks.map(task => task.checked),
-
         extraTasks: extraTasks,
-
         notes: personalNotes.value,
-
         lessonTitle: lessonTitle.value,
-
         lessonMode:
           document.querySelector('input[name="lessonMode"]:checked')?.value
           || "suggested"
@@ -950,7 +998,6 @@
       updateProgress();
     }
 
-    // تحديث مؤشر الإنجاز
     function updateProgress() {
       const completedBase = tasks.filter(task => task.checked).length;
       const completedExtra = extraTasks.filter(task => task.done).length;
@@ -980,7 +1027,6 @@
       }
     }
 
-    // تحديث شكل المهام الأساسية
     function updateTaskStyles() {
       tasks.forEach(task => {
         const label = task.closest(".task-item");
@@ -991,7 +1037,6 @@
       });
     }
 
-    // عرض المهام الإضافية
     function renderExtraTasks() {
       extraTaskList.replaceChildren();
 
@@ -1051,7 +1096,6 @@
       });
     }
 
-    // إضافة مهمة جديدة
     function addExtraTask() {
       const taskText = extraTaskInput.value.trim();
 
@@ -1082,7 +1126,24 @@
       }
     });
 
-    // استعادة البيانات المحفوظة
+    // إظهار لوحة الاختيار المناسبة
+    function updateLessonMode() {
+      const selectedMode =
+        document.querySelector('input[name="lessonMode"]:checked')?.value
+        || "suggested";
+
+      suggestedPanel.hidden = selectedMode !== "suggested";
+      personalPanel.hidden = selectedMode !== "personal";
+    }
+
+    // اختيار موضوع من الاقتراحات
+    document.querySelectorAll(".suggestion-chip").forEach(button => {
+      button.addEventListener("click", function () {
+        lessonTitle.value = button.dataset.topic || "";
+        saveData();
+      });
+    });
+
     function restoreData() {
       const data = loadData();
 
@@ -1110,12 +1171,12 @@
         });
       }
 
+      updateLessonMode();
       updateTaskStyles();
       renderExtraTasks();
       updateProgress();
     }
 
-    // حفظ تغييرات المهام الأساسية
     tasks.forEach(task => {
       task.addEventListener("change", function () {
         updateTaskStyles();
@@ -1127,10 +1188,12 @@
     lessonTitle.addEventListener("input", saveData);
 
     lessonModes.forEach(mode => {
-      mode.addEventListener("change", saveData);
+      mode.addEventListener("change", function () {
+        updateLessonMode();
+        saveData();
+      });
     });
 
-    // إعادة ضبط اليوم
     resetButton.addEventListener("click", function () {
       const confirmed = confirm(
         "هل تريد إعادة ضبط إنجازات اليوم ومهامك الإضافية وملاحظاتك؟"
@@ -1151,14 +1214,13 @@
         mode.checked = mode.value === "suggested";
       });
 
+      updateLessonMode();
       updateTaskStyles();
       renderExtraTasks();
       saveData();
     });
 
-    // تشغيل الصفحة
     restoreData();
-
   </script>
 
 </body>
