@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>أسماء الله الحسنى وصفاته | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --text: #183D35;
+      --muted: #718078;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .top-bar {
+      background: var(--green);
+      padding: 15px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      color: var(--white);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .nav-link:hover {
+      background: var(--gold);
+      color: var(--green);
+      border-color: var(--gold);
+    }
+
+    main {
+      width: min(1050px, 90%);
+      margin: 35px auto 65px;
+    }
+
+    .hero {
+      background: var(--green);
+      border-radius: 25px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      min-height: 270px;
+      box-shadow: 0 12px 35px rgba(7,63,56,.12);
+    }
+
+    .hero-content {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    h1 {
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero-description {
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      max-width: 470px;
+    }
+
+    .hero-art {
+      min-height: 270px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(201,164,95,.2), transparent 58%),
+        linear-gradient(145deg, #0B6658, #073F38);
+    }
+
+    .arch {
+      width: 65%;
+      height: 85%;
+      max-width: 270px;
+      position: absolute;
+      bottom: -3%;
+      border: 2px solid var(--gold);
+      border-bottom: none;
+      border-radius: 160px 160px 0 0;
+      opacity: .8;
+    }
+
+    .arch::before {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border: 1px solid rgba(201,164,95,.6);
+      border-bottom: none;
+      border-radius: 150px 150px 0 0;
+    }
+
+    .arch-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--gold);
+      font-size: 43px;
+      font-weight: 500;
+      padding-top: 65px;
+    }
+
+    .arch-inner span {
+      display: block;
+      font-size: 13px;
+      margin-top: 5px;
+      color: rgba(246,240,228,.8);
+    }
+
+    .quote-card {
+      margin: 28px 0 42px;
+      background: var(--white);
+      border: 1px solid rgba(201,164,95,.45);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .verse {
+      color: var(--green);
+      font-size: clamp(19px, 3vw, 24px);
+      font-weight: 600;
+      line-height: 2;
+    }
+
+    .verse-source {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 24px;
+      color: var(--green);
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .lessons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .lesson-card {
+      background: var(--white);
+      border: 1px solid rgba(7,63,56,.09);
+      border-radius: 18px;
+      overflow: hidden;
+      display: block;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(7,63,56,.1);
+    }
+
+    .lesson-art {
+      height: 135px;
+      background:
+        radial-gradient(circle at center, rgba(201,164,95,.25), transparent 45%),
+        linear-gradient(135deg, #0B6658, #073F38);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lesson-art::before,
+    .lesson-art::after {
+      content: "";
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      border: 1px solid rgba(201,164,95,.65);
+      transform: rotate(45deg);
+    }
+
+    .lesson-art::after {
+      width: 68px;
+      height: 68px;
+    }
+
+    .lesson-symbol {
+      position: relative;
+      z-index: 1;
+      color: var(--gold);
+      font-size: 34px;
+    }
+
+    .lesson-info {
+      padding: 18px;
+    }
+
+    .lesson-info h3 {
+      color: var(--green);
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .lesson-info p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    .open-lesson {
+      color: var(--emerald);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .open-lesson span {
+      margin-right: 5px;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid rgba(201,164,95,.6);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--green);
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 700px) {
+      .top-bar {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .navigation {
+        gap: 6px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+
+      main {
+        width: 92%;
+        margin-top: 22px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding: 28px 23px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-art {
+        min-height: 200px;
+      }
+
+      .arch {
+        width: 55%;
+      }
+
+      .arch-inner {
+        padding-top: 45px;
+      }
+
+      .quote-card {
+        padding: 19px 14px;
+        margin: 22px 0 32px;
+      }
+
+      .section-heading h2 {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <a href="home.html" class="brand">أوّاب</a>
+
+    <nav class="navigation">
+      <a href="maerifat-allah.html" class="nav-link">العودة للقسم</a>
+      <a href="home.html" class="nav-link">الرئيسية</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>أسماء الله الحسنى وصفاته</h1>
+
+        <p class="hero-description">
+          نتعلّم أسماء الله الحسنى ومعانيها،
+          ونتعرّف إلى ما ثبت في الكتاب والسنة من صفاته،
+          لنزداد معرفةً بالله وتعظيمًا له.
+        </p>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="تصميم زخرفي إسلامي باللون الأخضر والذهبي">
+        <div class="arch"></div>
+        <div class="arch-inner">
+          الله
+          <span>الأسماء الحسنى والصفات</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-card">
+      <p class="verse">
+        ﴿هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ هُوَ الرَّحْمَٰنُ الرَّحِيمُ﴾
+      </p>
+      <p class="verse-source">سورة الحشر · الآية 22</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>الدروس</h2>
+        <p>اختر الاسم الذي تريد التعرّف إلى معناه.</p>
+      </div>
+
+      <div class="lessons">
+
+        <a href="#" class="lesson-card" data-lesson="التواب">
+          <div class="lesson-art">
+            <span class="lesson-symbol">✦</span>
+          </div>
+          <div class="lesson-info">
+            <h3>اسم الله التواب</h3>
+            <p>نتعرّف إلى معنى اسم الله التواب وما يدل عليه.</p>
+            <span class="open-lesson">عرض الدرس <span>←</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="lesson-card" data-lesson="الرحيم">
+          <div class="lesson-art">
+            <span class="lesson-symbol">✧</span>
+          </div>
+          <div class="lesson-info">
+            <h3>اسم الله الرحيم</h3>
+            <p>نتأمل معنى اسم الله الرحيم وآثار رحمته.</p>
+            <span class="open-lesson">عرض الدرس <span>←</span></span>
+          </div>
+        </a>
+
+        <a href="#" class="lesson-card" data-lesson="الخبير">
+          <div class="lesson-art">
+            <span class="lesson-symbol">◇</span>
+          </div>
+          <div class="lesson-info">
+            <h3>اسم الله الخبير</h3>
+            <p>نتعرّف إلى معنى اسم الله الخبير وما يدل عليه.</p>
+            <span class="open-lesson">عرض الدرس <span>←</span></span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="notice" id="lessonNotice" role="status">
+        صفحة عرض الدرس قيد الإعداد، وسنربط الدروس بها بعد إنشائها.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>أوّاب</strong>
+    <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</p>
+  </footer>
+
+  <script>
+    const lessonCards = document.querySelectorAll('.lesson-card');
+    const lessonNotice = document.getElementById('lessonNotice');
+
+    lessonCards.forEach(card => {
+      card.addEventListener('click', function(event) {
+        event.preventDefault();
+        lessonNotice.style.display = 'block';
+        lessonNotice.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
