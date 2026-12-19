@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+
+  <title>الكتب | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --text: #183D35;
+      --muted: #71847D;
+      --white: #FFFCF6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background: var(--green);
+      color: var(--ivory);
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .top-links a {
+      transition: color .25s ease;
+    }
+
+    .top-links a:hover {
+      color: var(--gold);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 30px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 23px;
+      margin-bottom: 13px;
+      letter-spacing: 5px;
+    }
+
+    h1 {
+      color: var(--green);
+      font-size: clamp(30px, 5vw, 43px);
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      color: #63766E;
+      font-size: 17px;
+      line-height: 2;
+      margin: 0 auto;
+      max-width: 650px;
+    }
+
+    .content-area {
+      width: min(850px, 90%);
+      margin: 30px auto 65px;
+    }
+
+    .empty-state {
+      background: var(--white);
+      border: 1px solid rgba(201, 164, 95, .45);
+      border-radius: 22px;
+      padding: 55px 25px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(7, 63, 56, .045);
+    }
+
+    .icon-frame {
+      width: 88px;
+      height: 88px;
+      border: 1px solid rgba(201, 164, 95, .7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 25px;
+      background: #F8F3E9;
+      color: var(--emerald);
+    }
+
+    .icon-frame svg {
+      width: 42px;
+      height: 42px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .empty-state h2 {
+      color: var(--green);
+      font-size: 23px;
+      margin: 0 0 14px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 11px 27px;
+      border-radius: 30px;
+      font-size: 14px;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .primary-button {
+      background: var(--green);
+      color: var(--ivory);
+    }
+
+    .primary-button:hover {
+      background: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      border: 1px solid var(--gold);
+      color: var(--green);
+    }
+
+    .secondary-button:hover {
+      background: rgba(201, 164, 95, .12);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: var(--green);
+      color: var(--ivory);
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .top-links {
+        justify-content: center;
+        gap: 17px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .empty-state {
+        padding: 42px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="home.html">أوّاب</a>
+
+    <nav class="top-links" aria-label="التنقل الرئيسي">
+      <a href="home.html">الرئيسية</a>
+      <a href="library.html">المكتبة</a>
+      <a href="daily.html">خلوتك اليومية</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="ornament" aria-hidden="true">✦ ❖ ✦</div>
+
+      <h1>الكتب</h1>
+
+      <p>
+        هنا مساحة للكتب والمراجع والمواد المقروءة،
+        التي تعينك على طلب العلم والتعلّم والتدبّر.
+      </p>
+    </section>
+
+    <section class="content-area">
+
+      <div class="empty-state">
+
+        <div class="icon-frame" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"></path>
+            <path d="M4 5.5v12"></path>
+            <path d="M8 7h8M8 11h8"></path>
+          </svg>
+        </div>
+
+        <h2>مساحة قيد الإعداد</h2>
+
+        <p>
+          نعمل على إعداد هذا القسم ليضم الكتب والمراجع
+          والمواد المقروءة النافعة، لتكون قريبة منك
+          وفي مكان واحد يسهل الرجوع إليه.
+          نسأل الله أن يبارك في هذا العمل وينفع به.
+        </p>
+
+      </div>
+
+      <div class="navigation">
+        <a class="nav-button primary-button" href="library.html">
+          العودة إلى المكتبة
+        </a>
+
+        <a class="nav-button secondary-button" href="home.html">
+          الرئيسية
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>أوّاب</strong>
+    <div>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</div>
+  </footer>
+
+</body>
+</html>
