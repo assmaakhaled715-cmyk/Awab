@@ -114,6 +114,29 @@
       margin: 0;
     }
 
+    /* بيانات الشيخ */
+    .teacher-info {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 13px;
+      padding: 7px 17px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: rgba(255, 252, 246, .75);
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    .teacher-label {
+      color: var(--muted);
+    }
+
+    .teacher-name {
+      font-weight: 600;
+    }
+
     .lesson-content {
       display: grid;
       gap: 21px;
@@ -486,10 +509,17 @@
 
     <section class="hero">
       <div class="ornament" aria-hidden="true">✦ ❖ ✦</div>
+
       <h1>اسم الله التواب</h1>
+
       <p class="hero-subtitle">
         نتعرّف إلى اسم من أسماء الله الحسنى وصفاته.
       </p>
+
+      <div class="teacher-info">
+        <span class="teacher-label">شرح الشيخ:</span>
+        <span class="teacher-name" id="teacherName"></span>
+      </div>
     </section>
 
     <div class="lesson-content">
@@ -674,6 +704,25 @@
   </footer>
 
   <script>
+    /*
+      بيانات الدرس:
+      عند إنشاء درس جديد، غيّري اسم الشيخ هنا فقط.
+      إذا لم يتوفر اسم الشيخ، اتركي teacher فارغًا.
+    */
+
+    const lessonInfo = {
+      teacher: "شريف علي"
+    };
+
+    const teacherElement = document.getElementById("teacherName");
+    const teacherContainer = document.querySelector(".teacher-info");
+
+    if (lessonInfo.teacher.trim()) {
+      teacherElement.textContent = lessonInfo.teacher;
+    } else {
+      teacherContainer.hidden = true;
+    }
+
     const completionButton = document.getElementById("completeLesson");
 
     const storageKey = "awab-lesson-tawwab-completed";
