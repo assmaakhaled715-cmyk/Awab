@@ -97,26 +97,21 @@
       font-size: clamp(30px, 4vw, 43px);
       margin-bottom: 12px;
       font-weight: 700;
-    }
-
-    /* حركة ظهور حروف العنوان */
-    .title-letter {
-      display: inline-block;
       opacity: 0;
-      transform: translateX(12px);
-      animation: titleLetterReveal .45s ease-out forwards;
-      animation-delay: var(--letter-delay, 0ms);
+      transform: translate(18px, 20px);
+      animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
     }
 
-    @keyframes titleLetterReveal {
+    /* حركة ظهور العنوان كاملًا */
+    @keyframes titleReveal {
       from {
         opacity: 0;
-        transform: translateX(12px);
+        transform: translate(18px, 20px);
       }
 
       to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate(0, 0);
       }
     }
 
@@ -365,7 +360,7 @@
         animation: none !important;
       }
 
-      .title-letter {
+      h1 {
         opacity: 1;
         transform: none;
       }
@@ -384,7 +379,7 @@
 
     <section class="hero">
       <div class="hero-content">
-        <h1 id="pageTitle" aria-label="معرفة الله">معرفة الله</h1>
+        <h1 id="pageTitle">معرفة الله</h1>
         <p class="hero-description">
           نتعرّف إلى الله من خلال أسمائه الحسنى وصفاته،
           ونزداد معرفةً به ومحبةً له.
@@ -441,35 +436,6 @@
     <strong>أوّاب</strong>
     <p>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</p>
   </footer>
-
-  <script>
-    // تقسيم عنوان الصفحة إلى حروف متتابعة مع الحفاظ على إمكانية قراءته
-    // بشكل طبيعي بواسطة قارئات الشاشة.
-    document.addEventListener("DOMContentLoaded", function () {
-      const title = document.getElementById("pageTitle");
-
-      if (!title || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
-
-      const titleText = title.textContent.trim();
-      const characters = Array.from(titleText);
-
-      title.setAttribute("aria-label", titleText);
-      title.textContent = "";
-
-      characters.forEach(function (character, index) {
-        const letter = document.createElement("span");
-
-        letter.className = "title-letter";
-        letter.setAttribute("aria-hidden", "true");
-        letter.textContent = character === " " ? "\u00A0" : character;
-        letter.style.setProperty("--letter-delay", (index * 55) + "ms");
-
-        title.appendChild(letter);
-      });
-    });
-  </script>
 
 </body>
 </html>
