@@ -109,7 +109,6 @@
       animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
     }
 
-    /* نفس حركة ظهور عنوان صفحة معرفة الله */
     @keyframes titleReveal {
       from {
         opacity: 0;
@@ -438,7 +437,8 @@
 
       <div class="lessons">
 
-        <a href="#" class="lesson-card" data-lesson="التواب">
+        <!-- درس التواب: مرتبط بصفحة الدرس -->
+        <a href="tawwab.html" class="lesson-card">
           <div class="lesson-art">
             <span class="lesson-symbol">✦</span>
           </div>
@@ -449,6 +449,7 @@
           </div>
         </a>
 
+        <!-- درس الرحيم: قيد الإعداد -->
         <a href="#" class="lesson-card" data-lesson="الرحيم">
           <div class="lesson-art">
             <span class="lesson-symbol">✧</span>
@@ -460,6 +461,7 @@
           </div>
         </a>
 
+        <!-- درس الخبير: قيد الإعداد -->
         <a href="#" class="lesson-card" data-lesson="الخبير">
           <div class="lesson-art">
             <span class="lesson-symbol">◇</span>
@@ -486,13 +488,18 @@
   </footer>
 
   <script>
-    const lessonCards = document.querySelectorAll('.lesson-card');
+    const lessonCards = document.querySelectorAll(
+      '.lesson-card[data-lesson]'
+    );
+
     const lessonNotice = document.getElementById('lessonNotice');
 
     lessonCards.forEach(card => {
       card.addEventListener('click', function(event) {
         event.preventDefault();
+
         lessonNotice.style.display = 'block';
+
         lessonNotice.scrollIntoView({
           behavior: 'smooth',
           block: 'nearest'
