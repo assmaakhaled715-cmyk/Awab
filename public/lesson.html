@@ -238,20 +238,6 @@
       line-height: 1.9;
     }
 
-    .video-frame {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 14px;
-      background: #000;
-    }
-
-    .audio-player {
-      width: 100%;
-      margin-top: 18px;
-    }
-
     .info-card {
       padding: 25px;
       background: rgba(255,255,255,.7);
@@ -268,26 +254,16 @@
       white-space: pre-wrap;
     }
 
-    .attachment-list {
-      display: grid;
-      gap: 12px;
-    }
-
     .attachment-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 17px 19px;
+      padding: 19px;
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 15px;
-      transition: .25s ease;
-    }
-
-    .attachment-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
+      box-shadow: var(--shadow);
     }
 
     .attachment-name {
@@ -296,31 +272,10 @@
       font-weight: 600;
     }
 
-    .attachment-arrow {
-      color: var(--gold);
-      font-size: 20px;
-    }
-
-    .empty-state {
-      padding: 35px 22px;
-      text-align: center;
-      background: rgba(255,255,255,.65);
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      box-shadow: var(--shadow);
-    }
-
-    .empty-state h3 {
-      margin: 0 0 9px;
-      color: var(--green);
-      font-size: 18px;
-    }
-
-    .empty-state p {
-      margin: 0;
+    .attachment-note {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
+      font-size: 13px;
+      margin-top: 6px;
     }
 
     .navigation {
@@ -408,10 +363,6 @@
         padding: 20px 17px;
       }
 
-      .empty-state {
-        padding: 30px 16px;
-      }
-
       .nav-button {
         min-width: 130px;
       }
@@ -451,60 +402,62 @@
         عنوان الدرس
       </h1>
 
-      <p class="teacher" id="teacherLine" hidden>
-        الشيخ / <strong id="teacherName"></strong>
+      <p class="teacher" id="teacherLine">
+        الشيخ / <strong id="teacherName">سيُضاف اسم الشيخ</strong>
       </p>
     </header>
 
-    <section class="content-section" id="videoSection" hidden>
+    <section class="content-section">
       <div class="section-heading">
-        <h2>مشاهدة الدرس</h2>
+        <h2>المحتوى المرئي</h2>
       </div>
 
       <div class="media-box" id="videoPlaceholder">
         <div class="media-placeholder">
           <div class="media-icon">▶</div>
-          <h3>محتوى الدرس المرئي</h3>
-          <p>سيظهر الفيديو هنا بعد إضافته ونشره.</p>
+          <h3>فيديو الدرس</h3>
+          <p>سيظهر الفيديو هنا عند إضافته ونشره.</p>
         </div>
       </div>
     </section>
 
-    <section class="content-section" id="audioSection" hidden>
+    <section class="content-section">
       <div class="section-heading">
-        <h2>الاستماع إلى الدرس</h2>
+        <h2>المحتوى الصوتي</h2>
       </div>
 
       <div class="info-card">
-        <p>سيظهر التسجيل الصوتي هنا بعد إضافته ونشره.</p>
+        <p>
+          سيظهر التسجيل الصوتي للدرس هنا عند إضافته ونشره.
+        </p>
       </div>
     </section>
 
-    <section class="content-section" id="summarySection" hidden>
+    <section class="content-section">
       <div class="section-heading">
         <h2>ملخص الدرس</h2>
       </div>
 
       <div class="info-card">
-        <p id="summaryText"></p>
+        <p id="summaryText">
+          سيظهر ملخص الدرس هنا بعد إعداده وإضافته.
+        </p>
       </div>
     </section>
 
-    <section class="content-section" id="attachmentsSection" hidden>
+    <section class="content-section">
       <div class="section-heading">
         <h2>المرفقات والمواد المصاحبة</h2>
       </div>
 
-      <div class="attachment-list" id="attachmentList"></div>
-    </section>
-
-    <section class="content-section" id="emptySection">
-      <div class="empty-state">
-        <h3>المحتوى قيد الإعداد</h3>
-        <p>
-          ستظهر هنا مادة الدرس وملخصه ومرفقاته عند إضافتها ونشرها.
-          نسأل الله أن ينفعنا بما نتعلم.
-        </p>
+      <div class="attachment-card">
+        <div>
+          <div class="attachment-name">مرفقات الدرس</div>
+          <div class="attachment-note">
+            ستظهر هنا الملفات والمواد المصاحبة عند إضافتها.
+          </div>
+        </div>
+        <span style="color: var(--gold); font-size: 22px;">◇</span>
       </div>
     </section>
 
@@ -539,14 +492,12 @@
     /*
       قالب عام لصفحة درس واحد.
 
-      يمكن استخدامه مع:
+      يستخدم مع:
       - الدروس المنفردة.
       - حلقات السلاسل العلمية.
 
-      بيانات الدرس الفعلية ستأتي مستقبلًا من لوحة الإدارة
+      البيانات الفعلية ستُربط مستقبلًا بلوحة الإدارة
       وقاعدة البيانات المركزية.
-
-      لا توجد بيانات تجريبية أو محتويات وهمية.
     */
 
     const params = new URLSearchParams(window.location.search);
@@ -558,23 +509,17 @@
     const seriesTitle = params.get("seriesTitle");
     const seriesUrl = params.get("seriesUrl");
 
-    const titleElement = document.getElementById("lessonTitle");
-
     if (title && title.trim()) {
-      titleElement.textContent = title.trim();
+      document.getElementById("lessonTitle").textContent =
+        title.trim();
+
       document.title = title.trim() + " | أوّاب";
     }
 
     if (teacher && teacher.trim()) {
       document.getElementById("teacherName").textContent =
         teacher.trim();
-
-      document.getElementById("teacherLine").hidden = false;
     }
-
-    /*
-      السماح بروابط صفحات HTML المحلية فقط.
-    */
 
     function safeLocalPage(value, fallback) {
       if (value && /^[a-zA-Z0-9_-]+\.html$/.test(value)) {
@@ -591,14 +536,6 @@
     const backLabel = document.getElementById("backLabel");
     const parentButton = document.getElementById("parentButton");
     const seriesButton = document.getElementById("seriesButton");
-
-    /*
-      إذا كان الدرس تابعًا لسلسلة،
-      يكون الرجوع الأساسي إلى صفحة السلسلة.
-
-      وإذا كان درسًا منفردًا،
-      يكون الرجوع إلى صفحة العنصر.
-    */
 
     if (seriesTitle && seriesTitle.trim()) {
       backLink.href = safeSeriesUrl;
