@@ -260,6 +260,7 @@
       margin-top: 38px;
     }
 
+    /* أزرار التنقل على الخلفية العاجية */
     .nav-button {
       min-width: 150px;
       padding: 12px 20px;
@@ -267,18 +268,25 @@
       border-radius: 30px;
       font-size: 14px;
       font-weight: 600;
-      transition: .25s ease;
-    }
-
-    .nav-secondary {
-      color: var(--green);
-      background: transparent;
-      border: 1px solid var(--line);
+      color: var(--ivory);
+      background: var(--green);
+      border: 1px solid var(--gold);
+      transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
     }
 
     .nav-button:hover {
-      transform: translateY(-2px);
+      color: var(--ivory);
+      background: var(--emerald);
       border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .nav-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
     }
 
     footer {
@@ -385,11 +393,11 @@
     </section>
 
     <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button nav-secondary" href="asmaa-wa-sifat.html">
+      <a class="nav-button" href="asmaa-wa-sifat.html">
         قائمة الأسماء
       </a>
 
-      <a class="nav-button nav-secondary" href="maerifat-allah.html">
+      <a class="nav-button" href="maerifat-allah.html">
         معرفة الله
       </a>
     </nav>
