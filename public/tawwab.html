@@ -114,36 +114,21 @@
       margin: 0;
     }
 
-    /* بيانات الشيخ */
-    .teacher-info {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 13px;
-      padding: 7px 17px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: rgba(255, 252, 246, .75);
-      color: var(--green);
-      font-size: 14px;
-    }
-
-    .teacher-label {
+    .content-intro {
+      max-width: 700px;
+      margin: 19px auto 0;
       color: var(--muted);
+      font-size: 14px;
+      line-height: 2.1;
     }
 
-    .teacher-name {
-      font-weight: 600;
-    }
-
-    .lesson-content {
+    .content-area {
       display: grid;
-      gap: 21px;
+      gap: 22px;
       margin-bottom: 45px;
     }
 
-    .lesson-card {
+    .content-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 19px;
@@ -159,8 +144,8 @@
     }
 
     .section-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -215,33 +200,48 @@
       font-size: 13px;
     }
 
-    .media-placeholder {
-      min-height: 230px;
-      border-radius: 15px;
-      border: 1px dashed rgba(201, 164, 95, .8);
-      background: #F8F4EB;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
-      gap: 12px;
+    .section-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      margin: -5px 0 19px;
     }
 
-    .media-icon {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
+    .items-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .content-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 17px;
+      background: #F8F4EB;
+      border: 1px solid rgba(201, 164, 95, .28);
+      border-radius: 14px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    a.content-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .item-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
+      border-radius: 12px;
       background: var(--green);
       color: var(--gold);
     }
 
-    .media-icon svg {
-      width: 30px;
-      height: 30px;
+    .item-icon svg {
+      width: 23px;
+      height: 23px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.6;
@@ -249,92 +249,52 @@
       stroke-linejoin: round;
     }
 
-    .media-placeholder strong {
+    .item-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
       color: var(--green);
-      font-size: 17px;
-    }
-
-    .media-placeholder span {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .media-player {
-      width: 100%;
-      display: block;
-      border-radius: 13px;
-      background: #102D28;
-    }
-
-    .media-player[hidden],
-    .media-placeholder[hidden] {
-      display: none;
-    }
-
-    .external-note {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .resource-placeholder {
-      background: #F8F4EB;
-      border-radius: 13px;
-      padding: 23px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .completion-card {
-      text-align: center;
-      padding: 30px 20px;
-    }
-
-    .completion-card h2 {
-      color: var(--green);
-      font-size: 21px;
-      margin: 0 0 10px;
-    }
-
-    .completion-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin: 0 auto 20px;
-    }
-
-    .complete-button {
-      border: 0;
-      border-radius: 30px;
-      padding: 13px 30px;
-      background: var(--green);
-      color: var(--ivory);
-      font-family: inherit;
       font-size: 15px;
-      cursor: pointer;
-      transition: background .25s ease, transform .25s ease;
+      font-weight: 600;
+      line-height: 1.8;
+      margin: 0;
     }
 
-    .complete-button:hover {
-      background: var(--emerald);
-      transform: translateY(-2px);
-    }
-
-    .complete-button.completed {
-      background: #E9F1E9;
-      color: var(--green);
-      border: 1px solid var(--emerald);
-    }
-
-    .save-note {
-      display: block;
+    .item-meta {
       color: var(--muted);
-      font-size: 12px;
-      margin-top: 13px;
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 4px 0 0;
+    }
+
+    .item-arrow {
+      color: var(--gold);
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 27px 18px;
+      background: #F8F4EB;
+      border: 1px dashed rgba(201, 164, 95, .8);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--green);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      margin: 0;
     }
 
     .navigation {
@@ -373,71 +333,6 @@
       transform: translateY(-2px);
     }
 
-    .dialog-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      background: rgba(5, 31, 27, .65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .dialog-backdrop.open {
-      display: flex;
-    }
-
-    .dialog {
-      width: min(430px, 100%);
-      background: var(--white);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 27px 23px;
-      text-align: center;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, .18);
-    }
-
-    .dialog h2 {
-      color: var(--green);
-      font-size: 20px;
-      margin: 0 0 13px;
-    }
-
-    .dialog p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin: 0 0 20px;
-    }
-
-    .dialog-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .dialog-actions button {
-      font-family: inherit;
-      font-size: 14px;
-      border-radius: 25px;
-      padding: 10px 19px;
-      cursor: pointer;
-    }
-
-    .confirm-exit {
-      border: 0;
-      background: var(--green);
-      color: var(--ivory);
-    }
-
-    .cancel-exit {
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--green);
-    }
-
     footer {
       background: var(--green);
       color: var(--ivory);
@@ -467,12 +362,18 @@
         padding-top: 38px;
       }
 
-      .lesson-card {
+      .content-card {
         padding: 21px 17px;
       }
 
-      .media-placeholder {
-        min-height: 200px;
+      .content-item {
+        padding: 14px 12px;
+        gap: 11px;
+      }
+
+      .item-icon {
+        width: 41px;
+        height: 41px;
       }
     }
 
@@ -501,7 +402,7 @@
     <nav class="top-links" aria-label="التنقل الرئيسي">
       <a href="home.html">الرئيسية</a>
       <a href="maerifat-allah.html">معرفة الله</a>
-      <a href="asmaa-wa-sifat.html">قائمة الدروس</a>
+      <a href="asmaa-wa-sifat.html">قائمة الأسماء</a>
     </nav>
   </header>
 
@@ -516,16 +417,18 @@
         نتعرّف إلى اسم من أسماء الله الحسنى وصفاته.
       </p>
 
-      <div class="teacher-info">
-        <span class="teacher-label">شرح الشيخ:</span>
-        <span class="teacher-name" id="teacherName"></span>
-      </div>
+      <p class="content-intro">
+        مساحة للتعرّف إلى معنى اسم الله التواب،
+        وما يعلّمنا إياه هذا الاسم عن رحمة الله وقبول توبة عباده،
+        من خلال العلم الموثوق والتأمل في النصوص الشرعية.
+      </p>
     </section>
 
-    <div class="lesson-content">
+    <div class="content-area">
 
-      <!-- نبذة الدرس -->
-      <section class="lesson-card">
+      <!-- نبذة عن العنصر والآية -->
+      <section class="content-card">
+
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -534,167 +437,102 @@
               <path d="M8 11h.01M16 11h.01"></path>
             </svg>
           </div>
-          <h2>عن الدرس</h2>
+
+          <h2>عن اسم الله التواب</h2>
         </div>
 
         <p class="intro-text">
-          مساحة للتعرّف إلى معنى اسم الله التواب،
-          وما يعلّمنا إياه هذا الاسم عن رحمة الله وقبول توبة عباده،
-          من خلال العلم الموثوق والتأمل في النصوص الشرعية.
+          نتعلم من خلال الدروس والسلاسل العلمية معنى هذا الاسم العظيم،
+          ونتأمل في النصوص الشرعية التي تعرّفنا بفضل الله ورحمته
+          وفتحه باب التوبة لعباده.
         </p>
 
         <div class="verse-box">
-          <p>
-            ﴿إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ﴾
-          </p>
+          <p>﴿إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ﴾</p>
           <span>سورة البقرة · الآية 37</span>
         </div>
+
       </section>
 
-      <!-- الفيديو أو المادة الصوتية والمرئية -->
-      <section class="lesson-card">
+      <!-- السلاسل العلمية -->
+      <section class="content-card">
+
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="m10 9 5 3-5 3z"></path>
-            </svg>
-          </div>
-          <h2>مشاهدة الدرس</h2>
-        </div>
-
-        <video
-          id="lessonVideo"
-          class="media-player"
-          controls
-          playsinline
-          preload="metadata"
-          hidden
-        >
-          متصفحك لا يدعم تشغيل الفيديو.
-        </video>
-
-        <audio
-          id="lessonAudio"
-          class="media-player"
-          controls
-          preload="metadata"
-          hidden
-        >
-          متصفحك لا يدعم تشغيل الصوت.
-        </audio>
-
-        <div class="media-placeholder" id="mediaPlaceholder">
-          <div class="media-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="m10 9 5 3-5 3z"></path>
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M8 8h8M8 12h8M8 16h5"></path>
             </svg>
           </div>
 
-          <strong>المادة التعليمية قيد الإعداد</strong>
-
-          <span>
-            سيظهر الفيديو أو التسجيل الصوتي هنا عند إضافته واعتماده.
-          </span>
+          <h2>السلاسل العلمية</h2>
         </div>
 
-        <p class="external-note">
-          إذا كانت المادة على منصة خارجية، ستظهر رسالة تنبيه قبل مغادرة أوّاب.
+        <p class="section-description">
+          سلاسل ودروس متتابعة تتناول اسم الله التواب،
+          ويمكن أن يقدمها شيوخ مختلفون.
         </p>
+
+        <div class="items-list" id="seriesList"></div>
+
+        <div class="empty-state" id="seriesEmpty" hidden>
+          <strong>لا توجد سلاسل مضافة حتى الآن</strong>
+          <p>
+            ستظهر هنا السلاسل العلمية عند إضافتها واعتمادها.
+          </p>
+        </div>
+
       </section>
 
-      <!-- الملخصات والتشجيرات في قسم واحد -->
-      <section class="lesson-card">
+      <!-- الدروس المنفردة -->
+      <section class="content-card">
+
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
-              <rect x="9" y="3" width="6" height="5" rx="1"></rect>
-              <rect x="2" y="16" width="7" height="5" rx="1"></rect>
-              <rect x="15" y="16" width="7" height="5" rx="1"></rect>
-              <path d="M12 8v4M5.5 16v-4h13v4"></path>
+              <path d="M5 4h14v16H5z"></path>
+              <path d="m10 9 5 3-5 3z"></path>
             </svg>
           </div>
-          <h2>ملخصات وتشجيرات</h2>
+
+          <h2>دروس منفردة</h2>
         </div>
 
-        <div class="resource-placeholder">
-          ستظهر هنا ملخصات الدرس والتشجيرات والخرائط الذهنية
-          عند توفرها واعتمادها.
-        </div>
-      </section>
-
-      <!-- إتمام المشاهدة -->
-      <section class="lesson-card completion-card">
-        <h2>أنهيت الدرس؟</h2>
-
-        <p>
-          يمكنك تحديد الدرس كمكتمل للاحتفاظ بتقدمك والرجوع إليه لاحقًا.
+        <p class="section-description">
+          دروس مستقلة تتناول اسم الله التواب،
+          ولا تنتمي إلى سلسلة علمية محددة.
         </p>
 
-        <button
-          type="button"
-          class="complete-button"
-          id="completeLesson"
-          aria-pressed="false"
-        >
-          تمت مشاهدة الدرس
-        </button>
+        <div class="items-list" id="lessonsList"></div>
 
-        <span class="save-note">
-          يُحفظ هذا التحديد على جهازك الحالي فقط.
-        </span>
+        <div class="empty-state" id="lessonsEmpty" hidden>
+          <strong>لا توجد دروس منفردة مضافة حتى الآن</strong>
+          <p>
+            ستظهر هنا الدروس المستقلة عند إضافتها واعتمادها.
+          </p>
+        </div>
+
       </section>
 
     </div>
 
     <nav class="navigation" aria-label="روابط العودة">
+
       <a class="nav-button primary-button" href="asmaa-wa-sifat.html">
-        قائمة الدروس
+        قائمة الأسماء
       </a>
 
       <a class="nav-button secondary-button" href="maerifat-allah.html">
-        القسم الرئيسي
+        معرفة الله
       </a>
 
       <a class="nav-button secondary-button" href="home.html">
         الرئيسية
       </a>
+
     </nav>
 
   </main>
-
-  <!-- تنبيه مغادرة المنصة -->
-  <div
-    class="dialog-backdrop"
-    id="externalDialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="dialogTitle"
-    aria-describedby="dialogDescription"
-  >
-    <div class="dialog">
-      <h2 id="dialogTitle">تنبيه قبل مغادرة أوّاب</h2>
-
-      <p id="dialogDescription">
-        ستغادر منصة أوّاب لفتح الدرس على منصة خارجية.
-        نرجو منك العودة إلى أوّاب بعد انتهاء المشاهدة
-        لاستكمال رحلتك التعليمية.
-
-        تذكّر أن وقتك أمانة، وأن الغاية هي الانتفاع بما تتعلم.
-      </p>
-
-      <div class="dialog-actions">
-        <button type="button" class="confirm-exit" id="confirmExternal">
-          متابعة إلى الفيديو
-        </button>
-
-        <button type="button" class="cancel-exit" id="cancelExternal">
-          البقاء في أوّاب
-        </button>
-      </div>
-    </div>
-  </div>
 
   <footer>
     <strong>أوّاب</strong>
@@ -705,125 +543,128 @@
 
   <script>
     /*
-      بيانات الدرس:
-      عند إنشاء درس جديد، غيّري اسم الشيخ هنا فقط.
-      إذا لم يتوفر اسم الشيخ، اتركي teacher فارغًا.
+      بيانات عنصر اسم الله التواب.
+
+      السلاسل العلمية:
+      كل سلسلة لها عنوان واسم الشيخ ووصف ورابط صفحة السلسلة.
+
+      الدروس المنفردة:
+      كل درس له عنوان واسم الشيخ ورابط صفحة الدرس.
+
+      اتركي المصفوفتين فارغتين حاليًا.
+      ستُضاف البيانات الفعلية لاحقًا من لوحة الإدارة المركزية.
     */
 
-    const lessonInfo = {
-      teacher: "شريف علي"
+    const series = [];
+
+    const individualLessons = [];
+
+    const seriesList = document.getElementById("seriesList");
+    const lessonsList = document.getElementById("lessonsList");
+
+    const seriesEmpty = document.getElementById("seriesEmpty");
+    const lessonsEmpty = document.getElementById("lessonsEmpty");
+
+    const icons = {
+      series: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <path d="M8 8h8M8 12h8M8 16h5"></path>
+        </svg>
+      `,
+
+      lesson: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4h14v16H5z"></path>
+          <path d="m10 9 5 3-5 3z"></path>
+        </svg>
+      `
     };
 
-    const teacherElement = document.getElementById("teacherName");
-    const teacherContainer = document.querySelector(".teacher-info");
+    function createContentItem(item, type) {
+      const link = document.createElement("a");
 
-    if (lessonInfo.teacher.trim()) {
-      teacherElement.textContent = lessonInfo.teacher;
-    } else {
-      teacherContainer.hidden = true;
-    }
+      link.className = "content-item";
+      link.href = item.url;
 
-    const completionButton = document.getElementById("completeLesson");
+      const icon = document.createElement("span");
+      icon.className = "item-icon";
+      icon.innerHTML = icons[type];
 
-    const storageKey = "awab-lesson-tawwab-completed";
+      const details = document.createElement("span");
+      details.className = "item-details";
 
-    function updateCompletionState(isCompleted) {
-      completionButton.classList.toggle("completed", isCompleted);
+      const title = document.createElement("p");
+      title.className = "item-title";
+      title.textContent = item.title;
 
-      completionButton.setAttribute(
-        "aria-pressed",
-        String(isCompleted)
-      );
+      const meta = document.createElement("p");
+      meta.className = "item-meta";
 
-      completionButton.textContent = isCompleted
-        ? "✓ تم إتمام الدرس"
-        : "تمت مشاهدة الدرس";
-    }
-
-    try {
-      updateCompletionState(
-        localStorage.getItem(storageKey) === "true"
-      );
-    } catch (error) {
-      updateCompletionState(false);
-    }
-
-    completionButton.addEventListener("click", () => {
-      const isCompleted =
-        completionButton.getAttribute("aria-pressed") === "true";
-
-      const newState = !isCompleted;
-
-      updateCompletionState(newState);
-
-      try {
-        localStorage.setItem(storageKey, String(newState));
-      } catch (error) {
-        // تظل حالة الزر ظاهرة خلال الزيارة الحالية.
+      if (type === "series") {
+        meta.textContent =
+          "الشيخ: " + item.teacher +
+          " · " + (item.lessonCount || 0) + " درس";
+      } else {
+        meta.textContent = item.teacher
+          ? "الشيخ: " + item.teacher
+          : "درس منفرد";
       }
-    });
 
-    /*
-      عند إضافة ملف فيديو مباشر:
-      استخدمي عنصر lessonVideo ومصدر MP4 أو WebM.
+      details.appendChild(title);
+      details.appendChild(meta);
 
-      عند إضافة ملف صوت مباشر:
-      استخدمي عنصر lessonAudio ومصدر MP3 أو M4A أو AAC أو OGG.
+      const arrow = document.createElement("span");
+      arrow.className = "item-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "←";
 
-      لا تضعي رابط صفحة يوتيوب داخل عنصر video.
-      روابط المنصات الخارجية تُفتح من خلال التنبيه.
-    */
+      link.appendChild(icon);
+      link.appendChild(details);
+      link.appendChild(arrow);
 
-    const externalDialog = document.getElementById("externalDialog");
-    const confirmExternal = document.getElementById("confirmExternal");
-    const cancelExternal = document.getElementById("cancelExternal");
+      return link;
+    }
 
-    let pendingExternalUrl = null;
+    function renderItems(items, container, emptyState, type) {
+      container.replaceChildren();
 
-    function openExternalLesson(url) {
-      try {
-        const parsedUrl = new URL(url);
+      if (!items.length) {
+        emptyState.hidden = false;
+        return;
+      }
 
-        if (!["https:", "http:"].includes(parsedUrl.protocol)) {
-          return;
-        }
+      emptyState.hidden = true;
 
-        pendingExternalUrl = parsedUrl.href;
-        externalDialog.classList.add("open");
-        confirmExternal.focus();
-      } catch (error) {
-        pendingExternalUrl = null;
+      items.forEach((item) => {
+        if (!item.title || !item.url) return;
+
+        if (type === "series" && !item.teacher) return;
+
+        container.appendChild(
+          createContentItem(item, type)
+        );
+      });
+
+      if (!container.children.length) {
+        emptyState.hidden = false;
       }
     }
 
-    function closeExternalDialog() {
-      externalDialog.classList.remove("open");
-      pendingExternalUrl = null;
-    }
+    renderItems(
+      series,
+      seriesList,
+      seriesEmpty,
+      "series"
+    );
 
-    confirmExternal.addEventListener("click", () => {
-      if (!pendingExternalUrl) return;
+    renderItems(
+      individualLessons,
+      lessonsList,
+      lessonsEmpty,
+      "lesson"
+    );
 
-      const url = pendingExternalUrl;
-
-      closeExternalDialog();
-
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-
-    cancelExternal.addEventListener("click", closeExternalDialog);
-
-    externalDialog.addEventListener("click", (event) => {
-      if (event.target === externalDialog) {
-        closeExternalDialog();
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && externalDialog.classList.contains("open")) {
-        closeExternalDialog();
-      }
-    });
   </script>
 
 </body>
