@@ -51,8 +51,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
       margin-bottom: 30px;
     }
 
@@ -61,26 +60,6 @@
       font-size: 21px;
       font-weight: 700;
       letter-spacing: .3px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--emerald);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 15px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: rgba(255,255,255,.55);
-      transition: .25s ease;
-    }
-
-    .back-link:hover {
-      background: white;
-      border-color: var(--gold);
-      transform: translateY(-2px);
     }
 
     .hero {
@@ -291,11 +270,6 @@
       transition: .25s ease;
     }
 
-    .nav-primary {
-      color: white;
-      background: var(--green);
-    }
-
     .nav-secondary {
       color: var(--green);
       background: transparent;
@@ -304,6 +278,7 @@
 
     .nav-button:hover {
       transform: translateY(-2px);
+      border-color: var(--gold);
     }
 
     footer {
@@ -378,11 +353,6 @@
 
     <div class="top-actions">
       <a class="brand" href="home.html">أوّاب</a>
-
-      <a class="back-link" id="backToItem" href="tawwab.html">
-        <span>→</span>
-        <span>العودة إلى العنصر</span>
-      </a>
     </div>
 
     <header class="hero">
@@ -415,23 +385,13 @@
     </section>
 
     <nav class="navigation" aria-label="التنقل">
-
-      <a class="nav-button nav-primary"
-         id="itemButton"
-         href="tawwab.html">
-        العودة إلى العنصر
+      <a class="nav-button nav-secondary" href="asmaa-wa-sifat.html">
+        قائمة الأسماء
       </a>
 
-      <a class="nav-button nav-secondary"
-         href="asmaa-wa-sifat.html">
-        أسماء الله الحسنى وصفاته
+      <a class="nav-button nav-secondary" href="maerifat-allah.html">
+        معرفة الله
       </a>
-
-      <a class="nav-button nav-secondary"
-         href="home.html">
-        الرئيسية
-      </a>
-
     </nav>
 
     <footer>
@@ -444,8 +404,8 @@
     /*
       هذه الصفحة مخصصة لسلسلة واحدة فقط.
 
-      اسم السلسلة واسم الشيخ ورابط العنصر
-      ستأتي مستقبلًا من لوحة الإدارة وقاعدة البيانات المركزية.
+      بيانات السلسلة والدروس ستأتي مستقبلًا
+      من قاعدة البيانات المركزية ولوحة الإدارة.
 
       لا توجد بيانات تجريبية أو دروس وهمية.
     */
@@ -458,24 +418,33 @@
     const itemUrl = params.get("itemUrl");
 
     const titleElement = document.getElementById("seriesTitle");
+    const teacherLine = document.getElementById("teacherLine");
+    const teacherName = document.getElementById("teacherName");
 
-    if (seriesTitle && seriesTitle.trim()) {
-      titleElement.textContent = seriesTitle.trim();
-      document.title = seriesTitle.trim() + " | أوّاب";
-    } else {
-      titleElement.textContent = "عنوان السلسلة";
-    }
+    const lessonList = document.getElementById("lessonList");
+    const emptyState = document.getElementById("emptyState");
 
-    if (teacher && teacher.trim()) {
-      document.getElementById("teacherName").textContent =
-        teacher.trim();
+    const cleanSeriesTitle =
+      seriesTitle && seriesTitle.trim()
+        ? seriesTitle.trim()
+        : "عنوان السلسلة";
 
-      document.getElementById("teacherLine").hidden = false;
+    const cleanTeacher =
+      teacher && teacher.trim()
+        ? teacher.trim()
+        : "";
+
+    titleElement.textContent = cleanSeriesTitle;
+    document.title = cleanSeriesTitle + " | أوّاب";
+
+    if (cleanTeacher) {
+      teacherName.textContent = cleanTeacher;
+      teacherLine.hidden = false;
     }
 
     /*
-      روابط الرجوع:
-      نسمح بملفات HTML المحلية فقط.
+      تحديد صفحة العنصر التي تنتمي إليها السلسلة.
+      نسمح بروابط ملفات HTML المحلية فقط.
     */
 
     let safeItemUrl = "tawwab.html";
@@ -487,20 +456,118 @@
       safeItemUrl = itemUrl;
     }
 
-    const backLink = document.getElementById("backToItem");
-    const itemButton = document.getElementById("itemButton");
+    const safeItemTitle =
+      itemTitle && itemTitle.trim()
+        ? itemTitle.trim()
+        : "اسم الله التواب";
 
-    backLink.href = safeItemUrl;
-    itemButton.href = safeItemUrl;
+    /*
+      رابط صفحة السلسلة الحالية.
+      نمرره إلى صفحة الدرس حتى يعود الزائر
+      إلى السلسلة نفسها عند الرجوع من الدرس.
+    */
 
-    if (itemTitle && itemTitle.trim()) {
-      const backText = "العودة إلى " + itemTitle.trim();
+    const currentSeriesUrl =
+      window.location.pathname + window.location.search;
 
-      backLink.querySelector("span:last-child").textContent =
-        backText;
+    /*
+      إنشاء بطاقة درس وربطها بصفحة الدرس العامة.
 
-      itemButton.textContent = backText;
+      بيانات كل درس مستقبلًا:
+      {
+        title: "عنوان الدرس",
+        teacher: "اسم الشيخ"
+      }
+
+      لا توجد دروس مضافة حاليًا.
+    */
+
+    function renderSeriesLessons(lessons) {
+      lessonList.replaceChildren();
+
+      if (!Array.isArray(lessons) || lessons.length === 0) {
+        lessonList.hidden = true;
+        emptyState.hidden = false;
+        return;
+      }
+
+      lessons.forEach((lesson) => {
+        if (
+          !lesson ||
+          typeof lesson.title !== "string" ||
+          !lesson.title.trim()
+        ) {
+          return;
+        }
+
+        const lessonTitle = lesson.title.trim();
+
+        const lessonTeacher =
+          typeof lesson.teacher === "string" && lesson.teacher.trim()
+            ? lesson.teacher.trim()
+            : cleanTeacher;
+
+        const lessonParams = new URLSearchParams();
+
+        lessonParams.set("title", lessonTitle);
+
+        if (lessonTeacher) {
+          lessonParams.set("teacher", lessonTeacher);
+        }
+
+        lessonParams.set("itemTitle", cleanSeriesTitle);
+        lessonParams.set("itemUrl", currentSeriesUrl);
+
+        const lessonUrl =
+          "lesson.html?" + lessonParams.toString();
+
+        const card = document.createElement("a");
+        card.className = "lesson-card";
+        card.href = lessonUrl;
+
+        const details = document.createElement("div");
+
+        const heading = document.createElement("h3");
+        heading.textContent = lessonTitle;
+
+        details.appendChild(heading);
+
+        if (lessonTeacher) {
+          const teacherText = document.createElement("p");
+          teacherText.textContent = "الشيخ / " + lessonTeacher;
+          details.appendChild(teacherText);
+        }
+
+        const arrow = document.createElement("span");
+        arrow.className = "lesson-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "←";
+
+        card.appendChild(details);
+        card.appendChild(arrow);
+
+        lessonList.appendChild(card);
+      });
+
+      const hasLessons = lessonList.children.length > 0;
+
+      lessonList.hidden = !hasLessons;
+      emptyState.hidden = hasLessons;
     }
+
+    /*
+      واجهة عرض الدروس جاهزة لاستقبال البيانات
+      عند ربط الصفحة بمصدر البيانات المركزي مستقبلًا.
+    */
+
+    window.renderAwabSeriesLessons = renderSeriesLessons;
+
+    /*
+      لا توجد بيانات منشورة حاليًا.
+      لذلك تظهر رسالة المحتوى قيد الإعداد.
+    */
+
+    renderSeriesLessons([]);
   </script>
 </body>
 </html>
