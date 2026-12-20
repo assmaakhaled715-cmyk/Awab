@@ -48,7 +48,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      flex-wrap: wrap;
     }
 
     .brand {
@@ -61,7 +60,6 @@
       display: flex;
       align-items: center;
       gap: 22px;
-      flex-wrap: wrap;
       font-size: 14px;
     }
 
@@ -140,100 +138,42 @@
 
     .content-area {
       display: grid;
-      gap: 22px;
+      gap: 18px;
       margin-bottom: 45px;
-    }
-
-    .content-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      padding: 26px;
-      box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
-    }
-
-    .content-card[hidden] {
-      display: none;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 17px;
-    }
-
-    .section-icon {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #F5EEDF;
-      border: 1px solid var(--gold);
-      color: var(--emerald);
-    }
-
-    .section-icon svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .section-heading h2 {
-      color: var(--green);
-      font-size: 19px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .section-description {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin: -5px 0 19px;
-    }
-
-    .items-list {
-      display: grid;
-      gap: 13px;
     }
 
     .content-item {
       display: flex;
       align-items: center;
       gap: 15px;
-      padding: 17px;
-      background: #F8F4EB;
-      border: 1px solid rgba(201, 164, 95, .28);
-      border-radius: 14px;
+      padding: 21px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
       transition: transform .25s ease, border-color .25s ease;
     }
 
-    a.content-item:hover {
+    .content-item:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
     }
 
     .item-icon {
-      width: 46px;
-      height: 46px;
+      width: 49px;
+      height: 49px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      border-radius: 12px;
-      background: var(--green);
-      color: var(--gold);
+      border-radius: 13px;
+      background: #F5EEDF;
+      border: 1px solid var(--gold);
+      color: var(--emerald);
     }
 
     .item-icon svg {
-      width: 23px;
-      height: 23px;
+      width: 24px;
+      height: 24px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.6;
@@ -248,13 +188,13 @@
 
     .item-title {
       color: var(--green);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.8;
       margin: 0;
     }
 
-    .item-meta {
+    .item-description {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.9;
@@ -263,34 +203,13 @@
 
     .item-arrow {
       color: var(--gold);
-      font-size: 23px;
+      font-size: 25px;
       flex-shrink: 0;
-    }
-
-    .empty-state {
-      padding: 30px 18px;
-      background: #F8F4EB;
-      border: 1px dashed rgba(201, 164, 95, .8);
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .empty-state strong {
-      display: block;
-      color: var(--green);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      margin: 0;
     }
 
     .navigation {
       display: flex;
+      align-items: center;
       justify-content: center;
       gap: 13px;
       flex-wrap: wrap;
@@ -298,16 +217,21 @@
     }
 
     .nav-button {
-      display: inline-block;
-      padding: 11px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 21px;
       border-radius: 30px;
+      font-family: inherit;
       font-size: 14px;
+      cursor: pointer;
       transition: background .25s ease, transform .25s ease;
     }
 
     .primary-button {
       background: var(--green);
       color: var(--ivory);
+      border: 1px solid var(--green);
     }
 
     .primary-button:hover {
@@ -318,10 +242,31 @@
     .secondary-button {
       border: 1px solid var(--gold);
       color: var(--green);
+      background: transparent;
     }
 
     .secondary-button:hover {
       background: rgba(201, 164, 95, .12);
+      transform: translateY(-2px);
+    }
+
+    .back-button {
+      min-width: 43px;
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--green);
+      font-size: 23px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .back-button:hover {
+      background: rgba(201, 164, 95, .15);
       transform: translateY(-2px);
     }
 
@@ -341,31 +286,34 @@
 
     @media (max-width: 650px) {
       .topbar {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .top-links {
-        justify-content: center;
-        gap: 16px;
+        padding: 15px 5%;
       }
 
       .hero {
         padding-top: 38px;
       }
 
-      .content-card {
-        padding: 21px 17px;
-      }
-
       .content-item {
-        padding: 14px 12px;
-        gap: 11px;
+        padding: 17px 14px;
+        gap: 12px;
       }
 
       .item-icon {
-        width: 41px;
-        height: 41px;
+        width: 43px;
+        height: 43px;
+      }
+
+      .item-title {
+        font-size: 15px;
+      }
+
+      .navigation {
+        gap: 9px;
+      }
+
+      .nav-button {
+        padding: 9px 16px;
+        font-size: 13px;
       }
     }
 
@@ -393,8 +341,6 @@
 
     <nav class="top-links" aria-label="التنقل الرئيسي">
       <a href="home.html">الرئيسية</a>
-      <a href="maerifat-allah.html">معرفة الله</a>
-      <a href="asmaa-wa-sifat.html">قائمة الأسماء</a>
     </nav>
   </header>
 
@@ -410,7 +356,6 @@
       </p>
     </section>
 
-    <!-- الآية المرتبطة بالاسم -->
     <section class="verse-card" aria-label="آية قرآنية">
       <p>﴿إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ﴾</p>
       <span>سورة البقرة · الآية 37</span>
@@ -418,68 +363,61 @@
 
     <div class="content-area">
 
-      <!-- السلاسل العلمية -->
-      <section class="content-card" id="seriesSection" hidden>
+      <!-- مدخل السلاسل العلمية -->
+      <a class="content-item" href="series-list.html">
 
-        <div class="section-heading">
-          <div class="section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-              <path d="M8 8h8M8 12h8M8 16h5"></path>
-            </svg>
-          </div>
+        <span class="item-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+          </svg>
+        </span>
 
-          <h2>السلاسل العلمية</h2>
-        </div>
-
-        <p class="section-description">
-          سلاسل علمية متخصصة تتناول هذا الاسم،
-          ويمكنك اختيار السلسلة التي ترغب في متابعتها.
-        </p>
-
-        <div class="items-list" id="seriesList"></div>
-
-      </section>
-
-      <!-- الدروس المنفردة -->
-      <section class="content-card" id="lessonsSection" hidden>
-
-        <div class="section-heading">
-          <div class="section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 4h14v16H5z"></path>
-              <path d="m10 9 5 3-5 3z"></path>
-            </svg>
-          </div>
-
-          <h2>دروس منفردة</h2>
-        </div>
-
-        <p class="section-description">
-          دروس مستقلة تتناول اسم الله التواب،
-          يقدمها عدد من أهل العلم.
-        </p>
-
-        <div class="items-list" id="lessonsList"></div>
-
-      </section>
-
-      <!-- حالة عدم وجود أي محتوى -->
-      <section class="content-card" id="emptyContent" hidden>
-
-        <div class="empty-state">
-          <strong>المحتوى قيد الإعداد</strong>
-          <p>
-            نعمل على إضافة الدروس والسلاسل العلمية
-            المتعلقة بهذا الاسم، لتكون متاحة لك قريبًا بإذن الله.
+        <span class="item-details">
+          <p class="item-title">السلاسل العلمية</p>
+          <p class="item-description">
+            استكشف السلاسل العلمية التي تتناول اسم الله التواب.
           </p>
-        </div>
+        </span>
 
-      </section>
+        <span class="item-arrow" aria-hidden="true">←</span>
+
+      </a>
+
+      <!-- مدخل الدروس المنفردة -->
+      <a class="content-item" href="individual-lessons.html">
+
+        <span class="item-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 4h14v16H5z"></path>
+            <path d="m10 9 5 3-5 3z"></path>
+          </svg>
+        </span>
+
+        <span class="item-details">
+          <p class="item-title">الدروس المنفردة</p>
+          <p class="item-description">
+            استكشف الدروس المستقلة المتعلقة باسم الله التواب.
+          </p>
+        </span>
+
+        <span class="item-arrow" aria-hidden="true">←</span>
+
+      </a>
 
     </div>
 
     <nav class="navigation" aria-label="روابط العودة">
+
+      <button
+        class="back-button"
+        type="button"
+        onclick="goBack()"
+        aria-label="العودة إلى الصفحة السابقة"
+        title="رجوع"
+      >
+        →
+      </button>
 
       <a class="nav-button primary-button" href="asmaa-wa-sifat.html">
         قائمة الأسماء
@@ -487,10 +425,6 @@
 
       <a class="nav-button secondary-button" href="maerifat-allah.html">
         معرفة الله
-      </a>
-
-      <a class="nav-button secondary-button" href="home.html">
-        الرئيسية
       </a>
 
     </nav>
@@ -505,145 +439,13 @@
   </footer>
 
   <script>
-    /*
-      بيانات العرض الحالية.
-
-      السلسلة:
-      {
-        title: "اسم السلسلة",
-        teacher: "اسم الشيخ المسؤول عن السلسلة",
-        lessonCount: 5,
-        url: "series.html?id=..."
-      }
-
-      الدرس المنفرد:
-      {
-        title: "عنوان الدرس",
-        teacher: "اسم الشيخ",
-        url: "lesson.html?id=..."
-      }
-
-      هذه المصفوفات فارغة الآن عمدًا.
-      لاحقًا ستأتي البيانات من قاعدة البيانات المركزية
-      بدلًا من كتابتها داخل الصفحة.
-    */
-
-    const series = [];
-
-    const individualLessons = [];
-
-    const seriesSection = document.getElementById("seriesSection");
-    const lessonsSection = document.getElementById("lessonsSection");
-    const emptyContent = document.getElementById("emptyContent");
-
-    const seriesList = document.getElementById("seriesList");
-    const lessonsList = document.getElementById("lessonsList");
-
-    const icons = {
-      series: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-          <path d="M8 8h8M8 12h8M8 16h5"></path>
-        </svg>
-      `,
-
-      lesson: `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 4h14v16H5z"></path>
-          <path d="m10 9 5 3-5 3z"></path>
-        </svg>
-      `
-    };
-
-    function createContentItem(item, type) {
-      const link = document.createElement("a");
-
-      link.className = "content-item";
-      link.href = item.url;
-
-      const icon = document.createElement("span");
-      icon.className = "item-icon";
-      icon.innerHTML = icons[type];
-
-      const details = document.createElement("span");
-      details.className = "item-details";
-
-      const title = document.createElement("p");
-      title.className = "item-title";
-      title.textContent = item.title;
-
-      const meta = document.createElement("p");
-      meta.className = "item-meta";
-
-      if (type === "series") {
-        meta.textContent =
-          "الشيخ: " + item.teacher +
-          " · " + item.lessonCount + " درس";
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
       } else {
-        meta.textContent = item.teacher
-          ? "الشيخ: " + item.teacher
-          : "درس منفرد";
+        window.location.href = "asmaa-wa-sifat.html";
       }
-
-      details.appendChild(title);
-      details.appendChild(meta);
-
-      const arrow = document.createElement("span");
-      arrow.className = "item-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "←";
-
-      link.appendChild(icon);
-      link.appendChild(details);
-      link.appendChild(arrow);
-
-      return link;
     }
-
-    function renderItems(items, container, type) {
-      container.replaceChildren();
-
-      items.forEach((item) => {
-        if (!item.title || !item.url) return;
-
-        if (type === "series" && !item.teacher) return;
-
-        container.appendChild(
-          createContentItem(item, type)
-        );
-      });
-
-      return container.children.length;
-    }
-
-    const validSeries = series.filter((item) =>
-      item.title && item.teacher && item.url
-    );
-
-    const validLessons = individualLessons.filter((item) =>
-      item.title && item.url
-    );
-
-    const seriesCount = renderItems(
-      validSeries,
-      seriesList,
-      "series"
-    );
-
-    const lessonsCount = renderItems(
-      validLessons,
-      lessonsList,
-      "lesson"
-    );
-
-    // إظهار القسم فقط إذا كان يحتوي على محتوى.
-    seriesSection.hidden = seriesCount === 0;
-    lessonsSection.hidden = lessonsCount === 0;
-
-    // إذا لم يوجد أي محتوى، نظهر رسالة واحدة فقط.
-    emptyContent.hidden =
-      seriesCount > 0 || lessonsCount > 0;
-
   </script>
 
 </body>
