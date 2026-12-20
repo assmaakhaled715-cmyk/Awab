@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>الدرس | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --text: #183D35;
+      --muted: #718078;
+      --white: #FFFEFA;
+      --line: rgba(7, 63, 56, .12);
+      --shadow: 0 12px 35px rgba(7, 63, 56, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at top, rgba(201,164,95,.10), transparent 45%),
+        var(--ivory);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(900px, calc(100% - 32px));
+      margin: auto;
+      padding: 28px 0 55px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255,255,255,.55);
+      transition: .25s ease;
+    }
+
+    .back-link:hover {
+      background: white;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 43px 28px;
+      text-align: center;
+      color: var(--ivory);
+      background: linear-gradient(135deg, var(--green), #0B5148);
+      border: 1px solid rgba(201,164,95,.5);
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(201,164,95,.25);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -100px;
+      right: -65px;
+    }
+
+    .hero::after {
+      bottom: -110px;
+      left: -65px;
+    }
+
+    .ornament {
+      width: 75px;
+      height: 2px;
+      margin: 0 auto 22px;
+      background: var(--gold);
+      position: relative;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      top: -3px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      background: var(--green);
+    }
+
+    .ornament::before {
+      right: -3px;
+    }
+
+    .ornament::after {
+      left: -3px;
+    }
+
+    .lesson-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.7;
+      font-weight: 700;
+      opacity: 0;
+      transform: translate(18px, 20px);
+      animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    .teacher {
+      position: relative;
+      z-index: 1;
+      margin: 15px 0 0;
+      color: #E8DDC8;
+      font-size: 16px;
+    }
+
+    .teacher strong {
+      color: #E4C98F;
+      font-weight: 600;
+    }
+
+    .content-section {
+      margin-top: 34px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 4px;
+      height: 27px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .media-box {
+      overflow: hidden;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+      background: #092F2B;
+      border: 1px solid rgba(201,164,95,.45);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .media-placeholder {
+      color: #E8DDC8;
+    }
+
+    .media-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      border: 1px solid rgba(201,164,95,.55);
+      border-radius: 50%;
+      font-size: 24px;
+    }
+
+    .media-placeholder h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: white;
+    }
+
+    .media-placeholder p {
+      margin: 0;
+      color: #C5D0C9;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .video-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 14px;
+      background: #000;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .info-card {
+      padding: 25px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2.2;
+      white-space: pre-wrap;
+    }
+
+    .attachment-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .attachment-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 19px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      transition: .25s ease;
+    }
+
+    .attachment-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .attachment-name {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .attachment-arrow {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .empty-state {
+      padding: 35px 22px;
+      text-align: center;
+      background: rgba(255,255,255,.65);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 9px;
+      color: var(--green);
+      font-size: 18px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .nav-button {
+      min-width: 145px;
+      padding: 12px 19px;
+      text-align: center;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .25s ease;
+    }
+
+    .nav-primary {
+      color: white;
+      background: var(--green);
+    }
+
+    .nav-secondary {
+      color: var(--green);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      margin-top: 45px;
+      padding-top: 20px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translate(18px, 20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 22px, 900px);
+        padding-top: 17px;
+      }
+
+      .top-actions {
+        margin-bottom: 20px;
+      }
+
+      .hero {
+        padding: 36px 17px;
+        border-radius: 20px;
+      }
+
+      .section-heading h2 {
+        font-size: 19px;
+      }
+
+      .media-box {
+        min-height: 180px;
+        padding: 18px;
+      }
+
+      .info-card {
+        padding: 20px 17px;
+      }
+
+      .empty-state {
+        padding: 30px 16px;
+      }
+
+      .nav-button {
+        min-width: 130px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .lesson-title {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <div class="top-actions">
+      <a class="brand" href="home.html">أوّاب</a>
+
+      <a class="back-link" id="backLink" href="tawwab.html">
+        <span>→</span>
+        <span id="backLabel">العودة إلى العنصر</span>
+      </a>
+    </div>
+
+    <header class="hero">
+      <div class="ornament"></div>
+
+      <h1 class="lesson-title" id="lessonTitle">
+        عنوان الدرس
+      </h1>
+
+      <p class="teacher" id="teacherLine" hidden>
+        الشيخ / <strong id="teacherName"></strong>
+      </p>
+    </header>
+
+    <section class="content-section" id="videoSection" hidden>
+      <div class="section-heading">
+        <h2>مشاهدة الدرس</h2>
+      </div>
+
+      <div class="media-box" id="videoPlaceholder">
+        <div class="media-placeholder">
+          <div class="media-icon">▶</div>
+          <h3>محتوى الدرس المرئي</h3>
+          <p>سيظهر الفيديو هنا بعد إضافته ونشره.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="audioSection" hidden>
+      <div class="section-heading">
+        <h2>الاستماع إلى الدرس</h2>
+      </div>
+
+      <div class="info-card">
+        <p>سيظهر التسجيل الصوتي هنا بعد إضافته ونشره.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="summarySection" hidden>
+      <div class="section-heading">
+        <h2>ملخص الدرس</h2>
+      </div>
+
+      <div class="info-card">
+        <p id="summaryText"></p>
+      </div>
+    </section>
+
+    <section class="content-section" id="attachmentsSection" hidden>
+      <div class="section-heading">
+        <h2>المرفقات والمواد المصاحبة</h2>
+      </div>
+
+      <div class="attachment-list" id="attachmentList"></div>
+    </section>
+
+    <section class="content-section" id="emptySection">
+      <div class="empty-state">
+        <h3>المحتوى قيد الإعداد</h3>
+        <p>
+          ستظهر هنا مادة الدرس وملخصه ومرفقاته عند إضافتها ونشرها.
+          نسأل الله أن ينفعنا بما نتعلم.
+        </p>
+      </div>
+    </section>
+
+    <nav class="navigation" aria-label="التنقل">
+
+      <a class="nav-button nav-primary"
+         id="parentButton"
+         href="tawwab.html">
+        العودة إلى العنصر
+      </a>
+
+      <a class="nav-button nav-secondary"
+         id="seriesButton"
+         href="series.html"
+         hidden>
+        العودة إلى السلسلة
+      </a>
+
+      <a class="nav-button nav-secondary" href="home.html">
+        الرئيسية
+      </a>
+
+    </nav>
+
+    <footer>
+      أوّاب.. نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
+    </footer>
+
+  </main>
+
+  <script>
+    /*
+      قالب عام لصفحة درس واحد.
+
+      يمكن استخدامه مع:
+      - الدروس المنفردة.
+      - حلقات السلاسل العلمية.
+
+      بيانات الدرس الفعلية ستأتي مستقبلًا من لوحة الإدارة
+      وقاعدة البيانات المركزية.
+
+      لا توجد بيانات تجريبية أو محتويات وهمية.
+    */
+
+    const params = new URLSearchParams(window.location.search);
+
+    const title = params.get("title");
+    const teacher = params.get("teacher");
+    const itemTitle = params.get("itemTitle");
+    const itemUrl = params.get("itemUrl");
+    const seriesTitle = params.get("seriesTitle");
+    const seriesUrl = params.get("seriesUrl");
+
+    const titleElement = document.getElementById("lessonTitle");
+
+    if (title && title.trim()) {
+      titleElement.textContent = title.trim();
+      document.title = title.trim() + " | أوّاب";
+    }
+
+    if (teacher && teacher.trim()) {
+      document.getElementById("teacherName").textContent =
+        teacher.trim();
+
+      document.getElementById("teacherLine").hidden = false;
+    }
+
+    /*
+      السماح بروابط صفحات HTML المحلية فقط.
+    */
+
+    function safeLocalPage(value, fallback) {
+      if (value && /^[a-zA-Z0-9_-]+\.html$/.test(value)) {
+        return value;
+      }
+
+      return fallback;
+    }
+
+    const safeItemUrl = safeLocalPage(itemUrl, "tawwab.html");
+    const safeSeriesUrl = safeLocalPage(seriesUrl, "series.html");
+
+    const backLink = document.getElementById("backLink");
+    const backLabel = document.getElementById("backLabel");
+    const parentButton = document.getElementById("parentButton");
+    const seriesButton = document.getElementById("seriesButton");
+
+    /*
+      إذا كان الدرس تابعًا لسلسلة،
+      يكون الرجوع الأساسي إلى صفحة السلسلة.
+
+      وإذا كان درسًا منفردًا،
+      يكون الرجوع إلى صفحة العنصر.
+    */
+
+    if (seriesTitle && seriesTitle.trim()) {
+      backLink.href = safeSeriesUrl;
+      parentButton.href = safeSeriesUrl;
+
+      backLabel.textContent = "العودة إلى السلسلة";
+      parentButton.textContent = "العودة إلى السلسلة";
+
+      seriesButton.href = safeSeriesUrl;
+      seriesButton.textContent = "العودة إلى " + seriesTitle.trim();
+      seriesButton.hidden = false;
+
+    } else {
+      backLink.href = safeItemUrl;
+      parentButton.href = safeItemUrl;
+
+      const itemBackText = itemTitle && itemTitle.trim()
+        ? "العودة إلى " + itemTitle.trim()
+        : "العودة إلى العنصر";
+
+      backLabel.textContent = itemBackText;
+      parentButton.textContent = itemBackText;
+    }
+  </script>
+</body>
+</html>
