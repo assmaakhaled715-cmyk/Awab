@@ -63,6 +63,11 @@
       font-size: 14px;
     }
 
+    .top-links a {
+      color: var(--ivory);
+      transition: color .25s ease;
+    }
+
     .top-links a:hover {
       color: var(--gold);
     }
@@ -216,6 +221,7 @@
       margin: 0 auto 55px;
     }
 
+    /* أزرار التنقل على الخلفية العاجية */
     .nav-button {
       display: inline-flex;
       align-items: center;
@@ -224,50 +230,27 @@
       border-radius: 30px;
       font-family: inherit;
       font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background .25s ease, transform .25s ease;
-    }
-
-    .primary-button {
-      background: var(--green);
       color: var(--ivory);
-      border: 1px solid var(--green);
+      background: var(--green);
+      border: 1px solid var(--gold);
+      transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
     }
 
-    .primary-button:hover {
+    .nav-button:hover {
+      color: var(--ivory);
       background: var(--emerald);
+      border-color: var(--gold);
       transform: translateY(-2px);
     }
 
-    .secondary-button {
-      border: 1px solid var(--gold);
-      color: var(--green);
-      background: transparent;
-    }
-
-    .secondary-button:hover {
-      background: rgba(201, 164, 95, .12);
-      transform: translateY(-2px);
-    }
-
-    .back-button {
-      min-width: 43px;
-      width: 43px;
-      height: 43px;
-      padding: 0;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      background: var(--white);
-      color: var(--green);
-      font-size: 23px;
-      line-height: 1;
-      cursor: pointer;
-      transition: background .25s ease, transform .25s ease;
-    }
-
-    .back-button:hover {
-      background: rgba(201, 164, 95, .15);
-      transform: translateY(-2px);
+    .nav-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
     }
 
     footer {
@@ -407,23 +390,13 @@
 
     </div>
 
-    <nav class="navigation" aria-label="روابط العودة">
+    <nav class="navigation" aria-label="التنقل">
 
-      <button
-        class="back-button"
-        type="button"
-        onclick="goBack()"
-        aria-label="العودة إلى الصفحة السابقة"
-        title="رجوع"
-      >
-        →
-      </button>
-
-      <a class="nav-button primary-button" href="asmaa-wa-sifat.html">
+      <a class="nav-button" href="asmaa-wa-sifat.html">
         قائمة الأسماء
       </a>
 
-      <a class="nav-button secondary-button" href="maerifat-allah.html">
+      <a class="nav-button" href="maerifat-allah.html">
         معرفة الله
       </a>
 
@@ -437,16 +410,6 @@
       نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
     </div>
   </footer>
-
-  <script>
-    function goBack() {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "asmaa-wa-sifat.html";
-      }
-    }
-  </script>
 
 </body>
 </html>
