@@ -76,7 +76,7 @@
 
     .hero {
       text-align: center;
-      padding: 48px 15px 32px;
+      padding: 48px 15px 25px;
     }
 
     .ornament {
@@ -101,6 +101,7 @@
         opacity: 0;
         transform: translate(18px, 20px);
       }
+
       to {
         opacity: 1;
         transform: translate(0, 0);
@@ -114,12 +115,27 @@
       margin: 0;
     }
 
-    .content-intro {
-      max-width: 700px;
-      margin: 19px auto 0;
-      color: var(--muted);
-      font-size: 14px;
+    .verse-card {
+      max-width: 760px;
+      margin: 15px auto 28px;
+      padding: 25px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
+    }
+
+    .verse-card p {
+      color: var(--green);
+      font-size: clamp(19px, 3vw, 24px);
       line-height: 2.1;
+      margin: 0 0 9px;
+    }
+
+    .verse-card span {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .content-area {
@@ -134,6 +150,10 @@
       border-radius: 19px;
       padding: 26px;
       box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
+    }
+
+    .content-card[hidden] {
+      display: none;
     }
 
     .section-heading {
@@ -170,34 +190,6 @@
       font-size: 19px;
       font-weight: 600;
       margin: 0;
-    }
-
-    .intro-text {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 2.1;
-      margin: 0;
-    }
-
-    .verse-box {
-      margin-top: 19px;
-      padding: 21px;
-      border-radius: 14px;
-      background: #F8F4EB;
-      border-right: 3px solid var(--gold);
-      text-align: center;
-    }
-
-    .verse-box p {
-      color: var(--green);
-      font-size: 19px;
-      line-height: 2.2;
-      margin: 0 0 10px;
-    }
-
-    .verse-box span {
-      color: var(--muted);
-      font-size: 13px;
     }
 
     .section-description {
@@ -276,7 +268,7 @@
     }
 
     .empty-state {
-      padding: 27px 18px;
+      padding: 30px 18px;
       background: #F8F4EB;
       border: 1px dashed rgba(201, 164, 95, .8);
       border-radius: 14px;
@@ -286,7 +278,7 @@
     .empty-state strong {
       display: block;
       color: var(--green);
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 8px;
     }
 
@@ -416,46 +408,18 @@
       <p class="hero-subtitle">
         نتعرّف إلى اسم من أسماء الله الحسنى وصفاته.
       </p>
+    </section>
 
-      <p class="content-intro">
-        مساحة للتعرّف إلى معنى اسم الله التواب،
-        وما يعلّمنا إياه هذا الاسم عن رحمة الله وقبول توبة عباده،
-        من خلال العلم الموثوق والتأمل في النصوص الشرعية.
-      </p>
+    <!-- الآية المرتبطة بالاسم -->
+    <section class="verse-card" aria-label="آية قرآنية">
+      <p>﴿إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ﴾</p>
+      <span>سورة البقرة · الآية 37</span>
     </section>
 
     <div class="content-area">
 
-      <!-- نبذة عن العنصر والآية -->
-      <section class="content-card">
-
-        <div class="section-heading">
-          <div class="section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3v3"></path>
-              <path d="M5 8a8 8 0 1 0 14 0"></path>
-              <path d="M8 11h.01M16 11h.01"></path>
-            </svg>
-          </div>
-
-          <h2>عن اسم الله التواب</h2>
-        </div>
-
-        <p class="intro-text">
-          نتعلم من خلال الدروس والسلاسل العلمية معنى هذا الاسم العظيم،
-          ونتأمل في النصوص الشرعية التي تعرّفنا بفضل الله ورحمته
-          وفتحه باب التوبة لعباده.
-        </p>
-
-        <div class="verse-box">
-          <p>﴿إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ﴾</p>
-          <span>سورة البقرة · الآية 37</span>
-        </div>
-
-      </section>
-
       <!-- السلاسل العلمية -->
-      <section class="content-card">
+      <section class="content-card" id="seriesSection" hidden>
 
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">
@@ -469,23 +433,16 @@
         </div>
 
         <p class="section-description">
-          سلاسل ودروس متتابعة تتناول اسم الله التواب،
-          ويمكن أن يقدمها شيوخ مختلفون.
+          سلاسل علمية متخصصة تتناول هذا الاسم،
+          ويمكنك اختيار السلسلة التي ترغب في متابعتها.
         </p>
 
         <div class="items-list" id="seriesList"></div>
 
-        <div class="empty-state" id="seriesEmpty" hidden>
-          <strong>لا توجد سلاسل مضافة حتى الآن</strong>
-          <p>
-            ستظهر هنا السلاسل العلمية عند إضافتها واعتمادها.
-          </p>
-        </div>
-
       </section>
 
       <!-- الدروس المنفردة -->
-      <section class="content-card">
+      <section class="content-card" id="lessonsSection" hidden>
 
         <div class="section-heading">
           <div class="section-icon" aria-hidden="true">
@@ -500,15 +457,21 @@
 
         <p class="section-description">
           دروس مستقلة تتناول اسم الله التواب،
-          ولا تنتمي إلى سلسلة علمية محددة.
+          يقدمها عدد من أهل العلم.
         </p>
 
         <div class="items-list" id="lessonsList"></div>
 
-        <div class="empty-state" id="lessonsEmpty" hidden>
-          <strong>لا توجد دروس منفردة مضافة حتى الآن</strong>
+      </section>
+
+      <!-- حالة عدم وجود أي محتوى -->
+      <section class="content-card" id="emptyContent" hidden>
+
+        <div class="empty-state">
+          <strong>المحتوى قيد الإعداد</strong>
           <p>
-            ستظهر هنا الدروس المستقلة عند إضافتها واعتمادها.
+            نعمل على إضافة الدروس والسلاسل العلمية
+            المتعلقة بهذا الاسم، لتكون متاحة لك قريبًا بإذن الله.
           </p>
         </div>
 
@@ -543,27 +506,38 @@
 
   <script>
     /*
-      بيانات عنصر اسم الله التواب.
+      بيانات العرض الحالية.
 
-      السلاسل العلمية:
-      كل سلسلة لها عنوان واسم الشيخ ووصف ورابط صفحة السلسلة.
+      السلسلة:
+      {
+        title: "اسم السلسلة",
+        teacher: "اسم الشيخ المسؤول عن السلسلة",
+        lessonCount: 5,
+        url: "series.html?id=..."
+      }
 
-      الدروس المنفردة:
-      كل درس له عنوان واسم الشيخ ورابط صفحة الدرس.
+      الدرس المنفرد:
+      {
+        title: "عنوان الدرس",
+        teacher: "اسم الشيخ",
+        url: "lesson.html?id=..."
+      }
 
-      اتركي المصفوفتين فارغتين حاليًا.
-      ستُضاف البيانات الفعلية لاحقًا من لوحة الإدارة المركزية.
+      هذه المصفوفات فارغة الآن عمدًا.
+      لاحقًا ستأتي البيانات من قاعدة البيانات المركزية
+      بدلًا من كتابتها داخل الصفحة.
     */
 
     const series = [];
 
     const individualLessons = [];
 
+    const seriesSection = document.getElementById("seriesSection");
+    const lessonsSection = document.getElementById("lessonsSection");
+    const emptyContent = document.getElementById("emptyContent");
+
     const seriesList = document.getElementById("seriesList");
     const lessonsList = document.getElementById("lessonsList");
-
-    const seriesEmpty = document.getElementById("seriesEmpty");
-    const lessonsEmpty = document.getElementById("lessonsEmpty");
 
     const icons = {
       series: `
@@ -604,7 +578,7 @@
       if (type === "series") {
         meta.textContent =
           "الشيخ: " + item.teacher +
-          " · " + (item.lessonCount || 0) + " درس";
+          " · " + item.lessonCount + " درس";
       } else {
         meta.textContent = item.teacher
           ? "الشيخ: " + item.teacher
@@ -626,15 +600,8 @@
       return link;
     }
 
-    function renderItems(items, container, emptyState, type) {
+    function renderItems(items, container, type) {
       container.replaceChildren();
-
-      if (!items.length) {
-        emptyState.hidden = false;
-        return;
-      }
-
-      emptyState.hidden = true;
 
       items.forEach((item) => {
         if (!item.title || !item.url) return;
@@ -646,24 +613,36 @@
         );
       });
 
-      if (!container.children.length) {
-        emptyState.hidden = false;
-      }
+      return container.children.length;
     }
 
-    renderItems(
-      series,
+    const validSeries = series.filter((item) =>
+      item.title && item.teacher && item.url
+    );
+
+    const validLessons = individualLessons.filter((item) =>
+      item.title && item.url
+    );
+
+    const seriesCount = renderItems(
+      validSeries,
       seriesList,
-      seriesEmpty,
       "series"
     );
 
-    renderItems(
-      individualLessons,
+    const lessonsCount = renderItems(
+      validLessons,
       lessonsList,
-      lessonsEmpty,
       "lesson"
     );
+
+    // إظهار القسم فقط إذا كان يحتوي على محتوى.
+    seriesSection.hidden = seriesCount === 0;
+    lessonsSection.hidden = lessonsCount === 0;
+
+    // إذا لم يوجد أي محتوى، نظهر رسالة واحدة فقط.
+    emptyContent.hidden =
+      seriesCount > 0 || lessonsCount > 0;
 
   </script>
 
