@@ -110,15 +110,6 @@
       margin: 0;
     }
 
-    .parent-link {
-      display: inline-block;
-      margin-top: 13px;
-      color: var(--emerald);
-      font-size: 13px;
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
-
     .content-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -226,32 +217,31 @@
       margin: 0 auto 55px;
     }
 
+    /* أزرار التنقل على الخلفية العاجية */
     .nav-button {
       display: inline-block;
       padding: 10px 21px;
       border-radius: 30px;
       font-size: 14px;
-      transition: background .25s ease, transform .25s ease;
-    }
-
-    .primary-button {
+      font-weight: 600;
+      border: 1px solid var(--gold);
       background: var(--green);
       color: var(--ivory);
+      transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
     }
 
-    .primary-button:hover {
+    .nav-button:hover {
       background: var(--emerald);
+      color: var(--ivory);
       transform: translateY(-2px);
     }
 
-    .secondary-button {
-      border: 1px solid var(--gold);
-      color: var(--green);
-    }
-
-    .secondary-button:hover {
-      background: rgba(201, 164, 95, .12);
-      transform: translateY(-2px);
+    .nav-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
     }
 
     footer {
@@ -334,10 +324,6 @@
       <p class="hero-subtitle" id="pageSubtitle">
         الدروس المستقلة المتعلقة بهذا الاسم.
       </p>
-
-      <a class="parent-link" id="parentLink" href="tawwab.html">
-        العودة إلى اسم الله التواب
-      </a>
     </section>
 
     <section class="content-card">
@@ -352,12 +338,12 @@
       </div>
     </section>
 
-    <nav class="navigation" aria-label="روابط العودة">
-      <a class="nav-button primary-button" href="asmaa-wa-sifat.html">
+    <nav class="navigation" aria-label="التنقل">
+      <a class="nav-button" href="asmaa-wa-sifat.html">
         قائمة الأسماء
       </a>
 
-      <a class="nav-button secondary-button" href="maerifat-allah.html">
+      <a class="nav-button" href="maerifat-allah.html">
         معرفة الله
       </a>
     </nav>
@@ -392,15 +378,20 @@
     const itemTitle = params.get("itemTitle") || "اسم الله التواب";
     const itemUrl = params.get("itemUrl") || "tawwab.html";
 
-    document.getElementById("parentLink").href = itemUrl;
-    document.getElementById("parentLink").textContent =
-      "العودة إلى " + itemTitle;
-
     document.getElementById("pageSubtitle").textContent =
       "الدروس المنفردة المتعلقة بـ" + itemTitle + ".";
 
     const lessonsList = document.getElementById("lessonsList");
     const emptyState = document.getElementById("emptyState");
+
+    /*
+      رابط صفحة الدروس المنفردة الحالي.
+      سيتم تمريره إلى صفحة الدرس ليكون مسار العودة
+      إلى القائمة التي جاء منها الزائر.
+    */
+
+    const currentListUrl =
+      window.location.pathname + window.location.search;
 
     function createLessonCard(item) {
       const link = document.createElement("a");
@@ -410,15 +401,14 @@
         title: item.title,
         teacher: item.teacher || "",
         itemTitle: itemTitle,
-        itemUrl: "individual-lessons.html?itemTitle=" +
-          encodeURIComponent(itemTitle) +
-          "&itemUrl=" + encodeURIComponent(itemUrl)
+        itemUrl: currentListUrl
       });
 
       link.href = "lesson.html?" + lessonParams.toString();
 
       const icon = document.createElement("span");
       icon.className = "item-icon";
+
       icon.innerHTML = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 4h14v16H5z"></path>
@@ -455,7 +445,9 @@
     }
 
     const validLessons = individualLessons.filter((item) =>
-      item.title
+      item &&
+      typeof item.title === "string" &&
+      item.title.trim()
     );
 
     validLessons.forEach((item) => {
