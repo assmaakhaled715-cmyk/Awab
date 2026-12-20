@@ -51,8 +51,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
       margin-bottom: 30px;
     }
 
@@ -60,26 +59,11 @@
       color: var(--green);
       font-size: 21px;
       font-weight: 700;
+      transition: color .25s ease;
     }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .brand:hover {
       color: var(--emerald);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 15px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: rgba(255,255,255,.55);
-      transition: .25s ease;
-    }
-
-    .back-link:hover {
-      background: white;
-      border-color: var(--gold);
-      transform: translateY(-2px);
     }
 
     .hero {
@@ -238,6 +222,47 @@
       line-height: 1.9;
     }
 
+    .video-notice {
+      width: 100%;
+      max-width: 570px;
+      color: var(--ivory);
+    }
+
+    .video-notice h3 {
+      margin: 0 0 12px;
+      color: var(--white);
+      font-size: 19px;
+    }
+
+    .video-notice p {
+      margin: 0 0 20px;
+      color: #E8DDC8;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .external-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 23px;
+      color: var(--green);
+      background: var(--ivory);
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .external-button:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
     .info-card {
       padding: 25px;
       background: rgba(255,255,255,.7);
@@ -290,24 +315,18 @@
       min-width: 145px;
       padding: 12px 19px;
       text-align: center;
+      color: var(--ivory);
+      background: var(--green);
+      border: 1px solid var(--gold);
       border-radius: 30px;
       font-size: 14px;
       font-weight: 600;
       transition: .25s ease;
     }
 
-    .nav-primary {
-      color: white;
-      background: var(--green);
-    }
-
-    .nav-secondary {
-      color: var(--green);
-      background: transparent;
-      border: 1px solid var(--line);
-    }
-
     .nav-button:hover {
+      color: var(--ivory);
+      background: var(--emerald);
       transform: translateY(-2px);
     }
 
@@ -388,11 +407,6 @@
 
     <div class="top-actions">
       <a class="brand" href="home.html">أوّاب</a>
-
-      <a class="back-link" id="backLink" href="tawwab.html">
-        <span>→</span>
-        <span id="backLabel">العودة إلى العنصر</span>
-      </a>
     </div>
 
     <header class="hero">
@@ -407,7 +421,7 @@
       </p>
     </header>
 
-    <section class="content-section">
+    <section class="content-section" id="videoSection">
       <div class="section-heading">
         <h2>المحتوى المرئي</h2>
       </div>
@@ -417,6 +431,26 @@
           <div class="media-icon">▶</div>
           <h3>فيديو الدرس</h3>
           <p>سيظهر الفيديو هنا عند إضافته ونشره.</p>
+        </div>
+      </div>
+
+      <div class="media-box" id="videoNotice" hidden>
+        <div class="video-notice">
+          <h3>تنبيه قبل مشاهدة الفيديو</h3>
+          <p>
+            سيتم فتح هذا الفيديو عبر YouTube.
+            نرجو العودة إلى أوّاب بعد المشاهدة لمواصلة رحلتك دون تشتّت.
+          </p>
+
+          <a
+            class="external-button"
+            id="openVideoButton"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            فتح الفيديو عبر YouTube
+          </a>
         </div>
       </div>
     </section>
@@ -457,29 +491,19 @@
             ستظهر هنا الملفات والمواد المصاحبة عند إضافتها.
           </div>
         </div>
+
         <span style="color: var(--gold); font-size: 22px;">◇</span>
       </div>
     </section>
 
     <nav class="navigation" aria-label="التنقل">
-
-      <a class="nav-button nav-primary"
-         id="parentButton"
-         href="tawwab.html">
-        العودة إلى العنصر
+      <a class="nav-button" href="asmaa-wa-sifat.html">
+        قائمة الأسماء
       </a>
 
-      <a class="nav-button nav-secondary"
-         id="seriesButton"
-         href="series.html"
-         hidden>
-        العودة إلى السلسلة
+      <a class="nav-button" href="maerifat-allah.html">
+        معرفة الله
       </a>
-
-      <a class="nav-button nav-secondary" href="home.html">
-        الرئيسية
-      </a>
-
     </nav>
 
     <footer>
@@ -496,6 +520,9 @@
       - الدروس المنفردة.
       - حلقات السلاسل العلمية.
 
+      العودة إلى الصفحة السابقة تتم من خلال
+      زر الرجوع الطبيعي في المتصفح أو الجهاز.
+
       البيانات الفعلية ستُربط مستقبلًا بلوحة الإدارة
       وقاعدة البيانات المركزية.
     */
@@ -504,10 +531,7 @@
 
     const title = params.get("title");
     const teacher = params.get("teacher");
-    const itemTitle = params.get("itemTitle");
-    const itemUrl = params.get("itemUrl");
-    const seriesTitle = params.get("seriesTitle");
-    const seriesUrl = params.get("seriesUrl");
+    const videoUrl = params.get("videoUrl");
 
     if (title && title.trim()) {
       document.getElementById("lessonTitle").textContent =
@@ -521,43 +545,45 @@
         teacher.trim();
     }
 
-    function safeLocalPage(value, fallback) {
-      if (value && /^[a-zA-Z0-9_-]+\.html$/.test(value)) {
-        return value;
-      }
+    /*
+      لا نفتح الفيديو الخارجي مباشرة.
+      نتحقق أولًا من أن الرابط تابع إلى YouTube،
+      ثم نظهر رسالة التنبيه وزر الفتح.
+    */
 
-      return fallback;
+    function isAllowedYouTubeUrl(value) {
+      if (!value) return false;
+
+      try {
+        const url = new URL(value);
+
+        const allowedHosts = [
+          "youtube.com",
+          "www.youtube.com",
+          "m.youtube.com",
+          "youtu.be",
+          "www.youtube-nocookie.com",
+          "youtube-nocookie.com"
+        ];
+
+        return (
+          url.protocol === "https:" &&
+          allowedHosts.includes(url.hostname)
+        );
+
+      } catch {
+        return false;
+      }
     }
 
-    const safeItemUrl = safeLocalPage(itemUrl, "tawwab.html");
-    const safeSeriesUrl = safeLocalPage(seriesUrl, "series.html");
+    if (isAllowedYouTubeUrl(videoUrl)) {
+      const videoNotice = document.getElementById("videoNotice");
+      const videoPlaceholder = document.getElementById("videoPlaceholder");
+      const openVideoButton = document.getElementById("openVideoButton");
 
-    const backLink = document.getElementById("backLink");
-    const backLabel = document.getElementById("backLabel");
-    const parentButton = document.getElementById("parentButton");
-    const seriesButton = document.getElementById("seriesButton");
-
-    if (seriesTitle && seriesTitle.trim()) {
-      backLink.href = safeSeriesUrl;
-      parentButton.href = safeSeriesUrl;
-
-      backLabel.textContent = "العودة إلى السلسلة";
-      parentButton.textContent = "العودة إلى السلسلة";
-
-      seriesButton.href = safeSeriesUrl;
-      seriesButton.textContent = "العودة إلى " + seriesTitle.trim();
-      seriesButton.hidden = false;
-
-    } else {
-      backLink.href = safeItemUrl;
-      parentButton.href = safeItemUrl;
-
-      const itemBackText = itemTitle && itemTitle.trim()
-        ? "العودة إلى " + itemTitle.trim()
-        : "العودة إلى العنصر";
-
-      backLabel.textContent = itemBackText;
-      parentButton.textContent = itemBackText;
+      openVideoButton.href = videoUrl;
+      videoPlaceholder.hidden = true;
+      videoNotice.hidden = false;
     }
   </script>
 </body>
