@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
-  <title>السلسلة العلمية | أوّاب</title>
+  <title>السلسلة | أوّاب</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,18 +144,13 @@
       left: -3px;
     }
 
-    .eyebrow {
-      color: #E4C98F;
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
     h1 {
+      position: relative;
+      z-index: 1;
       margin: 0;
       color: var(--white);
       font-size: clamp(27px, 5vw, 39px);
-      line-height: 1.6;
+      line-height: 1.7;
       font-weight: 700;
       opacity: 0;
       transform: translate(18px, 20px);
@@ -163,6 +158,8 @@
     }
 
     .teacher {
+      position: relative;
+      z-index: 1;
       margin: 15px 0 0;
       color: #E8DDC8;
       font-size: 16px;
@@ -381,6 +378,7 @@
 
     <div class="top-actions">
       <a class="brand" href="home.html">أوّاب</a>
+
       <a class="back-link" id="backToItem" href="tawwab.html">
         <span>→</span>
         <span>العودة إلى العنصر</span>
@@ -389,8 +387,9 @@
 
     <header class="hero">
       <div class="ornament"></div>
-      <div class="eyebrow">سلسلة علمية</div>
-      <h1 id="seriesTitle">السلسلة العلمية</h1>
+
+      <h1 id="seriesTitle">عنوان السلسلة</h1>
+
       <p class="teacher" id="teacherLine" hidden>
         الشيخ / <strong id="teacherName"></strong>
       </p>
@@ -405,24 +404,34 @@
 
       <div class="empty-state" id="emptyState">
         <div class="empty-symbol">✦</div>
+
         <h3>المحتوى قيد الإعداد</h3>
+
         <p>
-          ستظهر هنا دروس السلسلة وحلقاتها عند إضافتها ونشرها.
+          ستظهر هنا دروس هذه السلسلة وحلقاتها عند إضافتها ونشرها.
           نسأل الله أن يجعل فيها علمًا نافعًا.
         </p>
       </div>
     </section>
 
     <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button nav-primary" id="itemButton" href="tawwab.html">
+
+      <a class="nav-button nav-primary"
+         id="itemButton"
+         href="tawwab.html">
         العودة إلى العنصر
       </a>
-      <a class="nav-button nav-secondary" href="asmaa-wa-sifat.html">
+
+      <a class="nav-button nav-secondary"
+         href="asmaa-wa-sifat.html">
         أسماء الله الحسنى وصفاته
       </a>
-      <a class="nav-button nav-secondary" href="home.html">
+
+      <a class="nav-button nav-secondary"
+         href="home.html">
         الرئيسية
       </a>
+
     </nav>
 
     <footer>
@@ -433,9 +442,12 @@
 
   <script>
     /*
-      هذا القالب جاهز لاستقبال بيانات السلسلة لاحقًا.
-      لا توجد بيانات تجريبية أو دروس وهمية هنا.
-      ستُربط البيانات الفعلية بقاعدة البيانات المركزية.
+      هذه الصفحة مخصصة لسلسلة واحدة فقط.
+
+      اسم السلسلة واسم الشيخ ورابط العنصر
+      ستأتي مستقبلًا من لوحة الإدارة وقاعدة البيانات المركزية.
+
+      لا توجد بيانات تجريبية أو دروس وهمية.
     */
 
     const params = new URLSearchParams(window.location.search);
@@ -445,20 +457,27 @@
     const itemTitle = params.get("itemTitle");
     const itemUrl = params.get("itemUrl");
 
-    if (seriesTitle) {
-      document.getElementById("seriesTitle").textContent = seriesTitle;
-      document.title = seriesTitle + " | أوّاب";
+    const titleElement = document.getElementById("seriesTitle");
+
+    if (seriesTitle && seriesTitle.trim()) {
+      titleElement.textContent = seriesTitle.trim();
+      document.title = seriesTitle.trim() + " | أوّاب";
+    } else {
+      titleElement.textContent = "عنوان السلسلة";
     }
 
     if (teacher && teacher.trim()) {
-      document.getElementById("teacherName").textContent = teacher;
+      document.getElementById("teacherName").textContent =
+        teacher.trim();
+
       document.getElementById("teacherLine").hidden = false;
     }
 
     /*
-      نسمح بروابط HTML المحلية فقط،
-      حتى لا يتم تمرير رابط خارجي غير موثوق.
+      روابط الرجوع:
+      نسمح بملفات HTML المحلية فقط.
     */
+
     let safeItemUrl = "tawwab.html";
 
     if (
@@ -475,10 +494,12 @@
     itemButton.href = safeItemUrl;
 
     if (itemTitle && itemTitle.trim()) {
-      backLink.querySelector("span:last-child").textContent =
-        "العودة إلى " + itemTitle;
+      const backText = "العودة إلى " + itemTitle.trim();
 
-      itemButton.textContent = "العودة إلى " + itemTitle;
+      backLink.querySelector("span:last-child").textContent =
+        backText;
+
+      itemButton.textContent = backText;
     }
   </script>
 </body>
