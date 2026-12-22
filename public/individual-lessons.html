@@ -8,84 +8,223 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{
-      --green:#073F38;--emerald:#0B6658;--gold:#C9A45F;
-      --ivory:#F6F0E4;--text:#183D35;--muted:#71847D;
-      --white:#FFFCF6;--border:rgba(201,164,95,.4)
+    :root {
+      --green:#073F38;
+      --emerald:#0B6658;
+      --gold:#C9A45F;
+      --ivory:#F6F0E4;
+      --text:#183D35;
+      --muted:#71847D;
+      --white:#FFFCF6;
+      --border:rgba(201,164,95,.4);
     }
-    *{box-sizing:border-box}
-    [hidden]{display:none!important}
-    body{
-      margin:0;min-height:100vh;font-family:"IBM Plex Sans Arabic",sans-serif;
-      background:var(--ivory);color:var(--text)
+
+    * { box-sizing:border-box; }
+
+    [hidden] { display:none!important; }
+
+    html { min-height:100%; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      font-family:"IBM Plex Sans Arabic",sans-serif;
+      background:var(--ivory);
+      color:var(--text);
     }
-    a{color:inherit;text-decoration:none}
-    .topbar{
-      background:var(--green);color:var(--ivory);padding:16px 6%;
-      display:flex;align-items:center;justify-content:space-between;gap:18px
+
+    a { color:inherit;text-decoration:none; }
+
+    .topbar {
+      flex-shrink:0;
+      background:var(--green);
+      color:var(--ivory);
+      padding:16px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
     }
-    .brand{color:var(--gold);font-size:25px;font-weight:700}
-    .top-links a{font-size:14px}
-    .top-links a:hover{color:var(--gold)}
-    main{width:min(900px,90%);margin:auto}
-    .hero{text-align:center;padding:48px 15px 25px}
-    .ornament{color:var(--gold);font-size:23px;letter-spacing:5px;margin-bottom:14px}
-    h1{
-      color:var(--green);font-size:clamp(29px,5vw,41px);
-      font-weight:700;margin:0 0 12px;
-      opacity:0;transform:translate(18px,20px);
-      animation:titleReveal .9s cubic-bezier(.22,1,.36,1) forwards
+
+    .brand {
+      color:var(--gold);
+      font-size:25px;
+      font-weight:700;
     }
-    @keyframes titleReveal{to{opacity:1;transform:translate(0,0)}}
-    .hero-subtitle{color:var(--muted);font-size:15px;line-height:2;margin:0}
-    .content-card{
-      background:var(--white);border:1px solid var(--border);
-      border-radius:19px;padding:25px;margin:12px 0 35px;
-      box-shadow:0 7px 22px rgba(7,63,56,.035)
+
+    .top-links a { font-size:14px; }
+    .top-links a:hover { color:var(--gold); }
+
+    main {
+      width:min(900px,90%);
+      margin:0 auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
     }
-    .items-list{display:grid;gap:13px}
-    .content-item{
-      display:flex;align-items:center;gap:14px;padding:17px;
-      background:#F8F4EB;border:1px solid rgba(201,164,95,.28);
-      border-radius:14px;transition:transform .25s ease,border-color .25s ease
+
+    .hero {
+      text-align:center;
+      padding:48px 15px 25px;
     }
-    .content-item:hover{transform:translateY(-2px);border-color:var(--gold)}
-    .item-icon{
-      width:45px;height:45px;flex-shrink:0;display:grid;
-      place-items:center;border-radius:12px;background:var(--green);
-      color:var(--gold);font-size:22px
+
+    .ornament {
+      color:var(--gold);
+      font-size:23px;
+      letter-spacing:5px;
+      margin-bottom:14px;
     }
-    .item-details{flex:1;min-width:0}
-    .item-title{color:var(--green);font-size:15px;font-weight:600;line-height:1.8;margin:0}
-    .item-meta{color:var(--muted);font-size:13px;line-height:1.9;margin:4px 0 0}
-    .item-arrow{color:var(--gold);font-size:23px;flex-shrink:0}
-    .empty-state{
-      padding:30px 18px;background:#F8F4EB;
+
+    h1 {
+      color:var(--green);
+      font-size:clamp(29px,5vw,41px);
+      font-weight:700;
+      margin:0 0 12px;
+      opacity:0;
+      transform:translate(18px,20px);
+      animation:titleReveal .9s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    @keyframes titleReveal {
+      to { opacity:1;transform:translate(0,0); }
+    }
+
+    .hero-subtitle {
+      color:var(--muted);
+      font-size:15px;
+      line-height:2;
+      margin:0;
+    }
+
+    .content-card {
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:19px;
+      padding:25px;
+      margin:12px 0 35px;
+      box-shadow:0 7px 22px rgba(7,63,56,.035);
+    }
+
+    .items-list {
+      display:grid;
+      gap:13px;
+    }
+
+    .content-item {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:17px;
+      background:#F8F4EB;
+      border:1px solid rgba(201,164,95,.28);
+      border-radius:14px;
+      transition:transform .25s ease,border-color .25s ease;
+    }
+
+    .content-item:hover {
+      transform:translateY(-2px);
+      border-color:var(--gold);
+    }
+
+    .item-icon {
+      width:45px;
+      height:45px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:var(--green);
+      color:var(--gold);
+      font-size:22px;
+    }
+
+    .item-details { flex:1;min-width:0; }
+
+    .item-title {
+      color:var(--green);
+      font-size:15px;
+      font-weight:600;
+      line-height:1.8;
+      margin:0;
+    }
+
+    .item-meta {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.9;
+      margin:4px 0 0;
+    }
+
+    .item-arrow {
+      color:var(--gold);
+      font-size:23px;
+      flex-shrink:0;
+    }
+
+    .empty-state {
+      padding:30px 18px;
+      background:#F8F4EB;
       border:1px dashed rgba(201,164,95,.8);
-      border-radius:14px;text-align:center
+      border-radius:14px;
+      text-align:center;
     }
-    .empty-state strong{display:block;color:var(--green);font-size:16px;margin-bottom:8px}
-    .empty-state p{color:var(--muted);font-size:13px;line-height:2;margin:0}
-    footer{
-      background:var(--green);color:var(--ivory);
-      text-align:center;padding:24px 15px;font-size:13px;line-height:2
+
+    .empty-state strong {
+      display:block;
+      color:var(--green);
+      font-size:16px;
+      margin-bottom:8px;
     }
-    footer strong{color:var(--gold);font-size:18px}
-    @media(max-width:650px){
-      .topbar{padding:15px 5%}
-      .hero{padding-top:38px}
-      .content-card{padding:19px 15px}
-      .content-item{padding:14px 12px;gap:11px}
-      .item-icon{width:41px;height:41px}
+
+    .empty-state p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:2;
+      margin:0;
     }
-    @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-      h1{opacity:1;transform:none}
+
+    footer {
+      flex-shrink:0;
+      margin-top:auto;
+      background:var(--green);
+      color:var(--ivory);
+      text-align:center;
+      padding:24px 15px;
+      font-size:13px;
+      line-height:2;
+    }
+
+    footer strong {
+      color:var(--gold);
+      font-size:18px;
+    }
+
+    @media(max-width:650px) {
+      .topbar { padding:15px 5%; }
+      .hero { padding-top:38px; }
+      .content-card { padding:19px 15px; }
+      .content-item { padding:14px 12px;gap:11px; }
+      .item-icon { width:41px;height:41px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important;
+      }
+      h1 { opacity:1;transform:none; }
     }
   </style>
 </head>
+
 <body>
+
   <header class="topbar">
     <a class="brand" href="home.html">أوّاب</a>
     <nav class="top-links" aria-label="التنقل الرئيسي">
@@ -102,6 +241,7 @@
 
     <section class="content-card">
       <div class="items-list" id="lessonsList"></div>
+
       <div class="empty-state" id="emptyState" hidden>
         <strong>المحتوى قيد الإعداد</strong>
         <p>نعمل على إضافة الدروس المنفردة المنشورة لهذا القسم بإذن الله.</p>
@@ -115,23 +255,10 @@
   </footer>
 
   <script>
-    /*
-      الدروس المنفردة مستقلة عن السلاسل العلمية.
-      لا ننشئ سلسلة لمجرد تشابه الموضوع أو تعدد الشيوخ.
-
-      شكل الدرس:
-      {
-        id: "lesson-id",
-        title: "عنوان الدرس",
-        teacher: "اسم الشيخ"
-      }
-
-      البيانات ستأتي مستقبلًا من قاعدة البيانات المركزية.
-    */
-
     const individualLessons = [];
 
     const params = new URLSearchParams(window.location.search);
+
     const itemTitle = (params.get("itemTitle") || "").trim();
     const requestedItemUrl = params.get("itemUrl") || "";
 
@@ -154,16 +281,21 @@
       link.className = "content-item";
 
       const lessonParams = new URLSearchParams();
+
       lessonParams.set("title", item.title);
-      if (item.teacher) lessonParams.set("teacher", item.teacher);
 
-      if (itemTitle) lessonParams.set("itemTitle", itemTitle);
-      if (itemUrl) lessonParams.set("itemPageUrl", itemUrl);
+      if (item.teacher) {
+        lessonParams.set("teacher", item.teacher);
+      }
 
-      /*
-        نمرر عنوان القائمة الحالية حتى يكون الرجوع الطبيعي
-        من صفحة الدرس إلى القائمة نفسها.
-      */
+      if (itemTitle) {
+        lessonParams.set("itemTitle", itemTitle);
+      }
+
+      if (itemUrl) {
+        lessonParams.set("itemPageUrl", itemUrl);
+      }
+
       lessonParams.set(
         "itemUrl",
         window.location.pathname + window.location.search
@@ -197,6 +329,7 @@
       arrow.setAttribute("aria-hidden", "true");
 
       link.append(icon, details, arrow);
+
       return link;
     }
 
@@ -212,5 +345,6 @@
 
     emptyState.hidden = validLessons.length > 0;
   </script>
+
 </body>
 </html>
