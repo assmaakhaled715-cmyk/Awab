@@ -10,12 +10,10 @@ async function getQuranToken(env) {
     throw new Error("Quran Foundation credentials are missing.");
   }
 
-  // Reuse the token while it is still valid.
   if (cachedToken && Date.now() < tokenExpiresAt - 60000) {
     return cachedToken;
   }
 
-  // Prevent simultaneous requests for multiple tokens.
   if (tokenPromise) {
     return tokenPromise;
   }
@@ -65,16 +63,10 @@ async function getQuranToken(env) {
   }
 }
 
-async function getChapters(request, env) {
+async function callQuranAPI(apiUrl, env) {
   const token = await getQuranToken(env);
 
-  const incomingUrl = new URL(request.url);
-  const language = incomingUrl.searchParams.get("language") || "ar";
-
-  const apiUrl = new URL(`${API_BASE}/chapters`);
-  apiUrl.searchParams.set("language", language);
-
-  const response = await fetch(apiUrl.toString(), {
+  const response = await fetch(apiUrl, {
     method: "GET",
     headers: {
       "x-auth-token": token,
@@ -94,6 +86,31 @@ async function getChapters(request, env) {
   });
 }
 
+async function getChapters(request, env) {
+  const incomingUrl = new URL(request.url);
+  const language = incomingUrl.searchParams.get("language") || "ar";
+
+  const apiUrl = new URL(`${API_BASE}/chapters`);
+  apiUrl.searchParams.set("language", language);
+
+  return callQuranAPI(apiUrl.toString(), env);
+}
+
+async function getVerses(request, env, chapterNumber) {
+  const incomingUrl = new URL(request.url);
+  const language = incomingUrl.searchParams.get("language") || "ar";
+
+  const apiUrl = new URL(
+    `${API_BASE}/verses/by_chapter/${chapterNumber}`
+  );
+
+  apiUrl.searchParams.set("language", language);
+  apiUrl.searchParams.set("fields", "text_uthmani");
+  apiUrl.searchParams.set("per_page", "50");
+
+  return callQuranAPI(apiUrl.toString(), env);
+}
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -108,25 +125,50 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/quran/chapters") {
-      if (request.method !== "GET") {
-        return jsonResponse(
-          { error: "Method not allowed." },
-          405
-        );
-      }
+    if (request.method !== "GET" &&
+        (url.pathname === "/api/quran/chapters" ||
+         /^\/api\/quran\/verses\/\d+$/.test(url.pathname))) {
+      return jsonResponse(
+        { error: "Method not allowed." },
+        405
+      );
+    }
 
+    if (url.pathname === "/api/quran/chapters") {
       try {
         return await getChapters(request, env);
       } catch (error) {
-        // Do not expose credentials or access tokens.
-        return jsonResponse(
-          {
-            error: "Unable to connect to Quran Foundation.",
-            details: error.message
-          },
-          502
+        return jsonResponse({
+          error: "Unable to connect to Quran Foundation.",
+          details: error.message
+        }, 502);
+      }
+    }
+
+    const versesMatch = url.pathname.match(
+      /^\/api\/quran\/verses\/(\d+)$/
+    );
+
+    if (versesMatch) {
+      const chapterNumber = Number(versesMatch[1]);
+
+      if (chapterNumber < 1 || chapterNumber > 114) {
+        return jsonResponse({
+          error: "Chapter number must be between 1 and 114."
+        }, 400);
+      }
+
+      try {
+        return await getVerses(
+          request,
+          env,
+          chapterNumber
         );
+      } catch (error) {
+        return jsonResponse({
+          error: "Unable to fetch Quran verses.",
+          details: error.message
+        }, 502);
       }
     }
 
