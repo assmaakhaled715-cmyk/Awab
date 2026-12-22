@@ -5,369 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
   <title>السلسلة | أوّاب</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --green: #073F38;
-      --emerald: #0B6658;
-      --gold: #C9A45F;
-      --ivory: #F6F0E4;
-      --text: #183D35;
-      --muted: #718078;
-      --white: #FFFEFA;
-      --line: rgba(7, 63, 56, .12);
-      --shadow: 0 12px 35px rgba(7, 63, 56, .07);
+    :root{
+      --green:#073F38;--emerald:#0B6658;--gold:#C9A45F;
+      --ivory:#F6F0E4;--text:#183D35;--muted:#718078;
+      --white:#FFFEFA;--line:rgba(7,63,56,.12);
+      --shadow:0 12px 35px rgba(7,63,56,.07)
     }
-
-    * {
-      box-sizing: border-box;
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{
+      margin:0;min-height:100vh;font-family:"IBM Plex Sans Arabic",sans-serif;
+      color:var(--text);
+      background:radial-gradient(ellipse at top,rgba(201,164,95,.10),transparent 45%),var(--ivory)
     }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at top, rgba(201,164,95,.10), transparent 45%),
-        var(--ivory);
+    a{color:inherit;text-decoration:none}
+    .page{width:min(900px,calc(100% - 32px));margin:auto;padding:28px 0 55px}
+    .top-actions{display:flex;align-items:center;justify-content:flex-start;margin-bottom:30px}
+    .brand{color:var(--green);font-size:21px;font-weight:700;letter-spacing:.3px}
+    .brand:hover{color:var(--emerald)}
+    .hero{
+      position:relative;overflow:hidden;padding:48px 28px;text-align:center;
+      color:var(--ivory);background:linear-gradient(135deg,var(--green),#0B5148);
+      border:1px solid rgba(201,164,95,.5);border-radius:25px;box-shadow:var(--shadow)
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .hero::before,.hero::after{
+      content:"";position:absolute;width:150px;height:150px;
+      border:1px solid rgba(201,164,95,.25);transform:rotate(45deg);pointer-events:none
     }
-
-    .page {
-      width: min(900px, calc(100% - 32px));
-      margin: auto;
-      padding: 28px 0 55px;
+    .hero::before{top:-100px;right:-65px}
+    .hero::after{bottom:-110px;left:-65px}
+    .ornament{
+      width:75px;height:2px;margin:0 auto 22px;background:var(--gold);position:relative
     }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 30px;
+    .ornament::before,.ornament::after{
+      content:"";position:absolute;width:7px;height:7px;top:-3px;
+      border:1px solid var(--gold);transform:rotate(45deg);background:var(--green)
     }
-
-    .brand {
-      color: var(--green);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: .3px;
+    .ornament::before{right:-3px}
+    .ornament::after{left:-3px}
+    h1{
+      position:relative;z-index:1;margin:0;color:var(--white);
+      font-size:clamp(27px,5vw,39px);line-height:1.7;font-weight:700;
+      opacity:0;transform:translate(18px,20px);
+      animation:titleReveal .9s cubic-bezier(.22,1,.36,1) forwards
     }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 48px 28px;
-      text-align: center;
-      color: var(--ivory);
-      background: linear-gradient(135deg, var(--green), #0B5148);
-      border: 1px solid rgba(201,164,95,.5);
-      border-radius: 25px;
-      box-shadow: var(--shadow);
+    .teacher{
+      position:relative;z-index:1;margin:15px 0 0;
+      color:#E8DDC8;font-size:16px
     }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border: 1px solid rgba(201,164,95,.25);
-      transform: rotate(45deg);
-      pointer-events: none;
+    .teacher strong{color:#E4C98F;font-weight:600}
+    .section{margin-top:35px}
+    .section-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .section-heading::before{
+      content:"";width:4px;height:27px;border-radius:5px;background:var(--gold)
     }
-
-    .hero::before {
-      top: -100px;
-      right: -65px;
+    .section-heading h2{margin:0;font-size:21px;color:var(--green);font-weight:700}
+    .empty-state{
+      padding:38px 22px;text-align:center;background:rgba(255,255,255,.65);
+      border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)
     }
-
-    .hero::after {
-      bottom: -110px;
-      left: -65px;
+    .empty-symbol{
+      width:54px;height:54px;margin:0 auto 17px;display:grid;place-items:center;
+      border:1px solid rgba(201,164,95,.55);border-radius:50%;
+      color:var(--gold);font-size:23px;background:rgba(201,164,95,.08)
     }
-
-    .ornament {
-      width: 75px;
-      height: 2px;
-      margin: 0 auto 22px;
-      background: var(--gold);
-      position: relative;
+    .empty-state h3{margin:0 0 9px;color:var(--green);font-size:19px}
+    .empty-state p{margin:0;color:var(--muted);font-size:14px;line-height:2}
+    .lesson-list{display:grid;gap:13px}
+    .lesson-card{
+      display:flex;align-items:center;justify-content:space-between;gap:15px;
+      padding:19px 20px;border:1px solid var(--line);border-radius:16px;
+      background:var(--white);box-shadow:var(--shadow);transition:.25s ease
     }
-
-    .ornament::before,
-    .ornament::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      top: -3px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
-      background: var(--green);
+    .lesson-card:hover{transform:translateY(-2px);border-color:rgba(201,164,95,.7)}
+    .lesson-card h3{margin:0;color:var(--green);font-size:16px;font-weight:600}
+    .lesson-card p{margin:7px 0 0;color:var(--muted);font-size:13px}
+    .lesson-arrow{flex-shrink:0;color:var(--gold);font-size:22px}
+    footer{
+      margin-top:45px;padding-top:20px;text-align:center;
+      border-top:1px solid var(--line);color:var(--muted);font-size:12px
     }
-
-    .ornament::before {
-      right: -3px;
+    @keyframes titleReveal{to{opacity:1;transform:translate(0,0)}}
+    @media(max-width:600px){
+      .page{width:min(100% - 22px,900px);padding-top:17px}
+      .top-actions{margin-bottom:20px}
+      .hero{padding:38px 17px;border-radius:20px}
+      .section-heading h2{font-size:19px}
+      .empty-state{padding:32px 16px}
+      .lesson-card{padding:16px}
     }
-
-    .ornament::after {
-      left: -3px;
-    }
-
-    h1 {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: var(--white);
-      font-size: clamp(27px, 5vw, 39px);
-      line-height: 1.7;
-      font-weight: 700;
-      opacity: 0;
-      transform: translate(18px, 20px);
-      animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
-    }
-
-    .teacher {
-      position: relative;
-      z-index: 1;
-      margin: 15px 0 0;
-      color: #E8DDC8;
-      font-size: 16px;
-    }
-
-    .teacher strong {
-      color: #E4C98F;
-      font-weight: 600;
-    }
-
-    .section {
-      margin-top: 35px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-heading::before {
-      content: "";
-      width: 4px;
-      height: 27px;
-      border-radius: 5px;
-      background: var(--gold);
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 21px;
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .empty-state {
-      padding: 38px 22px;
-      text-align: center;
-      background: rgba(255,255,255,.65);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .empty-symbol {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 17px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(201,164,95,.55);
-      border-radius: 50%;
-      color: var(--gold);
-      font-size: 23px;
-      background: rgba(201,164,95,.08);
-    }
-
-    .empty-state h3 {
-      margin: 0 0 9px;
-      color: var(--green);
-      font-size: 19px;
-    }
-
-    .empty-state p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .lesson-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .lesson-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 19px 20px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-      transition: .25s ease;
-    }
-
-    .lesson-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(201,164,95,.7);
-    }
-
-    .lesson-card h3 {
-      margin: 0;
-      color: var(--green);
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .lesson-card p {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .lesson-arrow {
-      flex-shrink: 0;
-      color: var(--gold);
-      font-size: 22px;
-    }
-
-    .navigation {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 38px;
-    }
-
-    /* أزرار التنقل على الخلفية العاجية */
-    .nav-button {
-      min-width: 150px;
-      padding: 12px 20px;
-      text-align: center;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ivory);
-      background: var(--green);
-      border: 1px solid var(--gold);
-      transition:
-        background .25s ease,
-        color .25s ease,
-        transform .25s ease;
-    }
-
-    .nav-button:hover {
-      color: var(--ivory);
-      background: var(--emerald);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .nav-button:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 4px;
-    }
-
-    footer {
-      margin-top: 45px;
-      padding-top: 20px;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @keyframes titleReveal {
-      from {
-        opacity: 0;
-        transform: translate(18px, 20px);
-      }
-      to {
-        opacity: 1;
-        transform: translate(0, 0);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        width: min(100% - 22px, 900px);
-        padding-top: 17px;
-      }
-
-      .top-actions {
-        margin-bottom: 20px;
-      }
-
-      .hero {
-        padding: 38px 17px;
-        border-radius: 20px;
-      }
-
-      .section-heading h2 {
-        font-size: 19px;
-      }
-
-      .empty-state {
-        padding: 32px 16px;
-      }
-
-      .lesson-card {
-        padding: 16px;
-      }
-
-      .nav-button {
-        min-width: 135px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-
-      h1 {
-        opacity: 1;
-        transform: none;
-      }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+      h1{opacity:1;transform:none}
     }
   </style>
 </head>
-
 <body>
   <main class="page">
-
     <div class="top-actions">
       <a class="brand" href="home.html">أوّاب</a>
     </div>
 
     <header class="hero">
-      <div class="ornament"></div>
-
+      <div class="ornament" aria-hidden="true"></div>
       <h1 id="seriesTitle">عنوان السلسلة</h1>
-
       <p class="teacher" id="teacherLine" hidden>
         الشيخ / <strong id="teacherName"></strong>
       </p>
@@ -381,10 +126,8 @@
       <div class="lesson-list" id="lessonList" hidden></div>
 
       <div class="empty-state" id="emptyState">
-        <div class="empty-symbol">✦</div>
-
+        <div class="empty-symbol" aria-hidden="true">✦</div>
         <h3>المحتوى قيد الإعداد</h3>
-
         <p>
           ستظهر هنا دروس هذه السلسلة وحلقاتها عند إضافتها ونشرها.
           نسأل الله أن يجعل فيها علمًا نافعًا.
@@ -392,114 +135,71 @@
       </div>
     </section>
 
-    <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button" href="asmaa-wa-sifat.html">
-        قائمة الأسماء
-      </a>
-
-      <a class="nav-button" href="maerifat-allah.html">
-        معرفة الله
-      </a>
-    </nav>
-
     <footer>
       أوّاب.. نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
     </footer>
-
   </main>
 
   <script>
     /*
-      هذه الصفحة مخصصة لسلسلة واحدة فقط.
+      هذه الصفحة تعرض سلسلة واحدة فقط.
 
-      بيانات السلسلة والدروس ستأتي مستقبلًا
-      من قاعدة البيانات المركزية ولوحة الإدارة.
+      بيانات السلسلة ودروسها ستأتي مستقبلًا من قاعدة البيانات المركزية.
 
-      لا توجد بيانات تجريبية أو دروس وهمية.
+      بيانات الدرس داخل السلسلة:
+      {
+        id: "lesson-id",
+        title: "عنوان الدرس",
+        teacher: "اسم الشيخ (اختياري)"
+      }
     */
 
     const params = new URLSearchParams(window.location.search);
 
-    const seriesTitle = params.get("title");
-    const teacher = params.get("teacher");
-    const itemTitle = params.get("itemTitle");
-    const itemUrl = params.get("itemUrl");
+    const seriesTitle = (params.get("title") || "").trim();
+    const teacher = (params.get("teacher") || "").trim();
+    const itemTitle = (params.get("itemTitle") || "").trim();
+    const requestedItemUrl = params.get("itemUrl") || "";
+
+    function safeLocalPage(value) {
+      return /^[a-zA-Z0-9_-]+\.html$/.test(value) ? value : "";
+    }
+
+    const itemUrl = safeLocalPage(requestedItemUrl);
 
     const titleElement = document.getElementById("seriesTitle");
     const teacherLine = document.getElementById("teacherLine");
     const teacherName = document.getElementById("teacherName");
-
     const lessonList = document.getElementById("lessonList");
     const emptyState = document.getElementById("emptyState");
 
-    const cleanSeriesTitle =
-      seriesTitle && seriesTitle.trim()
-        ? seriesTitle.trim()
-        : "عنوان السلسلة";
-
-    const cleanTeacher =
-      teacher && teacher.trim()
-        ? teacher.trim()
-        : "";
+    const cleanSeriesTitle = seriesTitle || "عنوان السلسلة";
 
     titleElement.textContent = cleanSeriesTitle;
     document.title = cleanSeriesTitle + " | أوّاب";
 
-    if (cleanTeacher) {
-      teacherName.textContent = cleanTeacher;
+    if (teacher) {
+      teacherName.textContent = teacher;
       teacherLine.hidden = false;
     }
 
     /*
-      تحديد صفحة العنصر التي تنتمي إليها السلسلة.
-      نسمح بروابط ملفات HTML المحلية فقط.
+      لا نضع بيانات دروس تجريبية.
+      تُملأ هذه المصفوفة لاحقًا من قاعدة البيانات المركزية.
     */
-
-    let safeItemUrl = "tawwab.html";
-
-    if (
-      itemUrl &&
-      /^[a-zA-Z0-9_-]+\.html$/.test(itemUrl)
-    ) {
-      safeItemUrl = itemUrl;
-    }
-
-    const safeItemTitle =
-      itemTitle && itemTitle.trim()
-        ? itemTitle.trim()
-        : "اسم الله التواب";
-
-    /*
-      رابط صفحة السلسلة الحالية.
-      نمرره إلى صفحة الدرس حتى يعود الزائر
-      إلى السلسلة نفسها عند الرجوع من الدرس.
-    */
+    const seriesLessons = [];
 
     const currentSeriesUrl =
       window.location.pathname + window.location.search;
 
-    /*
-      إنشاء بطاقة درس وربطها بصفحة الدرس العامة.
-
-      بيانات كل درس مستقبلًا:
-      {
-        title: "عنوان الدرس",
-        teacher: "اسم الشيخ"
-      }
-
-      لا توجد دروس مضافة حاليًا.
-    */
-
     function renderSeriesLessons(lessons) {
       lessonList.replaceChildren();
 
-      if (!Array.isArray(lessons) || lessons.length === 0) {
-        lessonList.hidden = true;
-        emptyState.hidden = false;
-        return;
+      if (!Array.isArray(lessons)) {
+        lessons = [];
       }
 
-      lessons.forEach((lesson) => {
+      lessons.forEach(lesson => {
         if (
           !lesson ||
           typeof lesson.title !== "string" ||
@@ -513,31 +213,37 @@
         const lessonTeacher =
           typeof lesson.teacher === "string" && lesson.teacher.trim()
             ? lesson.teacher.trim()
-            : cleanTeacher;
+            : teacher;
 
         const lessonParams = new URLSearchParams();
-
         lessonParams.set("title", lessonTitle);
 
         if (lessonTeacher) {
           lessonParams.set("teacher", lessonTeacher);
         }
 
-        lessonParams.set("itemTitle", cleanSeriesTitle);
-        lessonParams.set("itemUrl", currentSeriesUrl);
+        if (itemTitle) {
+          lessonParams.set("itemTitle", itemTitle);
+        }
 
-        const lessonUrl =
-          "lesson.html?" + lessonParams.toString();
+        if (itemUrl) {
+          lessonParams.set("itemPageUrl", itemUrl);
+        }
+
+        /*
+          حفظ رابط السلسلة الحالية في سياق الدرس.
+          الرجوع يتم بزر المتصفح أو الجهاز.
+        */
+        lessonParams.set("itemUrl", currentSeriesUrl);
 
         const card = document.createElement("a");
         card.className = "lesson-card";
-        card.href = lessonUrl;
+        card.href = "lesson.html?" + lessonParams.toString();
 
         const details = document.createElement("div");
 
         const heading = document.createElement("h3");
         heading.textContent = lessonTitle;
-
         details.appendChild(heading);
 
         if (lessonTeacher) {
@@ -548,34 +254,25 @@
 
         const arrow = document.createElement("span");
         arrow.className = "lesson-arrow";
-        arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = "←";
+        arrow.setAttribute("aria-hidden", "true");
 
-        card.appendChild(details);
-        card.appendChild(arrow);
-
+        card.append(details, arrow);
         lessonList.appendChild(card);
       });
 
       const hasLessons = lessonList.children.length > 0;
-
       lessonList.hidden = !hasLessons;
       emptyState.hidden = hasLessons;
     }
 
     /*
-      واجهة عرض الدروس جاهزة لاستقبال البيانات
-      عند ربط الصفحة بمصدر البيانات المركزي مستقبلًا.
+      نقطة الربط المستقبلية مع مصدر البيانات.
+      لا تعني أن إضافة الدروس متاحة من الصفحة حاليًا.
     */
-
     window.renderAwabSeriesLessons = renderSeriesLessons;
 
-    /*
-      لا توجد بيانات منشورة حاليًا.
-      لذلك تظهر رسالة المحتوى قيد الإعداد.
-    */
-
-    renderSeriesLessons([]);
+    renderSeriesLessons(seriesLessons);
   </script>
 </body>
 </html>
