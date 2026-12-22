@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>القرآن الكريم | أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #073F38;
+      --emerald: #0B6658;
+      --gold: #C9A45F;
+      --ivory: #F6F0E4;
+      --paper: #FCFAF5;
+      --text: #183D35;
+      --muted: #7A817A;
+      --border: #E7DECC;
+      --white: #FFFFFF;
+      --shadow: 0 8px 30px rgba(7, 63, 56, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #F4F5F1;
+      color: var(--text);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+
+    button, select, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: var(--green);
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      color: var(--gold);
+      font-size: 25px;
+    }
+
+    .topbar a {
+      color: #F6F0E4;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .page-container {
+      max-width: 1450px;
+      margin: auto;
+      padding: 25px 18px 45px;
+    }
+
+    .intro {
+      margin-bottom: 22px;
+    }
+
+    .intro h1 {
+      margin: 0 0 5px;
+      color: var(--green);
+      font-size: 25px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .navigation-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .navigation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      min-height: 43px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--emerald);
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .mushaf-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .mushaf-header {
+      background: var(--green);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mushaf-header strong {
+      color: #E8D3A5;
+      font-size: 17px;
+    }
+
+    .mushaf-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 12px;
+      color: #F4EBD8;
+    }
+
+    .mushaf-content {
+      padding: 25px 24px;
+      min-height: 470px;
+    }
+
+    .basmala {
+      text-align: center;
+      font-family: "Amiri", serif;
+      font-size: 27px;
+      color: var(--green);
+      margin: 5px 0 22px;
+      line-height: 2;
+    }
+
+    .mushaf-lines {
+      direction: rtl;
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    .quran-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: baseline;
+      gap: 4px 9px;
+      margin-bottom: 12px;
+      line-height: 2.5;
+      min-height: 44px;
+    }
+
+    .quran-word {
+      border: 0;
+      background: transparent;
+      color: #183D35;
+      padding: 0 2px;
+      border-radius: 5px;
+      font-family: "Amiri", serif;
+      font-size: clamp(21px, 2.5vw, 28px);
+      line-height: 1.9;
+      transition: background .2s;
+    }
+
+    .quran-word:hover,
+    .quran-word:focus-visible {
+      background: #EDE4D1;
+      outline: none;
+    }
+
+    .quran-word.selected {
+      background: #E8D7B2;
+      color: var(--green);
+    }
+
+    .verse-end {
+      color: #A17B37;
+      font-size: 19px;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .word-details {
+      display: none;
+      background: #F1EBDD;
+      border: 1px solid #DCCBA7;
+      border-radius: 13px;
+      padding: 15px;
+      margin-top: 22px;
+    }
+
+    .word-details.show {
+      display: block;
+    }
+
+    .word-details h3 {
+      font-family: "Amiri", serif;
+      font-size: 25px;
+      color: var(--green);
+      margin: 0 0 10px;
+    }
+
+    .detail-row {
+      font-size: 13px;
+      margin: 7px 0;
+      line-height: 1.8;
+    }
+
+    .detail-label {
+      color: var(--muted);
+    }
+
+    .page-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--green);
+      border-radius: 10px;
+      padding: 9px 17px;
+      font-size: 13px;
+    }
+
+    .page-button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .side-card h3 {
+      color: var(--green);
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    .side-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .side-tab {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      padding: 10px 5px;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .side-tab.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .side-content {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      margin-top: 13px;
+      min-height: 55px;
+    }
+
+    .audio-card {
+      background: var(--green);
+      color: white;
+      border-radius: 15px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-card h3 {
+      color: #E8D3A5;
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    .audio-card p {
+      color: #D8E5E0;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .reader-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .reader-options select {
+      width: 100%;
+      border: 1px solid #50766D;
+      border-radius: 9px;
+      padding: 9px;
+      background: #104D44;
+      color: white;
+    }
+
+    .loading,
+    .error-message,
+    .empty-message {
+      text-align: center;
+      padding: 65px 15px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .error-message {
+      color: #A33F35;
+    }
+
+    .retry-button {
+      margin-top: 12px;
+      background: var(--green);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 20px;
+    }
+
+    .loading-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-left: 5px;
+    }
+
+    @media (max-width: 850px) {
+      .reader-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .navigation-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page-container {
+        padding: 17px 10px 30px;
+      }
+
+      .topbar {
+        padding: 13px 15px;
+      }
+
+      .intro h1 {
+        font-size: 21px;
+      }
+
+      .navigation-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .mushaf-content {
+        padding: 19px 12px;
+      }
+
+      .mushaf-header {
+        padding: 13px;
+      }
+
+      .mushaf-meta {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .quran-line {
+        gap: 3px 5px;
+        margin-bottom: 8px;
+      }
+
+      .quran-word {
+        font-size: 23px;
+      }
+
+      .side-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .page-button {
+        padding: 9px 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">۞</span>
+      <span>أوّاب</span>
+    </div>
+    <a href="home.html">العودة للرئيسية ←</a>
+  </header>
+
+  <main class="page-container">
+
+    <section class="intro">
+      <h1>القرآن الكريم</h1>
+      <p>اقرأ بتدبر، واقترب من كلام الله.</p>
+    </section>
+
+    <section class="navigation-panel">
+      <div class="navigation-grid">
+
+        <div class="field">
+          <label for="pageSelect">رقم الصفحة</label>
+          <select id="pageSelect">
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="surahSelect">السورة</label>
+          <select id="surahSelect">
+            <option value="">جاري تحميل السور...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="juzSelect">الجزء</label>
+          <select id="juzSelect">
+            <option value="">اختر الصفحة أولًا</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="reader-layout">
+
+      <article class="mushaf-card">
+
+        <div class="mushaf-header">
+          <strong id="currentSurah">القرآن الكريم</strong>
+
+          <div class="mushaf-meta">
+            <span id="currentPage">الصفحة 1</span>
+            <span id="currentJuz">الجزء 1</span>
+          </div>
+        </div>
+
+        <div class="mushaf-content" id="mushafContent">
+          <div class="loading">
+            <span class="loading-dot"></span>
+            جاري تحميل صفحة المصحف...
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <button class="page-button" id="previousPage">السابق ←</button>
+          <span class="page-indicator" id="pageIndicator">1 / 604</span>
+          <button class="page-button" id="nextPage">→ التالي</button>
+        </div>
+
+      </article>
+
+      <aside class="side-panel">
+
+        <section class="side-card">
+          <h3>رفيق التدبر</h3>
+
+          <div class="side-buttons">
+            <button class="side-tab active" data-panel="meanings">معاني الكلمات</button>
+            <button class="side-tab" data-panel="tafsir">التفسير</button>
+            <button class="side-tab" data-panel="reflection">وقفات تدبرية</button>
+            <button class="side-tab" data-panel="actions">العمل بالآيات</button>
+          </div>
+
+          <div class="side-content" id="sideContent">
+            اضغطي على أي كلمة في المصحف لعرض بياناتها ومعناها المتاح.
+          </div>
+        </section>
+
+        <section class="audio-card">
+          <h3>التلاوة القرآنية</h3>
+          <p>
+            سيتم ربط التلاوات الكاملة واختيار القراء والتحكم في التكرار
+            والسرعة بعد تجهيز مصادر الصوت المعتمدة.
+          </p>
+
+          <div class="reader-options">
+            <select id="readerSelect">
+              <option value="">اختيار القارئ لاحقًا</option>
+              <option>محمود خليل الحصري</option>
+              <option>محمد صديق المنشاوي</option>
+              <option>عبد الباسط عبد الصمد</option>
+              <option>مصطفى إسماعيل</option>
+              <option>أحمد العجمي</option>
+              <option>ياسر الدوسري</option>
+              <option>ماهر المعيقلي</option>
+            </select>
+          </div>
+        </section>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+  <script>
+    const API_BASE = "https://awab.assmaakhaled715.workers.dev/api/quran";
+
+    const state = {
+      page: 1,
+      chapters: [],
+      verses: [],
+      selectedWord: null,
+      selectedPanel: "meanings"
+    };
+
+    const pageSelect = document.getElementById("pageSelect");
+    const surahSelect = document.getElementById("surahSelect");
+    const juzSelect = document.getElementById("juzSelect");
+    const mushafContent = document.getElementById("mushafContent");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function getChapterName(chapterId) {
+      const chapter = state.chapters.find(
+        item => Number(item.id) === Number(chapterId)
+      );
+
+      if (!chapter) {
+        return "القرآن الكريم";
+      }
+
+      return chapter.name_arabic ||
+        chapter.name_complex ||
+        chapter.name_simple ||
+        "القرآن الكريم";
+    }
+
+    async function fetchJSON(url) {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("تعذر تحميل البيانات. رمز الاستجابة: " + response.status);
+      }
+
+      return response.json();
+    }
+
+    function buildPageSelector() {
+      pageSelect.innerHTML = "";
+
+      for (let page = 1; page <= 604; page++) {
+        const option = document.createElement("option");
+        option.value = page;
+        option.textContent = "صفحة " + page;
+        pageSelect.appendChild(option);
+      }
+    }
+
+    async function loadChapters() {
+      try {
+        const data = await fetchJSON(
+          API_BASE + "/chapters?language=ar"
+        );
+
+        state.chapters = Array.isArray(data.chapters)
+          ? data.chapters
+          : [];
+
+        surahSelect.innerHTML = "";
+
+        state.chapters.forEach(chapter => {
+          const option = document.createElement("option");
+          option.value = chapter.id;
+          option.textContent =
+            chapter.name_arabic ||
+            chapter.name_complex ||
+            chapter.name_simple ||
+            ("السورة " + chapter.id);
+
+          surahSelect.appendChild(option);
+        });
+
+      } catch (error) {
+        surahSelect.innerHTML =
+          '<option value="">تعذر تحميل السور</option>';
+      }
+    }
+
+    function renderPage(data) {
+      const verses = Array.isArray(data.verses)
+        ? data.verses
+        : [];
+
+      state.verses = verses;
+      state.selectedWord = null;
+
+      if (!verses.length) {
+        mushafContent.innerHTML =
+          '<div class="empty-message">لا توجد آيات متاحة لهذه الصفحة.</div>';
+        return;
+      }
+
+      const firstVerse = verses[0];
+      const chapterId = firstVerse.chapter_id ||
+        Number(String(firstVerse.verse_key).split(":")[0]);
+
+      const juzNumber = firstVerse.juz_number || 1;
+
+      document.getElementById("currentSurah").textContent =
+        getChapterName(chapterId);
+
+      document.getElementById("currentPage").textContent =
+        "الصفحة " + state.page;
+
+      document.getElementById("currentJuz").textContent =
+        "الجزء " + juzNumber;
+
+      document.getElementById("pageIndicator").textContent =
+        state.page + " / 604";
+
+      pageSelect.value = String(state.page);
+
+      updateJuzSelector(juzNumber);
+
+      const lines = new Map();
+
+      verses.forEach(verse => {
+        const words = Array.isArray(verse.words)
+          ? verse.words
+          : [];
+
+        words.forEach(word => {
+          const lineNumber = word.line_number || 0;
+
+          if (!lines.has(lineNumber)) {
+            lines.set(lineNumber, []);
+          }
+
+          lines.get(lineNumber).push({
+            ...word,
+            verseKey: verse.verse_key,
+            verseNumber: verse.verse_number
+          });
+        });
+      });
+
+      const sortedLines = [...lines.entries()].sort(
+        (a, b) => Number(a[0]) - Number(b[0])
+      );
+
+      let html = '<div class="mushaf-lines">';
+
+      sortedLines.forEach(([lineNumber, words]) => {
+        html += '<div class="quran-line" data-line="' +
+          escapeHTML(lineNumber) + '">';
+
+        words.forEach(word => {
+          if (word.char_type_name === "end") {
+            html += '<span class="verse-end" aria-label="نهاية الآية">' +
+              escapeHTML(word.text_uthmani || word.text || "۞") +
+              '</span>';
+            return;
+          }
+
+          html += `
+            <button
+              type="button"
+              class="quran-word"
+              data-word-id="${escapeHTML(word.id)}"
+              aria-label="كلمة من الآية ${escapeHTML(word.verseKey)}"
+            >${escapeHTML(word.text_uthmani || word.text || "")}</button>
+          `;
+        });
+
+        html += '</div>';
+      });
+
+      html += '</div>';
+
+      html += `
+        <div class="word-details" id="wordDetails">
+          <h3 id="wordTitle"></h3>
+          <div id="wordInformation"></div>
+        </div>
+      `;
+
+      mushafContent.innerHTML = html;
+
+      mushafContent.querySelectorAll(".quran-word").forEach(button => {
+        button.addEventListener("click", () => {
+          const word = findWord(button.dataset.wordId);
+
+          if (word) {
+            showWordDetails(word, button);
+          }
+        });
+      });
+
+      document.getElementById("previousPage").disabled =
+        state.page <= 1;
+
+      document.getElementById("nextPage").disabled =
+        state.page >= 604;
+
+      updateSurahSelector(chapterId);
+    }
+
+    function findWord(wordId) {
+      for (const verse of state.verses) {
+        const words = verse.words || [];
+
+        const found = words.find(
+          word => String(word.id) === String(wordId)
+        );
+
+        if (found) {
+          return found;
+        }
+      }
+
+      return null;
+    }
+
+    function showWordDetails(word, button) {
+      document.querySelectorAll(".quran-word.selected").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+
+      state.selectedWord = word;
+
+      const details = document.getElementById("wordDetails");
+      const title = document.getElementById("wordTitle");
+      const information = document.getElementById("wordInformation");
+
+      if (!details || !title || !information) return;
+
+      title.textContent = word.text_uthmani || word.text || "";
+
+      const translation = word.translation || {};
+      const transliteration = word.transliteration || {};
+
+      let html = `
+        <div class="detail-row">
+          <span class="detail-label">رقم الكلمة: </span>
+          ${escapeHTML(word.position || "—")}
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">الآية: </span>
+          ${escapeHTML(findVerseKey(word.id))}
+        </div>
+      `;
+
+      if (translation.text) {
+        html += `
+          <div class="detail-row">
+            <span class="detail-label">الترجمة: </span>
+            ${escapeHTML(translation.text)}
+            <span class="detail-label">
+              (${escapeHTML(translation.language_name || "")})
+            </span>
+          </div>
+        `;
+      }
+
+      if (transliteration.text) {
+        html += `
+          <div class="detail-row">
+            <span class="detail-label">النطق اللاتيني: </span>
+            ${escapeHTML(transliteration.text)}
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="detail-row">
+          <span class="detail-label">رقم السطر: </span>
+          ${escapeHTML(word.line_number || "—")}
+        </div>
+      `;
+
+      information.innerHTML = html;
+      details.classList.add("show");
+
+      document.getElementById("sideContent").textContent =
+        "تم اختيار الكلمة. يمكنك الاطلاع على بياناتها وترجمتها المتاحة هنا.";
+    }
+
+    function findVerseKey(wordId) {
+      for (const verse of state.verses) {
+        if ((verse.words || []).some(
+          word => String(word.id) === String(wordId)
+        )) {
+          return verse.verse_key || "—";
+        }
+      }
+
+      return "—";
+    }
+
+    function updateJuzSelector(currentJuz) {
+      if (!juzSelect.options.length ||
+          juzSelect.options.length !== 30) {
+        juzSelect.innerHTML = "";
+
+        for (let i = 1; i <= 30; i++) {
+          const option = document.createElement("option");
+          option.value = i;
+          option.textContent = "الجزء " + i;
+          juzSelect.appendChild(option);
+        }
+      }
+
+      juzSelect.value = String(currentJuz);
+    }
+
+    function updateSurahSelector(chapterId) {
+      if (chapterId && state.chapters.length) {
+        surahSelect.value = String(chapterId);
+      }
+    }
+
+    async function loadPage(pageNumber) {
+      const page = Number(pageNumber);
+
+      if (!Number.isInteger(page) || page < 1 || page > 604) {
+        return;
+      }
+
+      state.page = page;
+
+      mushafContent.innerHTML = `
+        <div class="loading">
+          <span class="loading-dot"></span>
+          جاري تحميل الصفحة ${page}...
+        </div>
+      `;
+
+      try {
+        const data = await fetchJSON(
+          API_BASE + "/pages/" + page + "?language=ar"
+        );
+
+        renderPage(data);
+
+      } catch (error) {
+        mushafContent.innerHTML = `
+          <div class="error-message">
+            تعذر تحميل الصفحة حاليًا.
+            <br>
+            ${escapeHTML(error.message)}
+            <br>
+            <button class="retry-button" id="retryPage">إعادة المحاولة</button>
+          </div>
+        `;
+
+        document.getElementById("retryPage").addEventListener(
+          "click",
+          () => loadPage(page)
+        );
+      }
+    }
+
+    async function goToSurah(chapterId) {
+      if (!chapterId) return;
+
+      mushafContent.innerHTML = `
+        <div class="loading">جاري تحديد بداية السورة...</div>
+      `;
+
+      try {
+        const data = await fetchJSON(
+          API_BASE + "/verses/" + chapterId + "?language=ar"
+        );
+
+        const verses = Array.isArray(data.verses)
+          ? data.verses
+          : [];
+
+        if (!verses.length || !verses[0].page_number) {
+          throw new Error("لم يتم العثور على الصفحة الأولى للسورة.");
+        }
+
+        await loadPage(verses[0].page_number);
+
+      } catch (error) {
+        mushafContent.innerHTML = `
+          <div class="error-message">
+            تعذر الانتقال إلى السورة.
+            <br>
+            ${escapeHTML(error.message)}
+          </div>
+        `;
+      }
+    }
+
+    function setSidePanel(panel) {
+      state.selectedPanel = panel;
+
+      document.querySelectorAll(".side-tab").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.panel === panel
+        );
+      });
+
+      const content = document.getElementById("sideContent");
+
+      const messages = {
+        meanings:
+          "اضغطي على أي كلمة في المصحف لعرض بياناتها ومعناها المتاح.",
+        tafsir:
+          "مساحة التفسير ستُربط بمصدر التفسير المعتمد بعد تجهيز بياناته.",
+        reflection:
+          "هنا ستظهر الوقفات التدبرية المرتبطة بآيات الصفحة.",
+        actions:
+          "هنا ستظهر الأعمال والفوائد المستفادة من الآيات."
+      };
+
+      content.textContent = messages[panel] || "";
+    }
+
+    pageSelect.addEventListener("change", event => {
+      loadPage(event.target.value);
+    });
+
+    surahSelect.addEventListener("change", event => {
+      goToSurah(event.target.value);
+    });
+
+    juzSelect.addEventListener("change", event => {
+      const selectedJuz = Number(event.target.value);
+
+      if (!selectedJuz) return;
+
+      const verse = state.verses.find(
+        item => Number(item.juz_number) === selectedJuz
+      );
+
+      if (verse && verse.page_number) {
+        loadPage(verse.page_number);
+      } else {
+        document.getElementById("sideContent").textContent =
+          "اختيار الجزء " + selectedJuz +
+          " سيتم ربطه بجدول بدايات الأجزاء الكامل.";
+      }
+    });
+
+    document.getElementById("previousPage").addEventListener(
+      "click",
+      () => loadPage(state.page - 1)
+    );
+
+    document.getElementById("nextPage").addEventListener(
+      "click",
+      () => loadPage(state.page + 1)
+    );
+
+    document.querySelectorAll(".side-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        setSidePanel(button.dataset.panel);
+      });
+    });
+
+    async function initialize() {
+      buildPageSelector();
+      await loadChapters();
+      await loadPage(1);
+    }
+
+    initialize();
+  </script>
+
+</body>
+</html>
