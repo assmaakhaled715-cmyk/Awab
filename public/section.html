@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <title>أوّاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green:#073F38;
+      --emerald:#0B6658;
+      --gold:#C9A45F;
+      --ivory:#F6F0E4;
+      --text:#183D35;
+      --muted:#71847D;
+      --white:#FFFCF6;
+      --border:rgba(201,164,95,.4);
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    [hidden] {
+      display:none!important;
+    }
+
+    html {
+      min-height:100%;
+    }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      font-family:"IBM Plex Sans Arabic",sans-serif;
+      background:var(--ivory);
+      color:var(--text);
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .topbar {
+      flex-shrink:0;
+      background:var(--green);
+      color:var(--ivory);
+      padding:16px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand {
+      color:var(--gold);
+      font-size:25px;
+      font-weight:700;
+    }
+
+    .top-links a {
+      font-size:14px;
+      transition:color .2s ease;
+    }
+
+    .top-links a:hover {
+      color:var(--gold);
+    }
+
+    main {
+      width:min(900px,90%);
+      margin:0 auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .hero {
+      text-align:center;
+      padding:48px 15px 24px;
+    }
+
+    .ornament {
+      color:var(--gold);
+      font-size:23px;
+      letter-spacing:5px;
+      margin-bottom:14px;
+    }
+
+    h1 {
+      color:var(--green);
+      font-size:clamp(29px,5vw,41px);
+      font-weight:700;
+      line-height:1.6;
+      margin:0 0 13px;
+      opacity:0;
+      transform:translateY(16px);
+      animation:titleReveal .8s ease forwards;
+    }
+
+    @keyframes titleReveal {
+      to {
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .description {
+      max-width:690px;
+      margin:0 auto;
+      color:var(--muted);
+      font-size:15px;
+      line-height:2.2;
+    }
+
+    .text-card {
+      position:relative;
+      margin:10px 0 30px;
+      padding:27px 25px 22px;
+      text-align:center;
+      background:var(--green);
+      color:var(--ivory);
+      border:1px solid var(--gold);
+      border-radius:19px;
+      box-shadow:0 8px 25px rgba(7,63,56,.08);
+    }
+
+    .text-label {
+      display:inline-block;
+      color:var(--gold);
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:15px;
+    }
+
+    .text-decoration {
+      color:var(--gold);
+      font-size:17px;
+      margin-bottom:13px;
+      letter-spacing:5px;
+    }
+
+    .text-content {
+      margin:0;
+      font-size:clamp(19px,3.4vw,25px);
+      line-height:2.15;
+      font-weight:500;
+    }
+
+    .text-reference {
+      display:block;
+      margin-top:15px;
+      color:#E6C98E;
+      font-size:13px;
+      line-height:2;
+    }
+
+    .content-section {
+      margin:0 0 35px;
+    }
+
+    .section-heading {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:0 0 17px;
+    }
+
+    .section-heading::before {
+      content:"";
+      width:4px;
+      height:26px;
+      border-radius:5px;
+      background:var(--gold);
+    }
+
+    .section-heading h2 {
+      margin:0;
+      color:var(--green);
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .options-list {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .option-card {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      min-height:88px;
+      padding:18px;
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:15px;
+      transition:transform .25s ease,border-color .25s ease,background .25s ease;
+    }
+
+    .option-card:hover {
+      transform:translateY(-3px);
+      border-color:var(--gold);
+      background:#FFFFFF;
+    }
+
+    .option-icon {
+      width:45px;
+      height:45px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:var(--green);
+      color:var(--gold);
+      font-size:22px;
+    }
+
+    .option-title {
+      color:var(--green);
+      font-size:15px;
+      font-weight:600;
+      line-height:1.8;
+      margin:0;
+    }
+
+    .option-arrow {
+      margin-right:auto;
+      color:var(--gold);
+      font-size:21px;
+    }
+
+    .empty-state {
+      padding:30px 18px;
+      margin-bottom:35px;
+      background:var(--white);
+      border:1px dashed rgba(201,164,95,.8);
+      border-radius:15px;
+      text-align:center;
+    }
+
+    .empty-state strong {
+      display:block;
+      color:var(--green);
+      font-size:16px;
+      margin-bottom:8px;
+    }
+
+    .empty-state p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:2;
+      margin:0;
+    }
+
+    .invalid-state {
+      padding:35px 20px;
+      margin:20px 0 35px;
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:16px;
+      text-align:center;
+    }
+
+    .invalid-state p {
+      margin:0;
+      color:var(--muted);
+      line-height:2;
+    }
+
+    footer {
+      flex-shrink:0;
+      margin-top:auto;
+      background:var(--green);
+      color:var(--ivory);
+      text-align:center;
+      padding:24px 15px;
+      font-size:13px;
+      line-height:2;
+    }
+
+    footer strong {
+      color:var(--gold);
+      font-size:18px;
+    }
+
+    @media(max-width:650px) {
+      .topbar {
+        padding:15px 5%;
+      }
+
+      .hero {
+        padding:38px 10px 21px;
+      }
+
+      .text-card {
+        padding:23px 16px 19px;
+      }
+
+      .options-list {
+        grid-template-columns:1fr;
+        gap:11px;
+      }
+
+      .option-card {
+        min-height:78px;
+        padding:15px;
+      }
+
+      .section-heading h2 {
+        font-size:19px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important;
+      }
+
+      h1 {
+        opacity:1;
+        transform:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="home.html">أوّاب</a>
+
+    <nav class="top-links" aria-label="التنقل الرئيسي">
+      <a href="home.html">الرئيسية</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div id="sectionContent" hidden>
+
+      <section class="hero">
+        <div class="ornament" aria-hidden="true">✦ ❖ ✦</div>
+
+        <h1 id="sectionTitle"></h1>
+
+        <p class="description" id="sectionDescription"></p>
+      </section>
+
+      <section class="text-card">
+        <div class="text-decoration" aria-hidden="true">❖ ✦ ❖</div>
+
+        <span class="text-label" id="textLabel"></span>
+
+        <p class="text-content" id="textContent"></p>
+
+        <span class="text-reference" id="textReference"></span>
+      </section>
+
+      <section class="content-section" id="optionsSection" hidden>
+        <div class="section-heading">
+          <h2>المحتوى العلمي</h2>
+        </div>
+
+        <div class="options-list" id="optionsList"></div>
+      </section>
+
+      <section class="empty-state" id="emptyState" hidden>
+        <strong>المحتوى قيد الإعداد</strong>
+        <p>
+          نعمل على إعداد وإضافة المحتوى العلمي لهذا القسم بإذن الله.
+        </p>
+      </section>
+
+    </div>
+
+    <section class="invalid-state" id="invalidState" hidden>
+      <p>القسم المطلوب غير محدد أو غير متاح حاليًا.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>أوّاب</strong>
+    <div>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</div>
+  </footer>
+
+  <script>
+
+    /*
+      قالب موحد للأقسام التعليمية السبعة.
+
+      كل قسم يحتوي على:
+      - معرف مستقل.
+      - عنوان.
+      - نبذة.
+      - نص قرآني أو حديث نبوي.
+      - مصدر النص ومرجعه.
+      - سلاسل علمية.
+      - دروس منفردة.
+
+      القوائم فارغة حاليًا حتى لا نعرض محتوى غير منشور.
+    */
+
+    const sections = {
+
+      hadith: {
+        title: "الحديث النبوي",
+
+        description:
+          "نتعلّم من أحاديث رسول الله ﷺ، ونتعرّف إلى هديه وسنته، ونحرص على التثبّت من صحة ما يُنسب إليه، طلبًا للعلم النافع واتباعًا للسنة الصحيحة.",
+
+        textType: "حديث نبوي",
+
+        text:
+          "مَنْ كَذَبَ عَلَيَّ مُتَعَمِّدًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ",
+
+        reference:
+          "رواه البخاري (110)، ومسلم (3) في مقدمة صحيحه. حديث صحيح متفق عليه.",
+
+        series: [],
+        lessons: []
+      },
+
+      prayer: {
+        title: "الصلاة",
+
+        description:
+          "نتعلّم عن الصلاة ومكانتها، ونتأمل معانيها وما يعيننا على إقامتها والمحافظة عليها والخشوع فيها.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا",
+
+        reference: "سورة النساء، الآية 103",
+
+        series: [],
+        lessons: []
+      },
+
+      seerah: {
+        title: "السيرة النبوية",
+
+        description:
+          "نقترب من سيرة النبي ﷺ، ونتعرّف إلى حياته ومواقفه وأخلاقه، لنتعلّم من هديه ونتأسى به في حياتنا.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُو اللَّهَ وَالْيَوْمَ الْآخِرَ وَذَكَرَ اللَّهَ كَثِيرًا",
+
+        reference: "سورة الأحزاب، الآية 21",
+
+        series: [],
+        lessons: []
+      },
+
+      tazkiyah: {
+        title: "التزكية",
+
+        description:
+          "مساحة للتعلّم عن تزكية النفس ومجاهدة الهوى، والتخلّق بالأخلاق الطيبة، والسعي إلى إصلاح القلب والعمل.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "قَدْ أَفْلَحَ مَن زَكَّاهَا ۝ وَقَدْ خَابَ مَن دَسَّاهَا",
+
+        reference: "سورة الشمس، الآيتان 9–10",
+
+        series: [],
+        lessons: []
+      },
+
+      tadabbur: {
+        title: "تدبر القرآن",
+
+        description:
+          "نتوقف مع آيات القرآن الكريم، ونتعلّم تدبر معانيها والتفكر في هداياتها، والعمل بما نتعلمه منها.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ",
+
+        reference: "سورة ص، الآية 29",
+
+        series: [],
+        lessons: []
+      },
+
+      seasons: {
+        title: "مواسم الطاعات",
+
+        description:
+          "نتعرّف إلى مواسم الخير والطاعات، وما يعيننا على اغتنام الأيام الفاضلة والمسارعة إلى الأعمال الصالحة.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "فَاسْتَبِقُوا الْخَيْرَاتِ",
+
+        reference: "سورة البقرة، الآية 148",
+
+        series: [],
+        lessons: []
+      },
+
+      sharia_sciences: {
+        title: "علوم شرعية",
+
+        description:
+          "نتعلّم أصول العلوم الشرعية وما يعيننا على فهم ديننا، من خلال دروس علمية ومصادر موثوقة يقدمها أهل العلم.",
+
+        textType: "من كتاب الله",
+
+        text:
+          "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ۚ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
+
+        reference: "سورة المجادلة، الآية 11",
+
+        series: [],
+        lessons: []
+      }
+
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const sectionId = params.get("section");
+
+    const section = sections[sectionId];
+
+    const sectionContent = document.getElementById("sectionContent");
+    const invalidState = document.getElementById("invalidState");
+
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionDescription = document.getElementById("sectionDescription");
+
+    const textLabel = document.getElementById("textLabel");
+    const textContent = document.getElementById("textContent");
+    const textReference = document.getElementById("textReference");
+
+    const optionsSection = document.getElementById("optionsSection");
+    const optionsList = document.getElementById("optionsList");
+    const emptyState = document.getElementById("emptyState");
+
+    function createOption(title, icon, url) {
+      const link = document.createElement("a");
+      link.className = "option-card";
+      link.href = url;
+
+      const iconElement = document.createElement("span");
+      iconElement.className = "option-icon";
+      iconElement.textContent = icon;
+      iconElement.setAttribute("aria-hidden", "true");
+
+      const titleElement = document.createElement("span");
+      titleElement.className = "option-title";
+      titleElement.textContent = title;
+
+      const arrow = document.createElement("span");
+      arrow.className = "option-arrow";
+      arrow.textContent = "←";
+      arrow.setAttribute("aria-hidden", "true");
+
+      link.append(iconElement, titleElement, arrow);
+
+      return link;
+    }
+
+    function buildSectionPage(data) {
+
+      sectionContent.hidden = false;
+
+      document.title = data.title + " | أوّاب";
+
+      sectionTitle.textContent = data.title;
+      sectionDescription.textContent = data.description;
+
+      textLabel.textContent = data.textType;
+      textContent.textContent = data.text;
+      textReference.textContent = data.reference;
+
+      const hasSeries =
+        Array.isArray(data.series) && data.series.length > 0;
+
+      const hasIndividualLessons =
+        Array.isArray(data.lessons) && data.lessons.length > 0;
+
+      optionsList.replaceChildren();
+
+      const sectionPageUrl =
+        "section.html?section=" + encodeURIComponent(sectionId);
+
+      if (hasSeries) {
+        const seriesParams = new URLSearchParams();
+
+        seriesParams.set("itemId", sectionId);
+        seriesParams.set("itemTitle", data.title);
+        seriesParams.set("itemUrl", sectionPageUrl);
+        seriesParams.set("contentType", "series");
+
+        optionsList.appendChild(
+          createOption(
+            "السلاسل العلمية",
+            "◇",
+            "series-list.html?" + seriesParams.toString()
+          )
+        );
+      }
+
+      if (hasIndividualLessons) {
+        const lessonsParams = new URLSearchParams();
+
+        lessonsParams.set("itemId", sectionId);
+        lessonsParams.set("itemTitle", data.title);
+        lessonsParams.set("itemUrl", sectionPageUrl);
+        lessonsParams.set("contentType", "individual");
+
+        optionsList.appendChild(
+          createOption(
+            "الدروس المنفردة",
+            "▶",
+            "individual-lessons.html?" + lessonsParams.toString()
+          )
+        );
+      }
+
+      const hasAnyContent = hasSeries || hasIndividualLessons;
+
+      optionsSection.hidden = !hasAnyContent;
+      emptyState.hidden = hasAnyContent;
+    }
+
+    if (section) {
+      buildSectionPage(section);
+    } else {
+      invalidState.hidden = false;
+    }
+
+  </script>
+
+</body>
+</html>
