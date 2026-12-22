@@ -4,411 +4,179 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
-
   <title>السلاسل العلمية | أوّاب</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --green: #073F38;
-      --emerald: #0B6658;
-      --gold: #C9A45F;
-      --ivory: #F6F0E4;
-      --text: #183D35;
-      --muted: #71847D;
-      --white: #FFFCF6;
-      --border: rgba(201, 164, 95, .4);
+      --green:#073F38;
+      --emerald:#0B6658;
+      --gold:#C9A45F;
+      --ivory:#F6F0E4;
+      --text:#183D35;
+      --muted:#71847D;
+      --white:#FFFCF6;
+      --border:rgba(201,164,95,.4);
     }
-
-    * {
-      box-sizing: border-box;
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{
+      margin:0;min-height:100vh;
+      font-family:"IBM Plex Sans Arabic",sans-serif;
+      background:var(--ivory);color:var(--text)
     }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      background: var(--ivory);
-      color: var(--text);
+    a{color:inherit;text-decoration:none}
+    .topbar{
+      background:var(--green);color:var(--ivory);
+      padding:16px 6%;display:flex;
+      align-items:center;justify-content:space-between;gap:18px
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .brand{color:var(--gold);font-size:25px;font-weight:700}
+    .top-links a{font-size:14px}
+    .top-links a:hover{color:var(--gold)}
+    main{width:min(900px,90%);margin:auto}
+    .hero{text-align:center;padding:48px 15px 25px}
+    .ornament{color:var(--gold);font-size:23px;letter-spacing:5px;margin-bottom:14px}
+    h1{
+      color:var(--green);font-size:clamp(29px,5vw,41px);
+      font-weight:700;margin:0 0 12px;
+      opacity:0;transform:translate(18px,20px);
+      animation:titleReveal .9s cubic-bezier(.22,1,.36,1) forwards
     }
-
-    .topbar {
-      background: var(--green);
-      color: var(--ivory);
-      padding: 16px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+    @keyframes titleReveal{
+      to{opacity:1;transform:translate(0,0)}
     }
-
-    .brand {
-      color: var(--gold);
-      font-size: 25px;
-      font-weight: 700;
+    .hero-subtitle{color:var(--muted);font-size:15px;line-height:2;margin:0}
+    .content-card{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:19px;padding:25px;margin:12px 0 35px;
+      box-shadow:0 7px 22px rgba(7,63,56,.035)
     }
-
-    .top-links a {
-      font-size: 14px;
+    .items-list{display:grid;gap:13px}
+    .content-item{
+      display:flex;align-items:center;gap:14px;padding:17px;
+      background:#F8F4EB;border:1px solid rgba(201,164,95,.28);
+      border-radius:14px;transition:transform .25s ease,border-color .25s ease
     }
-
-    .top-links a:hover {
-      color: var(--gold);
+    .content-item:hover{transform:translateY(-2px);border-color:var(--gold)}
+    .item-icon{
+      width:45px;height:45px;flex-shrink:0;display:grid;
+      place-items:center;border-radius:12px;
+      background:var(--green);color:var(--gold);font-size:22px
     }
-
-    main {
-      width: min(900px, 90%);
-      margin: auto;
+    .item-details{flex:1;min-width:0}
+    .item-title{color:var(--green);font-size:15px;font-weight:600;line-height:1.8;margin:0}
+    .item-meta{color:var(--muted);font-size:13px;line-height:1.9;margin:4px 0 0}
+    .item-arrow{color:var(--gold);font-size:23px;flex-shrink:0}
+    .empty-state{
+      padding:30px 18px;background:#F8F4EB;
+      border:1px dashed rgba(201,164,95,.8);
+      border-radius:14px;text-align:center
     }
-
-    .hero {
-      text-align: center;
-      padding: 48px 15px 25px;
+    .empty-state strong{display:block;color:var(--green);font-size:16px;margin-bottom:8px}
+    .empty-state p{color:var(--muted);font-size:13px;line-height:2;margin:0}
+    footer{
+      background:var(--green);color:var(--ivory);
+      text-align:center;padding:24px 15px;font-size:13px;line-height:2
     }
-
-    .ornament {
-      color: var(--gold);
-      font-size: 23px;
-      letter-spacing: 5px;
-      margin-bottom: 14px;
+    footer strong{color:var(--gold);font-size:18px}
+    @media(max-width:650px){
+      .topbar{padding:15px 5%}
+      .hero{padding-top:38px}
+      .content-card{padding:19px 15px}
+      .content-item{padding:14px 12px;gap:11px}
+      .item-icon{width:41px;height:41px}
     }
-
-    h1 {
-      color: var(--green);
-      font-size: clamp(29px, 5vw, 41px);
-      font-weight: 700;
-      margin: 0 0 12px;
-      opacity: 0;
-      transform: translate(18px, 20px);
-      animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
-    }
-
-    @keyframes titleReveal {
-      from {
-        opacity: 0;
-        transform: translate(18px, 20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate(0, 0);
-      }
-    }
-
-    .hero-subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 2;
-      margin: 0;
-    }
-
-    .content-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      padding: 25px;
-      margin: 12px 0 35px;
-      box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
-    }
-
-    .items-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .content-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 17px;
-      background: #F8F4EB;
-      border: 1px solid rgba(201, 164, 95, .28);
-      border-radius: 14px;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-
-    .content-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .item-icon {
-      width: 45px;
-      height: 45px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--green);
-      color: var(--gold);
-    }
-
-    .item-icon svg {
-      width: 23px;
-      height: 23px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .item-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      color: var(--green);
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    .item-meta {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      margin: 4px 0 0;
-    }
-
-    .item-arrow {
-      color: var(--gold);
-      font-size: 23px;
-      flex-shrink: 0;
-    }
-
-    .empty-state {
-      padding: 30px 18px;
-      background: #F8F4EB;
-      border: 1px dashed rgba(201, 164, 95, .8);
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .empty-state strong {
-      display: block;
-      color: var(--green);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      margin: 0;
-    }
-
-    .navigation {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 0 auto 55px;
-    }
-
-    .nav-button {
-      display: inline-block;
-      padding: 10px 21px;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--gold);
-      transition: background .25s ease, transform .25s ease;
-    }
-
-    .secondary-button {
-      background: var(--green);
-      color: var(--ivory);
-    }
-
-    .secondary-button:hover {
-      background: var(--emerald);
-      color: var(--ivory);
-      transform: translateY(-2px);
-    }
-
-    footer {
-      background: var(--green);
-      color: var(--ivory);
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    footer strong {
-      color: var(--gold);
-      font-size: 18px;
-    }
-
-    @media (max-width: 650px) {
-      .topbar {
-        padding: 15px 5%;
-      }
-
-      .hero {
-        padding-top: 38px;
-      }
-
-      .content-card {
-        padding: 19px 15px;
-      }
-
-      .content-item {
-        padding: 14px 12px;
-        gap: 11px;
-      }
-
-      .item-icon {
-        width: 41px;
-        height: 41px;
-      }
-
-      .nav-button {
-        padding: 9px 16px;
-        font-size: 13px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-
-      h1 {
-        opacity: 1;
-        transform: none;
-      }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+      h1{opacity:1;transform:none}
     }
   </style>
 </head>
-
 <body>
-
   <header class="topbar">
     <a class="brand" href="home.html">أوّاب</a>
-
     <nav class="top-links" aria-label="التنقل الرئيسي">
       <a href="home.html">الرئيسية</a>
     </nav>
   </header>
 
   <main>
-
     <section class="hero">
       <div class="ornament" aria-hidden="true">✦ ❖ ✦</div>
-
       <h1 id="pageTitle">السلاسل العلمية</h1>
-
-      <p class="hero-subtitle" id="pageSubtitle">
-        السلاسل العلمية المتعلقة بهذا الاسم.
-      </p>
+      <p class="hero-subtitle" id="pageSubtitle"></p>
     </section>
 
     <section class="content-card">
       <div class="items-list" id="seriesList"></div>
-
       <div class="empty-state" id="emptyState" hidden>
         <strong>المحتوى قيد الإعداد</strong>
-        <p>
-          نعمل على إضافة السلاسل العلمية هنا،
-          لتتمكن من اختيار السلسلة ومتابعة دروسها بإذن الله.
-        </p>
+        <p>نعمل على إضافة السلاسل العلمية المنشورة لهذا القسم بإذن الله.</p>
       </div>
     </section>
-
-    <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button secondary-button" href="asmaa-wa-sifat.html">
-        قائمة الأسماء
-      </a>
-
-      <a class="nav-button secondary-button" href="maerifat-allah.html">
-        معرفة الله
-      </a>
-    </nav>
-
   </main>
 
   <footer>
     <strong>أوّاب</strong>
-    <div>
-      نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
-    </div>
+    <div>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</div>
   </footer>
 
   <script>
     /*
-      بيانات السلاسل ستأتي لاحقًا من قاعدة البيانات المركزية.
+      مصدر بيانات السلاسل مستقبلًا سيكون قاعدة البيانات المركزية.
 
-      شكل بيانات السلسلة:
+      شكل السلسلة:
       {
         id: "series-id",
-        title: "اسم السلسلة",
+        title: "عنوان السلسلة",
         teacher: "اسم الشيخ"
       }
 
-      لا نضيف بيانات تجريبية أو أسماء غير حقيقية.
+      لا توجد بيانات تجريبية.
     */
 
     const series = [];
 
     const params = new URLSearchParams(window.location.search);
 
-    const itemTitle =
-      params.get("itemTitle") || "اسم الله التواب";
+    const itemTitle = (params.get("itemTitle") || "").trim();
+    const requestedItemUrl = params.get("itemUrl") || "";
+
+    function safeLocalPage(value) {
+      if (/^[a-zA-Z0-9_-]+\.html$/.test(value)) {
+        return value;
+      }
+      return "";
+    }
+
+    const itemUrl = safeLocalPage(requestedItemUrl);
 
     document.getElementById("pageSubtitle").textContent =
-      "السلاسل العلمية المتعلقة بـ" + itemTitle + ".";
+      itemTitle
+        ? "السلاسل العلمية المتعلقة بـ" + itemTitle + "."
+        : "السلاسل العلمية المنشورة في أوّاب.";
 
     const seriesList = document.getElementById("seriesList");
     const emptyState = document.getElementById("emptyState");
-
-    /*
-      رابط هذه الصفحة الحالي.
-      سيتم تمريره إلى صفحة السلسلة حتى تستطيع
-      صفحة الدرس لاحقًا معرفة مسار العودة الصحيح.
-    */
-
-    const currentListUrl =
-      window.location.pathname + window.location.search;
 
     function createSeriesCard(item) {
       const link = document.createElement("a");
       link.className = "content-item";
 
       const seriesParams = new URLSearchParams();
-
       seriesParams.set("title", item.title);
-      seriesParams.set("teacher", item.teacher);
-      seriesParams.set("itemTitle", itemTitle);
-      seriesParams.set("itemUrl", currentListUrl);
+      if (item.teacher) seriesParams.set("teacher", item.teacher);
+      if (itemTitle) seriesParams.set("itemTitle", itemTitle);
+      if (itemUrl) seriesParams.set("itemUrl", itemUrl);
 
       link.href = "series.html?" + seriesParams.toString();
 
       const icon = document.createElement("span");
       icon.className = "item-icon";
-
-      icon.innerHTML = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-          <path d="M8 8h8M8 12h8M8 16h5"></path>
-        </svg>
-      `;
+      icon.textContent = "◇";
+      icon.setAttribute("aria-hidden", "true");
 
       const details = document.createElement("span");
       details.className = "item-details";
@@ -419,37 +187,32 @@
 
       const teacher = document.createElement("p");
       teacher.className = "item-meta";
-      teacher.textContent = "الشيخ: " + item.teacher;
+      teacher.textContent = item.teacher
+        ? "الشيخ: " + item.teacher
+        : "اسم الشيخ سيُضاف عند توفر بيانات السلسلة";
 
-      details.appendChild(title);
-      details.appendChild(teacher);
+      details.append(title, teacher);
 
       const arrow = document.createElement("span");
       arrow.className = "item-arrow";
       arrow.textContent = "←";
       arrow.setAttribute("aria-hidden", "true");
 
-      link.appendChild(icon);
-      link.appendChild(details);
-      link.appendChild(arrow);
-
+      link.append(icon, details, arrow);
       return link;
     }
 
-    const validSeries = series.filter((item) =>
+    const validSeries = series.filter(item =>
       item &&
       typeof item.title === "string" &&
-      item.title.trim() &&
-      typeof item.teacher === "string" &&
-      item.teacher.trim()
+      item.title.trim()
     );
 
-    validSeries.forEach((item) => {
+    validSeries.forEach(item => {
       seriesList.appendChild(createSeriesCard(item));
     });
 
     emptyState.hidden = validSeries.length > 0;
   </script>
-
 </body>
 </html>
