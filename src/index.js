@@ -4,6 +4,7 @@ let tokenPromise = null;
 
 const AUTH_URL = "https://oauth2.quran.foundation/oauth2/token";
 const API_BASE = "https://apis.quran.foundation/content/api/v4";
+const MUSHAF_ID = 5;
 
 async function getQuranToken(env) {
   if (!env.QF_CLIENT_ID || !env.QF_CLIENT_SECRET) {
@@ -111,6 +112,27 @@ async function getVerses(request, env, chapterNumber) {
   return callQuranAPI(apiUrl.toString(), env);
 }
 
+async function getMushafPage(request, env, pageNumber) {
+  const incomingUrl = new URL(request.url);
+  const language = incomingUrl.searchParams.get("language") || "ar";
+
+  const apiUrl = new URL(
+    `${API_BASE}/verses/by_page/${pageNumber}`
+  );
+
+  apiUrl.searchParams.set("language", language);
+  apiUrl.searchParams.set("mushaf", String(MUSHAF_ID));
+  apiUrl.searchParams.set("words", "true");
+  apiUrl.searchParams.set("fields", "text_uthmani");
+  apiUrl.searchParams.set(
+    "word_fields",
+    "text_uthmani,position,page_number,line_number"
+  );
+  apiUrl.searchParams.set("per_page", "50");
+
+  return callQuranAPI(apiUrl.toString(), env);
+}
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -125,16 +147,28 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (request.method !== "GET" &&
-        (url.pathname === "/api/quran/chapters" ||
-         /^\/api\/quran\/verses\/\d+$/.test(url.pathname))) {
+    const isChapters =
+      url.pathname === "/api/quran/chapters";
+
+    const versesMatch = url.pathname.match(
+      /^\/api\/quran\/verses\/(\d+)$/
+    );
+
+    const pageMatch = url.pathname.match(
+      /^\/api\/quran\/pages\/(\d+)$/
+    );
+
+    const isQuranEndpoint =
+      isChapters || versesMatch || pageMatch;
+
+    if (request.method !== "GET" && isQuranEndpoint) {
       return jsonResponse(
         { error: "Method not allowed." },
         405
       );
     }
 
-    if (url.pathname === "/api/quran/chapters") {
+    if (isChapters) {
       try {
         return await getChapters(request, env);
       } catch (error) {
@@ -144,10 +178,6 @@ export default {
         }, 502);
       }
     }
-
-    const versesMatch = url.pathname.match(
-      /^\/api\/quran\/verses\/(\d+)$/
-    );
 
     if (versesMatch) {
       const chapterNumber = Number(versesMatch[1]);
@@ -167,6 +197,29 @@ export default {
       } catch (error) {
         return jsonResponse({
           error: "Unable to fetch Quran verses.",
+          details: error.message
+        }, 502);
+      }
+    }
+
+    if (pageMatch) {
+      const pageNumber = Number(pageMatch[1]);
+
+      if (pageNumber < 1 || pageNumber > 604) {
+        return jsonResponse({
+          error: "Page number must be between 1 and 604."
+        }, 400);
+      }
+
+      try {
+        return await getMushafPage(
+          request,
+          env,
+          pageNumber
+        );
+      } catch (error) {
+        return jsonResponse({
+          error: "Unable to fetch Mushaf page.",
           details: error.message
         }, 502);
       }
