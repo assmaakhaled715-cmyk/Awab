@@ -156,16 +156,88 @@
 
     const params = new URLSearchParams(window.location.search);
 
-    const seriesTitle = (params.get("title") || "").trim();
-    const teacher = (params.get("teacher") || "").trim();
+    const seriesId = (params.get("seriesId") || "").trim();
+
+    const seriesTitle =
+      (params.get("seriesTitle") || params.get("title") || "").trim();
+
+    const seriesTeacher =
+      (params.get("seriesTeacher") || params.get("teacher") || "").trim();
+
+    const itemId = (params.get("itemId") || "").trim();
     const itemTitle = (params.get("itemTitle") || "").trim();
     const requestedItemUrl = params.get("itemUrl") || "";
+    const requestedItemPageUrl = params.get("itemPageUrl") || "";
+
+    const allowedSectionIds = new Set([
+      "hadith",
+      "prayer",
+      "seerah",
+      "tazkiyah",
+      "tadabbur",
+      "seasons",
+      "sharia_sciences"
+    ]);
+
+    const allowedLocalPages = new Set([
+      "section.html",
+      "series-list.html",
+      "individual-lessons.html",
+      "series.html",
+      "lesson.html"
+    ]);
 
     function safeLocalPage(value) {
-      return /^[a-zA-Z0-9_-]+\.html$/.test(value) ? value : "";
+      if (typeof value !== "string" || !value.trim()) {
+        return "";
+      }
+
+      try {
+        const url = new URL(value.trim(), window.location.href);
+
+        if (url.origin !== window.location.origin) {
+          return "";
+        }
+
+        const fileName = url.pathname.split("/").pop();
+
+        if (!allowedLocalPages.has(fileName)) {
+          return "";
+        }
+
+        if (url.pathname !== "/" + fileName) {
+          return "";
+        }
+
+        return fileName + url.search;
+      } catch {
+        return "";
+      }
     }
 
-    const itemUrl = safeLocalPage(requestedItemUrl);
+    function getSectionUrl() {
+      const validUrl = safeLocalPage(requestedItemUrl);
+
+      if (validUrl) {
+        return validUrl;
+      }
+
+      if (allowedSectionIds.has(itemId)) {
+        return "section.html?section=" + encodeURIComponent(itemId);
+      }
+
+      return "";
+    }
+
+    const itemUrl = getSectionUrl();
+
+    /*
+      الاحتفاظ برابط قائمة السلاسل التي جاءت منها هذه الصفحة،
+      حتى لا نفقد مصدر الوصول إلى السلسلة.
+    */
+    const seriesListUrl = safeLocalPage(requestedItemPageUrl);
+
+    const contentType = "series";
 
     const titleElement = document.getElementById("seriesTitle");
     const teacherLine = document.getElementById("teacherLine");
@@ -178,8 +250,8 @@
     titleElement.textContent = cleanSeriesTitle;
     document.title = cleanSeriesTitle + " | أوّاب";
 
-    if (teacher) {
-      teacherName.textContent = teacher;
+    if (seriesTeacher) {
+      teacherName.textContent = seriesTeacher;
       teacherLine.hidden = false;
     }
 
@@ -213,13 +285,18 @@
         const lessonTeacher =
           typeof lesson.teacher === "string" && lesson.teacher.trim()
             ? lesson.teacher.trim()
-            : teacher;
+            : seriesTeacher;
 
         const lessonParams = new URLSearchParams();
+
         lessonParams.set("title", lessonTitle);
 
         if (lessonTeacher) {
           lessonParams.set("teacher", lessonTeacher);
+        }
+
+        if (itemId) {
+          lessonParams.set("itemId", itemId);
         }
 
         if (itemTitle) {
@@ -227,14 +304,40 @@
         }
 
         if (itemUrl) {
-          lessonParams.set("itemPageUrl", itemUrl);
+          lessonParams.set("itemUrl", itemUrl);
+        }
+
+        lessonParams.set("contentType", contentType);
+
+        /*
+          تمرير بيانات السلسلة كاملة إلى صفحة الدرس،
+          دون فقدان اسم السلسلة أو اسم الشيخ.
+        */
+        if (seriesId) {
+          lessonParams.set("seriesId", seriesId);
+        }
+
+        if (seriesTitle) {
+          lessonParams.set("seriesTitle", seriesTitle);
+        }
+
+        if (seriesTeacher) {
+          lessonParams.set("seriesTeacher", seriesTeacher);
         }
 
         /*
-          حفظ رابط السلسلة الحالية في سياق الدرس.
-          الرجوع يتم بزر المتصفح أو الجهاز.
+          itemPageUrl هنا هو رابط صفحة السلسلة الحالية،
+          وليس رابط القسم أو قائمة السلاسل.
         */
-        lessonParams.set("itemUrl", currentSeriesUrl);
+        lessonParams.set("itemPageUrl", currentSeriesUrl);
+
+        /*
+          الاحتفاظ برابط قائمة السلاسل الأصلي كبيان إضافي
+          إذا كان متاحًا.
+        */
+        if (seriesListUrl) {
+          lessonParams.set("seriesListUrl", seriesListUrl);
+        }
 
         const card = document.createElement("a");
         card.className = "lesson-card";
