@@ -31,9 +31,15 @@
       display: none !important;
     }
 
+    html {
+      min-height: 100%;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: "IBM Plex Sans Arabic", sans-serif;
       color: var(--text);
       background:
@@ -46,28 +52,56 @@
       text-decoration: none;
     }
 
-    .page {
-      width: min(900px, calc(100% - 32px));
-      margin: auto;
-      padding: 28px 0 55px;
+    /* الشريط العلوي */
+    .site-header {
+      width: 100%;
+      background: var(--green);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 15px rgba(7, 63, 56, .12);
     }
 
-    .top-actions {
+    .header-inner {
+      width: min(1100px, calc(100% - 36px));
+      min-height: 65px;
+      margin: auto;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 30px;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .brand {
-      color: var(--green);
-      font-size: 21px;
+    .header-brand {
+      color: var(--gold);
+      font-size: 22px;
       font-weight: 700;
       transition: color .25s ease;
     }
 
-    .brand:hover {
-      color: var(--emerald);
+    .header-brand:hover {
+      color: var(--ivory);
+    }
+
+    .home-link {
+      color: var(--ivory);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border: 1px solid rgba(201,164,95,.55);
+      border-radius: 22px;
+      transition: .25s ease;
+    }
+
+    .home-link:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,.07);
+    }
+
+    /* محتوى الصفحة */
+    .page {
+      width: min(900px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 35px 0 55px;
+      flex: 1 0 auto;
     }
 
     .hero {
@@ -369,13 +403,28 @@
       line-height: 2;
     }
 
-    footer {
-      margin-top: 45px;
-      padding-top: 20px;
+    /* الشريط السفلي */
+    .site-footer {
+      width: 100%;
+      margin-top: auto;
+      padding: 22px 16px;
       text-align: center;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
+      background: var(--green);
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-brand {
+      margin: 0 0 7px;
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .footer-message {
+      margin: 0;
+      color: var(--ivory);
       font-size: 12px;
+      line-height: 2;
     }
 
     @keyframes titleReveal {
@@ -390,13 +439,24 @@
     }
 
     @media (max-width: 600px) {
-      .page {
-        width: min(100% - 22px, 900px);
-        padding-top: 17px;
+      .header-inner {
+        width: calc(100% - 24px);
+        min-height: 59px;
       }
 
-      .top-actions {
-        margin-bottom: 20px;
+      .header-brand {
+        font-size: 20px;
+      }
+
+      .home-link {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+
+      .page {
+        width: min(100% - 22px, 900px);
+        padding-top: 22px;
+        padding-bottom: 40px;
       }
 
       .hero {
@@ -421,6 +481,10 @@
         align-items: flex-start;
         flex-direction: column;
       }
+
+      .site-footer {
+        padding: 19px 13px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -441,11 +505,15 @@
 </head>
 
 <body>
-  <main class="page">
 
-    <div class="top-actions">
-      <a class="brand" href="home.html">أوّاب</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-brand" href="home.html">أوّاب</a>
+      <a class="home-link" href="home.html">الرئيسية</a>
     </div>
+  </header>
+
+  <main class="page">
 
     <header class="hero">
       <div class="ornament" aria-hidden="true"></div>
@@ -538,11 +606,14 @@
       </p>
     </section>
 
-    <footer>
-      أوّاب.. نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
-    </footer>
-
   </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">أوّاب</p>
+    <p class="footer-message">
+      نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
+    </p>
+  </footer>
 
   <script>
     /*
