@@ -4,417 +4,177 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073F38">
-
   <title>الدروس المنفردة | أوّاب</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --green: #073F38;
-      --emerald: #0B6658;
-      --gold: #C9A45F;
-      --ivory: #F6F0E4;
-      --text: #183D35;
-      --muted: #71847D;
-      --white: #FFFCF6;
-      --border: rgba(201, 164, 95, .4);
+    :root{
+      --green:#073F38;--emerald:#0B6658;--gold:#C9A45F;
+      --ivory:#F6F0E4;--text:#183D35;--muted:#71847D;
+      --white:#FFFCF6;--border:rgba(201,164,95,.4)
     }
-
-    * {
-      box-sizing: border-box;
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{
+      margin:0;min-height:100vh;font-family:"IBM Plex Sans Arabic",sans-serif;
+      background:var(--ivory);color:var(--text)
     }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      background: var(--ivory);
-      color: var(--text);
+    a{color:inherit;text-decoration:none}
+    .topbar{
+      background:var(--green);color:var(--ivory);padding:16px 6%;
+      display:flex;align-items:center;justify-content:space-between;gap:18px
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .brand{color:var(--gold);font-size:25px;font-weight:700}
+    .top-links a{font-size:14px}
+    .top-links a:hover{color:var(--gold)}
+    main{width:min(900px,90%);margin:auto}
+    .hero{text-align:center;padding:48px 15px 25px}
+    .ornament{color:var(--gold);font-size:23px;letter-spacing:5px;margin-bottom:14px}
+    h1{
+      color:var(--green);font-size:clamp(29px,5vw,41px);
+      font-weight:700;margin:0 0 12px;
+      opacity:0;transform:translate(18px,20px);
+      animation:titleReveal .9s cubic-bezier(.22,1,.36,1) forwards
     }
-
-    .topbar {
-      background: var(--green);
-      color: var(--ivory);
-      padding: 16px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+    @keyframes titleReveal{to{opacity:1;transform:translate(0,0)}}
+    .hero-subtitle{color:var(--muted);font-size:15px;line-height:2;margin:0}
+    .content-card{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:19px;padding:25px;margin:12px 0 35px;
+      box-shadow:0 7px 22px rgba(7,63,56,.035)
     }
-
-    .brand {
-      color: var(--gold);
-      font-size: 25px;
-      font-weight: 700;
+    .items-list{display:grid;gap:13px}
+    .content-item{
+      display:flex;align-items:center;gap:14px;padding:17px;
+      background:#F8F4EB;border:1px solid rgba(201,164,95,.28);
+      border-radius:14px;transition:transform .25s ease,border-color .25s ease
     }
-
-    .top-links a {
-      font-size: 14px;
+    .content-item:hover{transform:translateY(-2px);border-color:var(--gold)}
+    .item-icon{
+      width:45px;height:45px;flex-shrink:0;display:grid;
+      place-items:center;border-radius:12px;background:var(--green);
+      color:var(--gold);font-size:22px
     }
-
-    .top-links a:hover {
-      color: var(--gold);
+    .item-details{flex:1;min-width:0}
+    .item-title{color:var(--green);font-size:15px;font-weight:600;line-height:1.8;margin:0}
+    .item-meta{color:var(--muted);font-size:13px;line-height:1.9;margin:4px 0 0}
+    .item-arrow{color:var(--gold);font-size:23px;flex-shrink:0}
+    .empty-state{
+      padding:30px 18px;background:#F8F4EB;
+      border:1px dashed rgba(201,164,95,.8);
+      border-radius:14px;text-align:center
     }
-
-    main {
-      width: min(900px, 90%);
-      margin: auto;
+    .empty-state strong{display:block;color:var(--green);font-size:16px;margin-bottom:8px}
+    .empty-state p{color:var(--muted);font-size:13px;line-height:2;margin:0}
+    footer{
+      background:var(--green);color:var(--ivory);
+      text-align:center;padding:24px 15px;font-size:13px;line-height:2
     }
-
-    .hero {
-      text-align: center;
-      padding: 48px 15px 25px;
+    footer strong{color:var(--gold);font-size:18px}
+    @media(max-width:650px){
+      .topbar{padding:15px 5%}
+      .hero{padding-top:38px}
+      .content-card{padding:19px 15px}
+      .content-item{padding:14px 12px;gap:11px}
+      .item-icon{width:41px;height:41px}
     }
-
-    .ornament {
-      color: var(--gold);
-      font-size: 23px;
-      letter-spacing: 5px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      color: var(--green);
-      font-size: clamp(29px, 5vw, 41px);
-      font-weight: 700;
-      margin: 0 0 12px;
-      opacity: 0;
-      transform: translate(18px, 20px);
-      animation: titleReveal .9s cubic-bezier(.22, 1, .36, 1) forwards;
-    }
-
-    @keyframes titleReveal {
-      from {
-        opacity: 0;
-        transform: translate(18px, 20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate(0, 0);
-      }
-    }
-
-    .hero-subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 2;
-      margin: 0;
-    }
-
-    .content-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      padding: 25px;
-      margin: 12px 0 35px;
-      box-shadow: 0 7px 22px rgba(7, 63, 56, .035);
-    }
-
-    .items-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .content-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 17px;
-      background: #F8F4EB;
-      border: 1px solid rgba(201, 164, 95, .28);
-      border-radius: 14px;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-
-    .content-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .item-icon {
-      width: 45px;
-      height: 45px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--green);
-      color: var(--gold);
-    }
-
-    .item-icon svg {
-      width: 23px;
-      height: 23px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .item-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      color: var(--green);
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    .item-meta {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      margin: 4px 0 0;
-    }
-
-    .item-arrow {
-      color: var(--gold);
-      font-size: 23px;
-      flex-shrink: 0;
-    }
-
-    .empty-state {
-      padding: 30px 18px;
-      background: #F8F4EB;
-      border: 1px dashed rgba(201, 164, 95, .8);
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .empty-state strong {
-      display: block;
-      color: var(--green);
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      margin: 0;
-    }
-
-    .navigation {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 0 auto 55px;
-    }
-
-    /* أزرار التنقل على الخلفية العاجية */
-    .nav-button {
-      display: inline-block;
-      padding: 10px 21px;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--gold);
-      background: var(--green);
-      color: var(--ivory);
-      transition:
-        background .25s ease,
-        color .25s ease,
-        transform .25s ease;
-    }
-
-    .nav-button:hover {
-      background: var(--emerald);
-      color: var(--ivory);
-      transform: translateY(-2px);
-    }
-
-    .nav-button:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 4px;
-    }
-
-    footer {
-      background: var(--green);
-      color: var(--ivory);
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    footer strong {
-      color: var(--gold);
-      font-size: 18px;
-    }
-
-    @media (max-width: 650px) {
-      .topbar {
-        padding: 15px 5%;
-      }
-
-      .hero {
-        padding-top: 38px;
-      }
-
-      .content-card {
-        padding: 19px 15px;
-      }
-
-      .content-item {
-        padding: 14px 12px;
-        gap: 11px;
-      }
-
-      .item-icon {
-        width: 41px;
-        height: 41px;
-      }
-
-      .nav-button {
-        padding: 9px 16px;
-        font-size: 13px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-
-      h1 {
-        opacity: 1;
-        transform: none;
-      }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+      h1{opacity:1;transform:none}
     }
   </style>
 </head>
-
 <body>
-
   <header class="topbar">
     <a class="brand" href="home.html">أوّاب</a>
-
     <nav class="top-links" aria-label="التنقل الرئيسي">
       <a href="home.html">الرئيسية</a>
     </nav>
   </header>
 
   <main>
-
     <section class="hero">
       <div class="ornament" aria-hidden="true">✦ ❖ ✦</div>
-
       <h1 id="pageTitle">الدروس المنفردة</h1>
-
-      <p class="hero-subtitle" id="pageSubtitle">
-        الدروس المستقلة المتعلقة بهذا الاسم.
-      </p>
+      <p class="hero-subtitle" id="pageSubtitle"></p>
     </section>
 
     <section class="content-card">
       <div class="items-list" id="lessonsList"></div>
-
       <div class="empty-state" id="emptyState" hidden>
         <strong>المحتوى قيد الإعداد</strong>
-        <p>
-          نعمل على إضافة الدروس المنفردة هنا،
-          لتتمكن من اختيار الدرس ومتابعته بإذن الله.
-        </p>
+        <p>نعمل على إضافة الدروس المنفردة المنشورة لهذا القسم بإذن الله.</p>
       </div>
     </section>
-
-    <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button" href="asmaa-wa-sifat.html">
-        قائمة الأسماء
-      </a>
-
-      <a class="nav-button" href="maerifat-allah.html">
-        معرفة الله
-      </a>
-    </nav>
-
   </main>
 
   <footer>
     <strong>أوّاب</strong>
-    <div>
-      نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
-    </div>
+    <div>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</div>
   </footer>
 
   <script>
     /*
-      بيانات الدروس المنفردة ستأتي لاحقًا من قاعدة البيانات المركزية.
+      الدروس المنفردة مستقلة عن السلاسل العلمية.
+      لا ننشئ سلسلة لمجرد تشابه الموضوع أو تعدد الشيوخ.
 
-      شكل بيانات الدرس:
+      شكل الدرس:
       {
         id: "lesson-id",
         title: "عنوان الدرس",
         teacher: "اسم الشيخ"
       }
 
-      لا نضيف بيانات تجريبية أو أسماء غير حقيقية.
+      البيانات ستأتي مستقبلًا من قاعدة البيانات المركزية.
     */
 
     const individualLessons = [];
 
     const params = new URLSearchParams(window.location.search);
+    const itemTitle = (params.get("itemTitle") || "").trim();
+    const requestedItemUrl = params.get("itemUrl") || "";
 
-    const itemTitle = params.get("itemTitle") || "اسم الله التواب";
-    const itemUrl = params.get("itemUrl") || "tawwab.html";
+    function safeLocalPage(value) {
+      return /^[a-zA-Z0-9_-]+\.html$/.test(value) ? value : "";
+    }
+
+    const itemUrl = safeLocalPage(requestedItemUrl);
 
     document.getElementById("pageSubtitle").textContent =
-      "الدروس المنفردة المتعلقة بـ" + itemTitle + ".";
+      itemTitle
+        ? "الدروس المنفردة المتعلقة بـ" + itemTitle + "."
+        : "الدروس المستقلة المنشورة في أوّاب.";
 
     const lessonsList = document.getElementById("lessonsList");
     const emptyState = document.getElementById("emptyState");
-
-    /*
-      رابط صفحة الدروس المنفردة الحالي.
-      سيتم تمريره إلى صفحة الدرس ليكون مسار العودة
-      إلى القائمة التي جاء منها الزائر.
-    */
-
-    const currentListUrl =
-      window.location.pathname + window.location.search;
 
     function createLessonCard(item) {
       const link = document.createElement("a");
       link.className = "content-item";
 
-      const lessonParams = new URLSearchParams({
-        title: item.title,
-        teacher: item.teacher || "",
-        itemTitle: itemTitle,
-        itemUrl: currentListUrl
-      });
+      const lessonParams = new URLSearchParams();
+      lessonParams.set("title", item.title);
+      if (item.teacher) lessonParams.set("teacher", item.teacher);
+
+      if (itemTitle) lessonParams.set("itemTitle", itemTitle);
+      if (itemUrl) lessonParams.set("itemPageUrl", itemUrl);
+
+      /*
+        نمرر عنوان القائمة الحالية حتى يكون الرجوع الطبيعي
+        من صفحة الدرس إلى القائمة نفسها.
+      */
+      lessonParams.set(
+        "itemUrl",
+        window.location.pathname + window.location.search
+      );
 
       link.href = "lesson.html?" + lessonParams.toString();
 
       const icon = document.createElement("span");
       icon.className = "item-icon";
-
-      icon.innerHTML = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 4h14v16H5z"></path>
-          <path d="m10 9 5 3-5 3z"></path>
-        </svg>
-      `;
+      icon.textContent = "▶";
+      icon.setAttribute("aria-hidden", "true");
 
       const details = document.createElement("span");
       details.className = "item-details";
@@ -427,35 +187,30 @@
       teacher.className = "item-meta";
       teacher.textContent = item.teacher
         ? "الشيخ: " + item.teacher
-        : "اسم الشيخ سيُضاف لاحقًا";
+        : "اسم الشيخ سيُضاف عند توفر بيانات الدرس";
 
-      details.appendChild(title);
-      details.appendChild(teacher);
+      details.append(title, teacher);
 
       const arrow = document.createElement("span");
       arrow.className = "item-arrow";
       arrow.textContent = "←";
       arrow.setAttribute("aria-hidden", "true");
 
-      link.appendChild(icon);
-      link.appendChild(details);
-      link.appendChild(arrow);
-
+      link.append(icon, details, arrow);
       return link;
     }
 
-    const validLessons = individualLessons.filter((item) =>
+    const validLessons = individualLessons.filter(item =>
       item &&
       typeof item.title === "string" &&
       item.title.trim()
     );
 
-    validLessons.forEach((item) => {
+    validLessons.forEach(item => {
       lessonsList.appendChild(createLessonCard(item));
     });
 
     emptyState.hidden = validLessons.length > 0;
   </script>
-
 </body>
 </html>
