@@ -27,6 +27,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -263,6 +267,21 @@
       transform: translateY(-2px);
     }
 
+    .direct-video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      background: #092F2B;
+      border-radius: 15px;
+    }
+
+    .audio-player {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+      accent-color: var(--emerald);
+    }
+
     .info-card {
       padding: 25px;
       background: rgba(255,255,255,.7);
@@ -277,6 +296,11 @@
       font-size: 14px;
       line-height: 2.2;
       white-space: pre-wrap;
+    }
+
+    .attachments-list {
+      display: grid;
+      gap: 12px;
     }
 
     .attachment-card {
@@ -303,31 +327,46 @@
       margin-top: 6px;
     }
 
-    .navigation {
-      display: flex;
+    .attachment-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 38px;
-    }
-
-    .nav-button {
-      min-width: 145px;
-      padding: 12px 19px;
-      text-align: center;
+      padding: 9px 16px;
       color: var(--ivory);
       background: var(--green);
       border: 1px solid var(--gold);
-      border-radius: 30px;
-      font-size: 14px;
+      border-radius: 25px;
+      font-size: 13px;
       font-weight: 600;
       transition: .25s ease;
     }
 
-    .nav-button:hover {
-      color: var(--ivory);
+    .attachment-link:hover {
       background: var(--emerald);
       transform: translateY(-2px);
+    }
+
+    .empty-state {
+      margin-top: 34px;
+      padding: 32px 20px;
+      text-align: center;
+      background: rgba(255,255,255,.65);
+      border: 1px dashed rgba(201,164,95,.8);
+      border-radius: 19px;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
     }
 
     footer {
@@ -337,10 +376,6 @@
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 12px;
-    }
-
-    [hidden] {
-      display: none !important;
     }
 
     @keyframes titleReveal {
@@ -382,13 +417,16 @@
         padding: 20px 17px;
       }
 
-      .nav-button {
-        min-width: 130px;
+      .attachment-card {
+        align-items: flex-start;
+        flex-direction: column;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition: none !important;
         animation: none !important;
@@ -410,28 +448,18 @@
     </div>
 
     <header class="hero">
-      <div class="ornament"></div>
+      <div class="ornament" aria-hidden="true"></div>
 
-      <h1 class="lesson-title" id="lessonTitle">
-        عنوان الدرس
-      </h1>
+      <h1 class="lesson-title" id="lessonTitle">عنوان الدرس</h1>
 
-      <p class="teacher" id="teacherLine">
-        الشيخ / <strong id="teacherName">سيُضاف اسم الشيخ</strong>
+      <p class="teacher" id="teacherLine" hidden>
+        الشيخ / <strong id="teacherName"></strong>
       </p>
     </header>
 
-    <section class="content-section" id="videoSection">
+    <section class="content-section" id="videoSection" hidden>
       <div class="section-heading">
         <h2>المحتوى المرئي</h2>
-      </div>
-
-      <div class="media-box" id="videoPlaceholder">
-        <div class="media-placeholder">
-          <div class="media-icon">▶</div>
-          <h3>فيديو الدرس</h3>
-          <p>سيظهر الفيديو هنا عند إضافته ونشره.</p>
-        </div>
       </div>
 
       <div class="media-box" id="videoNotice" hidden>
@@ -453,58 +481,62 @@
           </a>
         </div>
       </div>
+
+      <div class="media-box" id="directVideoBox" hidden>
+        <video
+          class="direct-video"
+          id="directVideo"
+          controls
+          playsinline
+          preload="metadata"
+        >
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
     </section>
 
-    <section class="content-section">
+    <section class="content-section" id="audioSection" hidden>
       <div class="section-heading">
         <h2>المحتوى الصوتي</h2>
       </div>
 
       <div class="info-card">
-        <p>
-          سيظهر التسجيل الصوتي للدرس هنا عند إضافته ونشره.
-        </p>
+        <audio
+          class="audio-player"
+          id="audioPlayer"
+          controls
+          preload="metadata"
+        >
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
       </div>
     </section>
 
-    <section class="content-section">
+    <section class="content-section" id="summarySection" hidden>
       <div class="section-heading">
         <h2>ملخص الدرس</h2>
       </div>
 
       <div class="info-card">
-        <p id="summaryText">
-          سيظهر ملخص الدرس هنا بعد إعداده وإضافته.
-        </p>
+        <p id="summaryText"></p>
       </div>
     </section>
 
-    <section class="content-section">
+    <section class="content-section" id="attachmentsSection" hidden>
       <div class="section-heading">
         <h2>المرفقات والمواد المصاحبة</h2>
       </div>
 
-      <div class="attachment-card">
-        <div>
-          <div class="attachment-name">مرفقات الدرس</div>
-          <div class="attachment-note">
-            ستظهر هنا الملفات والمواد المصاحبة عند إضافتها.
-          </div>
-        </div>
-
-        <span style="color: var(--gold); font-size: 22px;">◇</span>
-      </div>
+      <div class="attachments-list" id="attachmentsList"></div>
     </section>
 
-    <nav class="navigation" aria-label="التنقل">
-      <a class="nav-button" href="asmaa-wa-sifat.html">
-        قائمة الأسماء
-      </a>
-
-      <a class="nav-button" href="maerifat-allah.html">
-        معرفة الله
-      </a>
-    </nav>
+    <section class="empty-state" id="emptyState" hidden>
+      <h2>المحتوى قيد الإعداد</h2>
+      <p>
+        لم يُضف محتوى هذا الدرس بعد.
+        نسأل الله أن يرزقنا وإياكم العلم النافع والعمل الصالح.
+      </p>
+    </section>
 
     <footer>
       أوّاب.. نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.
@@ -514,45 +546,83 @@
 
   <script>
     /*
-      قالب عام لصفحة درس واحد.
+      صفحة درس موحدة في أوّاب.
 
-      يستخدم مع:
-      - الدروس المنفردة.
-      - حلقات السلاسل العلمية.
+      يمكن استخدامها مع:
+      - درس منفرد.
+      - درس داخل سلسلة علمية.
+      - درس في أي عنصر تعليمي.
+      - درس في الجزء التعليمي من محرابك.
 
-      العودة إلى الصفحة السابقة تتم من خلال
-      زر الرجوع الطبيعي في المتصفح أو الجهاز.
+      البيانات الحالية تُمرر عبر معاملات الرابط.
+      مستقبلًا ستُقرأ البيانات من قاعدة البيانات المركزية.
 
-      البيانات الفعلية ستُربط مستقبلًا بلوحة الإدارة
-      وقاعدة البيانات المركزية.
+      المعاملات المدعومة:
+      title
+      teacher
+      videoUrl
+      audioUrl
+      summary
+      attachmentUrl
+      attachmentName
+      attachments
+
+      attachments تقبل مصفوفة JSON من المرفقات:
+      [
+        {"name":"اسم الملف","url":"https://example.com/file.pdf"}
+      ]
     */
 
     const params = new URLSearchParams(window.location.search);
 
-    const title = params.get("title");
-    const teacher = params.get("teacher");
-    const videoUrl = params.get("videoUrl");
+    const title = params.get("title") || "";
+    const teacher = params.get("teacher") || "";
+    const videoUrl = params.get("videoUrl") || "";
+    const audioUrl = params.get("audioUrl") || "";
+    const summary = params.get("summary") || "";
 
-    if (title && title.trim()) {
-      document.getElementById("lessonTitle").textContent =
-        title.trim();
+    const lessonTitle = document.getElementById("lessonTitle");
+    const teacherLine = document.getElementById("teacherLine");
+    const teacherName = document.getElementById("teacherName");
 
+    const videoSection = document.getElementById("videoSection");
+    const videoNotice = document.getElementById("videoNotice");
+    const directVideoBox = document.getElementById("directVideoBox");
+    const directVideo = document.getElementById("directVideo");
+    const openVideoButton = document.getElementById("openVideoButton");
+
+    const audioSection = document.getElementById("audioSection");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    const summarySection = document.getElementById("summarySection");
+    const summaryText = document.getElementById("summaryText");
+
+    const attachmentsSection = document.getElementById("attachmentsSection");
+    const attachmentsList = document.getElementById("attachmentsList");
+
+    const emptyState = document.getElementById("emptyState");
+
+    if (title.trim()) {
+      lessonTitle.textContent = title.trim();
       document.title = title.trim() + " | أوّاب";
     }
 
-    if (teacher && teacher.trim()) {
-      document.getElementById("teacherName").textContent =
-        teacher.trim();
+    if (teacher.trim()) {
+      teacherName.textContent = teacher.trim();
+      teacherLine.hidden = false;
     }
 
-    /*
-      لا نفتح الفيديو الخارجي مباشرة.
-      نتحقق أولًا من أن الرابط تابع إلى YouTube،
-      ثم نظهر رسالة التنبيه وزر الفتح.
-    */
+    function isSafeHttpsUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
 
     function isAllowedYouTubeUrl(value) {
-      if (!value) return false;
+      if (!isSafeHttpsUrl(value)) return false;
 
       try {
         const url = new URL(value);
@@ -562,29 +632,157 @@
           "www.youtube.com",
           "m.youtube.com",
           "youtu.be",
-          "www.youtube-nocookie.com",
-          "youtube-nocookie.com"
+          "youtube-nocookie.com",
+          "www.youtube-nocookie.com"
         ];
 
-        return (
-          url.protocol === "https:" &&
-          allowedHosts.includes(url.hostname)
-        );
-
+        return allowedHosts.includes(url.hostname);
       } catch {
         return false;
       }
     }
 
-    if (isAllowedYouTubeUrl(videoUrl)) {
-      const videoNotice = document.getElementById("videoNotice");
-      const videoPlaceholder = document.getElementById("videoPlaceholder");
-      const openVideoButton = document.getElementById("openVideoButton");
+    function isDirectVideoUrl(value) {
+      if (!isSafeHttpsUrl(value)) return false;
 
-      openVideoButton.href = videoUrl;
-      videoPlaceholder.hidden = true;
-      videoNotice.hidden = false;
+      try {
+        const pathname = new URL(value).pathname.toLowerCase();
+
+        return /\.(mp4|webm|ogv|ogg|m4v)$/.test(pathname);
+      } catch {
+        return false;
+      }
     }
+
+    function isDirectAudioUrl(value) {
+      if (!isSafeHttpsUrl(value)) return false;
+
+      try {
+        const pathname = new URL(value).pathname.toLowerCase();
+
+        return /\.(mp3|m4a|aac|ogg|oga|opus|wav|weba)$/.test(pathname);
+      } catch {
+        return false;
+      }
+    }
+
+    let hasContent = false;
+
+    if (isAllowedYouTubeUrl(videoUrl)) {
+      openVideoButton.href = videoUrl;
+      videoNotice.hidden = false;
+      videoSection.hidden = false;
+      hasContent = true;
+
+    } else if (isDirectVideoUrl(videoUrl)) {
+      directVideo.src = videoUrl;
+      directVideoBox.hidden = false;
+      videoSection.hidden = false;
+      hasContent = true;
+    }
+
+    if (isDirectAudioUrl(audioUrl)) {
+      audioPlayer.src = audioUrl;
+      audioSection.hidden = false;
+      hasContent = true;
+    }
+
+    if (summary.trim()) {
+      summaryText.textContent = summary.trim();
+      summarySection.hidden = false;
+      hasContent = true;
+    }
+
+    function normalizeAttachments() {
+      const result = [];
+
+      const singleUrl = params.get("attachmentUrl");
+      const singleName = params.get("attachmentName");
+
+      if (singleUrl) {
+        result.push({
+          name: singleName || "ملف مصاحب للدرس",
+          url: singleUrl
+        });
+      }
+
+      const attachmentsJson = params.get("attachments");
+
+      if (attachmentsJson) {
+        try {
+          const parsed = JSON.parse(attachmentsJson);
+
+          if (Array.isArray(parsed)) {
+            parsed.forEach((item) => {
+              if (
+                item &&
+                typeof item.name === "string" &&
+                typeof item.url === "string"
+              ) {
+                result.push({
+                  name: item.name,
+                  url: item.url
+                });
+              }
+            });
+          }
+        } catch {
+          // نتجاهل بيانات المرفقات غير الصالحة.
+        }
+      }
+
+      return result;
+    }
+
+    function renderAttachments(attachments) {
+      attachmentsList.replaceChildren();
+
+      attachments.forEach((attachment) => {
+        if (!isSafeHttpsUrl(attachment.url)) return;
+
+        const card = document.createElement("div");
+        card.className = "attachment-card";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "attachment-name";
+        name.textContent = attachment.name.trim() || "ملف مصاحب للدرس";
+
+        const note = document.createElement("div");
+        note.className = "attachment-note";
+        note.textContent = "يمكن فتح الملف وقراءته من المتصفح.";
+
+        details.appendChild(name);
+        details.appendChild(note);
+
+        const link = document.createElement("a");
+        link.className = "attachment-link";
+        link.href = attachment.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "فتح الملف";
+
+        card.appendChild(details);
+        card.appendChild(link);
+
+        attachmentsList.appendChild(card);
+      });
+
+      const hasAttachments = attachmentsList.children.length > 0;
+
+      attachmentsSection.hidden = !hasAttachments;
+
+      return hasAttachments;
+    }
+
+    const attachments = normalizeAttachments();
+
+    if (renderAttachments(attachments)) {
+      hasContent = true;
+    }
+
+    emptyState.hidden = hasContent;
   </script>
 </body>
 </html>
