@@ -255,18 +255,80 @@
   </footer>
 
   <script>
+    /*
+      بيانات الدروس المنفردة ستأتي مستقبلًا من قاعدة البيانات المركزية.
+      لا نضيف بيانات تجريبية.
+    */
     const individualLessons = [];
 
     const params = new URLSearchParams(window.location.search);
 
+    const itemId = (params.get("itemId") || "").trim();
     const itemTitle = (params.get("itemTitle") || "").trim();
     const requestedItemUrl = params.get("itemUrl") || "";
 
+    const allowedSectionIds = new Set([
+      "hadith",
+      "prayer",
+      "seerah",
+      "tazkiyah",
+      "tadabbur",
+      "seasons",
+      "sharia_sciences"
+    ]);
+
+    const allowedLocalPages = new Set([
+      "section.html",
+      "series-list.html",
+      "individual-lessons.html",
+      "series.html",
+      "lesson.html"
+    ]);
+
     function safeLocalPage(value) {
-      return /^[a-zA-Z0-9_-]+\.html$/.test(value) ? value : "";
+      if (typeof value !== "string" || !value.trim()) {
+        return "";
+      }
+
+      try {
+        const url = new URL(value.trim(), window.location.href);
+
+        if (url.origin !== window.location.origin) {
+          return "";
+        }
+
+        const fileName = url.pathname.split("/").pop();
+
+        if (!allowedLocalPages.has(fileName)) {
+          return "";
+        }
+
+        if (url.pathname !== "/" + fileName) {
+          return "";
+        }
+
+        return fileName + url.search;
+      } catch {
+        return "";
+      }
     }
 
-    const itemUrl = safeLocalPage(requestedItemUrl);
+    function getSectionUrl() {
+      const validUrl = safeLocalPage(requestedItemUrl);
+
+      if (validUrl) {
+        return validUrl;
+      }
+
+      if (allowedSectionIds.has(itemId)) {
+        return "section.html?section=" + encodeURIComponent(itemId);
+      }
+
+      return "";
+    }
+
+    const itemUrl = getSectionUrl();
+    const contentType = "individual";
 
     document.getElementById("pageSubtitle").textContent =
       itemTitle
@@ -275,6 +337,9 @@
 
     const lessonsList = document.getElementById("lessonsList");
     const emptyState = document.getElementById("emptyState");
+
+    const currentListUrl =
+      window.location.pathname + window.location.search;
 
     function createLessonCard(item) {
       const link = document.createElement("a");
@@ -288,18 +353,25 @@
         lessonParams.set("teacher", item.teacher);
       }
 
+      if (itemId) {
+        lessonParams.set("itemId", itemId);
+      }
+
       if (itemTitle) {
         lessonParams.set("itemTitle", itemTitle);
       }
 
       if (itemUrl) {
-        lessonParams.set("itemPageUrl", itemUrl);
+        lessonParams.set("itemUrl", itemUrl);
       }
 
-      lessonParams.set(
-        "itemUrl",
-        window.location.pathname + window.location.search
-      );
+      lessonParams.set("contentType", contentType);
+
+      /*
+        itemPageUrl هو رابط صفحة قائمة الدروس المنفردة الحالية.
+        itemUrl يظل رابط القسم ولا يُستبدل برابط القائمة.
+      */
+      lessonParams.set("itemPageUrl", currentListUrl);
 
       link.href = "lesson.html?" + lessonParams.toString();
 
