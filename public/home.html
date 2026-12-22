@@ -217,7 +217,7 @@
       font-size: 13px;
     }
 
-    /* المحراب */
+    /* المحراب والشعار الكبير */
 
     .mihrab-area {
       display: flex;
@@ -298,6 +298,20 @@
       top: 90px;
       left: 50%;
       transform: translateX(-50%);
+    }
+
+    /* الشعار الرسمي داخل المساحة الخضراء */
+    .mihrab-logo {
+      position: absolute;
+      z-index: 3;
+      width: min(68%, 235px);
+      max-height: 235px;
+      height: auto;
+      object-fit: contain;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 5px 12px rgba(0,0,0,.22));
     }
 
     .mihrab-caption {
@@ -418,8 +432,7 @@
         linear-gradient(145deg, #477366, #0B5147);
     }
 
-    /* الصور المستقبلية للبطاقات:
-       يمكن استبدال الرسم الافتراضي بصورة عند ربط لوحة الإدارة لاحقًا. */
+    /* الصور المستقبلية للبطاقات */
 
     .department-art.has-image::before,
     .department-art.has-image::after {
@@ -784,6 +797,11 @@
         height: 330px;
       }
 
+      .mihrab-logo {
+        width: min(68%, 210px);
+        max-height: 205px;
+      }
+
       .mihrab-caption {
         font-size: 17px;
       }
@@ -847,6 +865,11 @@
 
       .hero h1 {
         font-size: 31px;
+      }
+
+      .mihrab-logo {
+        width: min(66%, 190px);
+        max-height: 185px;
       }
     }
 
@@ -917,10 +940,16 @@
         </div>
 
         <div class="mihrab-area">
-          <div class="mihrab" aria-label="محراب بزخارف إسلامية">
+          <div class="mihrab" aria-label="محراب أوّاب وشعاره">
             <div class="mihrab-pattern"></div>
             <div class="mihrab-light"></div>
+
+            <img
+              class="mihrab-logo"
+              src="logo.png"
+              alt="الشعار الرسمي لأوّاب">
           </div>
+
           <p class="mihrab-caption">كلما ابتعدت، عُد.</p>
         </div>
 
