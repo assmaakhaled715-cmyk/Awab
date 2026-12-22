@@ -194,18 +194,6 @@
       box-shadow: 0 11px 25px rgba(0,0,0,.22);
     }
 
-    .notice {
-      display: none;
-      margin: 18px auto 0;
-      max-width: 420px;
-      padding: 12px 16px;
-      color: #fffaf0;
-      background: rgba(0,0,0,.2);
-      border: 1px solid rgba(226,201,142,.4);
-      border-radius: 12px;
-      font-size: .98rem;
-    }
-
     /* على الشاشات الواسعة نُبقي مساحة النص واسعة والشعار أوضح */
     @media (min-width: 900px) {
       .page { width: min(100% - 56px, 1260px); padding-top: 46px; }
@@ -215,7 +203,7 @@
       .intro { margin-top: 52px; }
     }
 
-    /* الهاتف: توسيع المساحة الداخلية وتقليل ارتفاع القوس حتى لا يزاحم النص */
+    /* الهاتف */
     @media (max-width: 640px) {
       .page { width: calc(100% - 14px); padding: 14px 0 24px; }
       .arch {
@@ -330,16 +318,12 @@
         </article>
 
         <p class="closing">كلما ابتعدت، عُد.</p>
-        <button class="start-button" type="button" id="startButton">ابدأ رحلتك</button>
-        <p class="notice" id="notice" role="status">منصة أوّاب قيد الإعداد</p>
+
+        <a class="start-button" href="home.html">
+          ابدأ رحلتك
+        </a>
       </div>
     </section>
   </main>
-
-  <script>
-    document.getElementById("startButton").addEventListener("click", function () {
-      document.getElementById("notice").style.display = "block";
-    });
-  </script>
 </body>
 </html>
