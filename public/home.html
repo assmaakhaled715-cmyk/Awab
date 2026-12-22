@@ -113,22 +113,6 @@
       color: var(--gold);
     }
 
-    .nav-account {
-      border: 1px solid rgba(201,164,95,.7);
-      color: #F4DDAF;
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 13px;
-      white-space: nowrap;
-      transition: .2s;
-      background: transparent;
-    }
-
-    .nav-account:hover {
-      background: var(--gold);
-      color: var(--green);
-    }
-
     .menu-button {
       display: none;
       background: transparent;
@@ -375,9 +359,10 @@
       transition: transform .25s, box-shadow .25s;
       text-align: center;
       min-width: 0;
+      display: block;
     }
 
-    .department-card:hover {
+    .department-card[href]:not(.coming-soon):hover {
       transform: translateY(-5px);
       box-shadow: var(--shadow);
     }
@@ -433,6 +418,31 @@
         linear-gradient(145deg, #477366, #0B5147);
     }
 
+    /* الصور المستقبلية للبطاقات:
+       يمكن استبدال الرسم الافتراضي بصورة عند ربط لوحة الإدارة لاحقًا. */
+
+    .department-art.has-image::before,
+    .department-art.has-image::after {
+      display: none;
+    }
+
+    .department-art.has-image .art-mark {
+      display: none;
+    }
+
+    .department-art-image {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .department-art.has-image .department-art-image {
+      display: block;
+    }
+
     .department-info {
       padding: 17px 12px 20px;
     }
@@ -447,6 +457,27 @@
       color: var(--muted);
       font-size: 12px;
       margin-top: 5px;
+    }
+
+    .coming-soon {
+      cursor: default;
+      opacity: .82;
+    }
+
+    .coming-soon:hover {
+      transform: none;
+      box-shadow: 0 5px 20px rgba(7,63,56,.045);
+    }
+
+    .coming-soon .department-info::after {
+      content: "قيد الإعداد";
+      display: inline-block;
+      margin-top: 9px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: #F2ECDF;
+      color: #806B46;
+      font-size: 11px;
     }
 
     /* رسالة إلى قلبك */
@@ -724,12 +755,6 @@
         font-size: 14px;
       }
 
-      .nav-account {
-        margin-right: auto;
-        font-size: 12px;
-        padding: 6px 12px;
-      }
-
       .hero {
         padding: 52px 0 60px;
       }
@@ -823,10 +848,6 @@
       .hero h1 {
         font-size: 31px;
       }
-
-      .nav-account {
-        padding: 5px 9px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -871,12 +892,7 @@
         <a href="library.html">المكتبة</a>
         <a href="#message">رسالة إلى قلبك</a>
         <a href="#daily">خلوتك اليومية</a>
-        <a href="#footer">عن أوّاب</a>
       </nav>
-
-      <button class="nav-account" id="accountLink">
-        إنشاء حساب
-      </button>
 
     </div>
   </header>
@@ -923,8 +939,12 @@
 
         <div class="departments-grid">
 
-          <a href="maerifat-allah.html" class="department-card">
-            <div class="department-art">
+          <!-- 1. معرفة الله -->
+          <a href="maerifat-allah.html"
+             class="department-card"
+             data-section="maerifat-allah">
+            <div class="department-art" data-image-key="maerifat-allah">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">الله</span>
             </div>
             <div class="department-info">
@@ -933,8 +953,13 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 2. القرآن - قيد الإعداد -->
+          <a href="#"
+             class="department-card coming-soon"
+             aria-disabled="true"
+             data-section="quran">
+            <div class="department-art" data-image-key="quran">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">۞</span>
             </div>
             <div class="department-info">
@@ -943,8 +968,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 3. الحديث النبوي -->
+          <a href="section.html?section=hadith"
+             class="department-card"
+             data-section="hadith">
+            <div class="department-art" data-image-key="hadith">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">ﷺ</span>
             </div>
             <div class="department-info">
@@ -953,8 +982,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 4. الصلاة -->
+          <a href="section.html?section=prayer"
+             class="department-card"
+             data-section="prayer">
+            <div class="department-art" data-image-key="prayer">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">۩</span>
             </div>
             <div class="department-info">
@@ -963,8 +996,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 5. السيرة النبوية -->
+          <a href="section.html?section=seerah"
+             class="department-card"
+             data-section="seerah">
+            <div class="department-art" data-image-key="seerah">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">﷽</span>
             </div>
             <div class="department-info">
@@ -973,8 +1010,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 6. التزكية -->
+          <a href="section.html?section=tazkiyah"
+             class="department-card"
+             data-section="tazkiyah">
+            <div class="department-art" data-image-key="tazkiyah">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">♡</span>
             </div>
             <div class="department-info">
@@ -983,8 +1024,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 7. تدبر القرآن -->
+          <a href="section.html?section=tadabbur"
+             class="department-card"
+             data-section="tadabbur">
+            <div class="department-art" data-image-key="tadabbur">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">۞</span>
             </div>
             <div class="department-info">
@@ -993,8 +1038,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 8. مواسم الطاعات -->
+          <a href="section.html?section=seasons"
+             class="department-card"
+             data-section="seasons">
+            <div class="department-art" data-image-key="seasons">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">✧</span>
             </div>
             <div class="department-info">
@@ -1003,8 +1052,12 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 9. علوم شرعية -->
+          <a href="section.html?section=sharia_sciences"
+             class="department-card"
+             data-section="sharia_sciences">
+            <div class="department-art" data-image-key="sharia-sciences">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">⌘</span>
             </div>
             <div class="department-info">
@@ -1013,8 +1066,13 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 10. محرابك - قيد الإعداد -->
+          <a href="#"
+             class="department-card coming-soon"
+             aria-disabled="true"
+             data-section="mihrabak">
+            <div class="department-art" data-image-key="mihrabak">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">◈</span>
             </div>
             <div class="department-info">
@@ -1023,8 +1081,13 @@
             </div>
           </a>
 
-          <a href="#" class="department-card coming-soon">
-            <div class="department-art">
+          <!-- 11. تلاوات قرآنية - قيد الإعداد -->
+          <a href="#"
+             class="department-card coming-soon"
+             aria-disabled="true"
+             data-section="recitations">
+            <div class="department-art" data-image-key="recitations">
+              <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">♫</span>
             </div>
             <div class="department-info">
@@ -1116,11 +1179,6 @@
       });
     });
 
-    // تنبيه مؤقت لميزة إنشاء الحساب
-    document.getElementById("accountLink").addEventListener("click", function () {
-      alert("ميزة إنشاء الحساب قيد الإعداد، ويمكنك تصفّح أوّاب دون حساب.");
-    });
-
     // فتح رسالة إلى قلبك
     const messageButton = document.getElementById("messageButton");
     const messageContent = document.getElementById("messageContent");
@@ -1130,7 +1188,34 @@
       messageButton.textContent = isVisible ? "أغلق الرسالة" : "افتح رسالتك";
     });
 
-    // تنبيه مؤقت للأقسام التي لم يتم تجهيز صفحاتها بعد
+    // تجهيز عرض صورة بديلة للبطاقة عند توفر رابط صورة مستقبلًا.
+    // لا توجد حاليًا لوحة إدارة أو خدمة تخزين مرتبطة بهذه الخاصية.
+    function setDepartmentImage(sectionKey, imageUrl) {
+      const art = document.querySelector(
+        '.department-art[data-image-key="' + sectionKey + '"]'
+      );
+
+      if (!art || !imageUrl) return;
+
+      const image = art.querySelector(".department-art-image");
+      if (!image) return;
+
+      image.onload = function () {
+        art.classList.add("has-image");
+      };
+
+      image.onerror = function () {
+        art.classList.remove("has-image");
+        image.removeAttribute("src");
+      };
+
+      image.src = imageUrl;
+    }
+
+    // يمكن ربط setDepartmentImage بمصدر الصور عند إنشاء لوحة الإدارة مستقبلًا.
+    window.setDepartmentImage = setDepartmentImage;
+
+    // منع فتح الأقسام التي لم تُجهّز بعد
     document.querySelectorAll(".coming-soon").forEach(function (card) {
       card.addEventListener("click", function (event) {
         event.preventDefault();
