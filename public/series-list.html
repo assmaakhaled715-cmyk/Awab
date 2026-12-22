@@ -388,13 +388,14 @@
       title.className = "item-title";
       title.textContent = item.title;
 
-      const teacher = document.createElement("p");
-      teacher.className = "item-meta";
-      teacher.textContent = item.teacher
-        ? "الشيخ: " + item.teacher
-        : "اسم الشيخ سيُضاف عند توفر بيانات السلسلة";
+      details.appendChild(title);
 
-      details.append(title, teacher);
+      if (item.teacher && String(item.teacher).trim()) {
+        const teacher = document.createElement("p");
+        teacher.className = "item-meta";
+        teacher.textContent = "الشيخ: " + item.teacher;
+        details.appendChild(teacher);
+      }
 
       const arrow = document.createElement("span");
       arrow.className = "item-arrow";
