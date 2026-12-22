@@ -255,21 +255,83 @@
   </footer>
 
   <script>
+    /*
+      بيانات السلاسل ستأتي مستقبلًا من قاعدة البيانات المركزية.
+      لا نضيف بيانات تجريبية أو سلاسل غير منشورة.
+    */
     const series = [];
 
     const params = new URLSearchParams(window.location.search);
 
+    const itemId = (params.get("itemId") || "").trim();
     const itemTitle = (params.get("itemTitle") || "").trim();
     const requestedItemUrl = params.get("itemUrl") || "";
 
+    const allowedSectionIds = new Set([
+      "hadith",
+      "prayer",
+      "seerah",
+      "tazkiyah",
+      "tadabbur",
+      "seasons",
+      "sharia_sciences"
+    ]);
+
+    const allowedLocalPages = new Set([
+      "section.html",
+      "series-list.html",
+      "individual-lessons.html",
+      "series.html",
+      "lesson.html"
+    ]);
+
     function safeLocalPage(value) {
-      if (/^[a-zA-Z0-9_-]+\.html$/.test(value)) {
-        return value;
+      if (typeof value !== "string" || !value.trim()) {
+        return "";
       }
+
+      try {
+        const url = new URL(value.trim(), window.location.href);
+
+        if (url.origin !== window.location.origin) {
+          return "";
+        }
+
+        const fileName = url.pathname.split("/").pop();
+
+        if (!allowedLocalPages.has(fileName)) {
+          return "";
+        }
+
+        if (url.pathname !== "/" + fileName) {
+          return "";
+        }
+
+        return fileName + url.search;
+      } catch {
+        return "";
+      }
+    }
+
+    function getSectionUrl() {
+      const validUrl = safeLocalPage(requestedItemUrl);
+
+      if (validUrl) {
+        return validUrl;
+      }
+
+      if (allowedSectionIds.has(itemId)) {
+        return "section.html?section=" + encodeURIComponent(itemId);
+      }
+
       return "";
     }
 
-    const itemUrl = safeLocalPage(requestedItemUrl);
+    const itemUrl = getSectionUrl();
+    const contentType = "series";
+
+    const currentListUrl =
+      window.location.pathname + window.location.search;
 
     document.getElementById("pageSubtitle").textContent =
       itemTitle
@@ -284,10 +346,21 @@
       link.className = "content-item";
 
       const seriesParams = new URLSearchParams();
+
       seriesParams.set("title", item.title);
+      seriesParams.set("seriesTitle", item.title);
 
       if (item.teacher) {
         seriesParams.set("teacher", item.teacher);
+        seriesParams.set("seriesTeacher", item.teacher);
+      }
+
+      if (item.id !== undefined && item.id !== null && String(item.id).trim()) {
+        seriesParams.set("seriesId", String(item.id).trim());
+      }
+
+      if (itemId) {
+        seriesParams.set("itemId", itemId);
       }
 
       if (itemTitle) {
@@ -297,6 +370,9 @@
       if (itemUrl) {
         seriesParams.set("itemUrl", itemUrl);
       }
+
+      seriesParams.set("contentType", contentType);
+      seriesParams.set("itemPageUrl", currentListUrl);
 
       link.href = "series.html?" + seriesParams.toString();
 
