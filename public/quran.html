@@ -12,478 +12,564 @@
 
   <style>
     :root {
-      --green: #073F38;
-      --emerald: #0B6658;
-      --gold: #C9A45F;
-      --ivory: #F6F0E4;
-      --paper: #FCFAF5;
-      --text: #183D35;
-      --muted: #7A817A;
-      --border: #E7DECC;
-      --white: #FFFFFF;
-      --shadow: 0 8px 30px rgba(7, 63, 56, .08);
+      --green:#073F38;
+      --emerald:#0B6658;
+      --gold:#C9A45F;
+      --ivory:#F6F0E4;
+      --paper:#FCFAF5;
+      --text:#183D35;
+      --muted:#7A817A;
+      --border:#E7DECC;
+      --white:#FFFFFF;
+      --shadow:0 8px 30px rgba(7,63,56,.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing:border-box; }
 
     body {
-      margin: 0;
-      background: #F4F5F1;
-      color: var(--text);
-      font-family: "IBM Plex Sans Arabic", sans-serif;
+      margin:0;
+      background:#F4F5F1;
+      color:var(--text);
+      font-family:"IBM Plex Sans Arabic",sans-serif;
     }
 
-    button, select, input {
-      font: inherit;
-    }
+    button,select,input { font:inherit; }
+    button { cursor:pointer; }
 
-    button {
-      cursor: pointer;
+    button:disabled {
+      opacity:.45;
+      cursor:not-allowed;
     }
 
     .topbar {
-      background: var(--green);
-      color: white;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
+      background:var(--green);
+      color:white;
+      padding:15px 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:20px;
+      font-weight:700;
     }
 
     .brand-mark {
-      color: var(--gold);
-      font-size: 25px;
+      color:var(--gold);
+      font-size:25px;
     }
 
     .topbar a {
-      color: #F6F0E4;
-      text-decoration: none;
-      font-size: 13px;
+      color:var(--ivory);
+      text-decoration:none;
+      font-size:13px;
     }
 
     .page-container {
-      max-width: 1450px;
-      margin: auto;
-      padding: 25px 18px 45px;
+      max-width:1450px;
+      margin:auto;
+      padding:25px 18px 45px;
     }
 
-    .intro {
-      margin-bottom: 22px;
-    }
+    .intro { margin-bottom:22px; }
 
     .intro h1 {
-      margin: 0 0 5px;
-      color: var(--green);
-      font-size: 25px;
+      margin:0 0 5px;
+      color:var(--green);
+      font-size:25px;
     }
 
     .intro p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
     }
 
-    .navigation-panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+    .navigation-panel,.side-card {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:17px;
+      padding:16px;
+      box-shadow:var(--shadow);
     }
+
+    .navigation-panel { margin-bottom:20px; }
 
     .navigation-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
     }
 
     .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 7px;
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:7px;
     }
 
-    .field select,
-    .field input {
-      width: 100%;
-      min-height: 43px;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 11px;
-      outline: none;
+    .field select,.field input {
+      width:100%;
+      min-height:43px;
+      border:1px solid var(--border);
+      background:var(--paper);
+      color:var(--text);
+      border-radius:10px;
+      padding:8px 11px;
+      outline:none;
     }
 
-    .field select:focus,
-    .field input:focus {
-      border-color: var(--emerald);
+    .field select:focus,.field input:focus {
+      border-color:var(--emerald);
     }
 
     .reader-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 18px;
-      align-items: start;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 320px;
+      gap:18px;
+      align-items:start;
     }
 
     .mushaf-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      background:var(--paper);
+      border:1px solid var(--border);
+      border-radius:19px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-width:0;
     }
 
     .mushaf-header {
-      background: var(--green);
-      color: white;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      background:var(--green);
+      color:white;
+      padding:16px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
     }
 
     .mushaf-header strong {
-      color: #E8D3A5;
-      font-size: 17px;
+      color:#E8D3A5;
+      font-size:17px;
     }
 
     .mushaf-meta {
-      display: flex;
-      gap: 15px;
-      font-size: 12px;
-      color: #F4EBD8;
+      display:flex;
+      gap:15px;
+      font-size:12px;
+      color:#F4EBD8;
+    }
+
+    .mushaf-toolbar {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:8px;
+      padding:11px 16px;
+      background:#F4EFE4;
+      border-bottom:1px solid var(--border);
+    }
+
+    .tool-button {
+      border:1px solid var(--border);
+      background:white;
+      color:var(--green);
+      border-radius:9px;
+      padding:8px 12px;
+      font-size:12px;
+    }
+
+    .tool-button.active {
+      background:var(--green);
+      color:white;
+      border-color:var(--green);
     }
 
     .mushaf-content {
-      padding: 25px 24px;
-      min-height: 470px;
+      padding:25px 24px;
+      min-height:470px;
     }
 
     .basmala {
-      text-align: center;
-      font-family: "Amiri", serif;
-      font-size: 27px;
-      color: var(--green);
-      margin: 5px 0 22px;
-      line-height: 2;
+      text-align:center;
+      font-family:"Amiri",serif;
+      font-size:29px;
+      color:var(--green);
+      margin:5px 0 22px;
+      line-height:2;
     }
 
     .mushaf-lines {
-      direction: rtl;
-      text-align: justify;
-      text-align-last: center;
+      direction:rtl;
+      text-align:right;
+      font-family:"Amiri",serif;
+      font-size:clamp(23px,2.5vw,31px);
+      line-height:2.15;
+      overflow-wrap:normal;
+      word-break:normal;
     }
 
-    .quran-line {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
-      align-items: baseline;
-      gap: 4px 9px;
-      margin-bottom: 12px;
-      line-height: 2.5;
-      min-height: 44px;
+    .quran-verse {
+      display:inline;
+      padding:2px 1px;
+      border-radius:7px;
+      transition:background .2s;
+      cursor:pointer;
     }
 
-    .quran-word {
-      border: 0;
-      background: transparent;
-      color: #183D35;
-      padding: 0 2px;
-      border-radius: 5px;
-      font-family: "Amiri", serif;
-      font-size: clamp(21px, 2.5vw, 28px);
-      line-height: 1.9;
-      transition: background .2s;
+    .quran-verse:hover {
+      background:#F0E8D8;
     }
 
-    .quran-word:hover,
-    .quran-word:focus-visible {
-      background: #EDE4D1;
-      outline: none;
-    }
-
-    .quran-word.selected {
-      background: #E8D7B2;
-      color: var(--green);
+    .quran-verse.playing {
+      background:#E8D7B2;
+      box-shadow:0 0 0 2px rgba(201,164,95,.35);
     }
 
     .verse-end {
-      color: #A17B37;
-      font-size: 19px;
-      padding: 0 4px;
-      white-space: nowrap;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:31px;
+      height:31px;
+      margin:0 4px;
+      vertical-align:middle;
+      border:1px solid #B99757;
+      border-radius:50%;
+      color:#94702F;
+      font-family:"Amiri",serif;
+      font-size:17px;
+      line-height:1;
+      white-space:nowrap;
+    }
+
+    .tajweed-text {
+      font-family:"Amiri",serif;
+    }
+
+    .tajweed-text .ham_wasl,
+    .tajweed-text .laam_shamsiyah {
+      color:#777777;
+    }
+
+    .tajweed-text .madda_normal,
+    .tajweed-text .madda_permissible,
+    .tajweed-text .madda_necessary,
+    .tajweed-text .madda_obligatory {
+      color:#1767B1;
+    }
+
+    .tajweed-text .qalaqah {
+      color:#B34C28;
+    }
+
+    .tajweed-text .ikhafa,
+    .tajweed-text .ikhafa_shafawi {
+      color:#A66B13;
+    }
+
+    .tajweed-text .idgham_ghunnah,
+    .tajweed-text .idgham_shafawi,
+    .tajweed-text .ghunnah {
+      color:#16845B;
+    }
+
+    .tajweed-text .idgham_wo_ghunnah {
+      color:#8C4E9E;
+    }
+
+    .tajweed-text .iqlab {
+      color:#C04444;
+    }
+
+    .tajweed-text .slnt {
+      color:#888888;
+    }
+
+    .memorization-mode .verse-text {
+      visibility:hidden;
+    }
+
+    .memorization-mode .verse-end {
+      background:#E8D7B2;
+      color:var(--green);
+    }
+
+    .memorization-note {
+      display:none;
+      text-align:center;
+      padding:10px;
+      margin-bottom:12px;
+      border-radius:10px;
+      background:#F0E8D8;
+      color:var(--green);
+      font-size:13px;
+    }
+
+    .memorization-mode .memorization-note { display:block; }
+
+    .verse-words {
+      display:none;
+      background:#F5F0E6;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+      margin:12px 0;
+      font-size:14px;
+      line-height:2;
+    }
+
+    .verse-words.show { display:block; }
+
+    .word-chip {
+      border:1px solid #DCCBA7;
+      background:white;
+      color:var(--green);
+      border-radius:8px;
+      padding:5px 9px;
+      margin:3px;
+      font-family:"Amiri",serif;
+      font-size:19px;
     }
 
     .word-details {
-      display: none;
-      background: #F1EBDD;
-      border: 1px solid #DCCBA7;
-      border-radius: 13px;
-      padding: 15px;
-      margin-top: 22px;
+      display:none;
+      background:#F1EBDD;
+      border:1px solid #DCCBA7;
+      border-radius:13px;
+      padding:15px;
+      margin-top:22px;
     }
 
-    .word-details.show {
-      display: block;
-    }
+    .word-details.show { display:block; }
 
     .word-details h3 {
-      font-family: "Amiri", serif;
-      font-size: 25px;
-      color: var(--green);
-      margin: 0 0 10px;
+      font-family:"Amiri",serif;
+      font-size:25px;
+      color:var(--green);
+      margin:0 0 10px;
     }
 
     .detail-row {
-      font-size: 13px;
-      margin: 7px 0;
-      line-height: 1.8;
+      font-size:13px;
+      margin:7px 0;
+      line-height:1.8;
     }
 
-    .detail-label {
-      color: var(--muted);
-    }
+    .detail-label { color:var(--muted); }
 
     .page-footer {
-      border-top: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      border-top:1px solid var(--border);
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
     }
 
     .page-button {
-      border: 1px solid var(--border);
-      background: white;
-      color: var(--green);
-      border-radius: 10px;
-      padding: 9px 17px;
-      font-size: 13px;
-    }
-
-    .page-button:disabled {
-      opacity: .4;
-      cursor: not-allowed;
+      border:1px solid var(--border);
+      background:white;
+      color:var(--green);
+      border-radius:10px;
+      padding:9px 17px;
+      font-size:13px;
     }
 
     .page-indicator {
-      font-size: 13px;
-      color: var(--muted);
+      font-size:13px;
+      color:var(--muted);
     }
 
     .side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .side-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 15px;
-      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-width:0;
     }
 
     .side-card h3 {
-      color: var(--green);
-      font-size: 15px;
-      margin: 0 0 12px;
+      color:var(--green);
+      font-size:15px;
+      margin:0 0 12px;
     }
 
     .side-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:8px;
     }
 
     .side-tab {
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--text);
-      padding: 10px 5px;
-      border-radius: 9px;
-      font-size: 12px;
+      border:1px solid var(--border);
+      background:var(--paper);
+      color:var(--text);
+      padding:10px 5px;
+      border-radius:9px;
+      font-size:12px;
     }
 
     .side-tab.active {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
+      background:var(--green);
+      color:white;
+      border-color:var(--green);
     }
 
     .side-content {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      margin-top: 13px;
-      min-height: 55px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:2;
+      margin-top:13px;
+      min-height:55px;
     }
 
     .audio-card {
-      background: var(--green);
-      color: white;
-      border-radius: 15px;
-      padding: 17px;
-      box-shadow: var(--shadow);
+      background:var(--green);
+      color:white;
+      border-radius:15px;
+      padding:17px;
+      box-shadow:var(--shadow);
     }
 
     .audio-card h3 {
-      color: #E8D3A5;
-      font-size: 15px;
-      margin: 0 0 12px;
+      color:#E8D3A5;
+      font-size:15px;
+      margin:0 0 12px;
     }
 
-    .audio-card p {
-      color: #D8E5E0;
-      font-size: 12px;
-      line-height: 1.8;
-      margin: 0;
+    .audio-card label {
+      display:block;
+      color:#D8E5E0;
+      font-size:12px;
+      margin:10px 0 5px;
     }
 
-    .reader-options {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 14px;
+    .audio-card select,.audio-card input {
+      width:100%;
+      border:1px solid #50766D;
+      border-radius:9px;
+      padding:9px;
+      background:#104D44;
+      color:white;
+      min-height:40px;
     }
 
-    .reader-options select {
-      width: 100%;
-      border: 1px solid #50766D;
-      border-radius: 9px;
-      padding: 9px;
-      background: #104D44;
-      color: white;
+    .audio-controls {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:7px;
+      margin-top:12px;
     }
 
-    .loading,
-    .error-message,
-    .empty-message {
-      text-align: center;
-      padding: 65px 15px;
-      color: var(--muted);
-      line-height: 2;
+    .audio-controls button,.audio-action {
+      border:1px solid #50766D;
+      border-radius:9px;
+      background:#104D44;
+      color:white;
+      padding:9px 5px;
+      font-size:12px;
     }
 
-    .error-message {
-      color: #A33F35;
+    .audio-controls .main-play {
+      background:var(--gold);
+      color:var(--green);
+      border-color:var(--gold);
+      font-weight:700;
     }
+
+    .audio-status {
+      font-size:12px;
+      color:#D8E5E0;
+      line-height:1.8;
+      margin-top:10px;
+      min-height:22px;
+    }
+
+    .audio-progress {
+      width:100%;
+      margin-top:12px;
+      accent-color:var(--gold);
+    }
+
+    .audio-settings {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+
+    .audio-settings .full { grid-column:1/-1; }
+
+    .loading,.error-message,.empty-message {
+      text-align:center;
+      padding:65px 15px;
+      color:var(--muted);
+      line-height:2;
+    }
+
+    .error-message { color:#A33F35; }
 
     .retry-button {
-      margin-top: 12px;
-      background: var(--green);
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 20px;
+      margin-top:12px;
+      background:var(--green);
+      color:white;
+      border:0;
+      border-radius:9px;
+      padding:10px 20px;
     }
 
     .loading-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      margin-left: 5px;
+      display:inline-block;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--gold);
+      margin-left:5px;
     }
 
-    @media (max-width: 850px) {
-      .reader-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .side-panel {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .navigation-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    .small-note {
+      color:#D8E5E0;
+      font-size:11px;
+      line-height:1.8;
+      margin-top:10px;
     }
 
-    @media (max-width: 520px) {
-      .page-container {
-        padding: 17px 10px 30px;
-      }
-
-      .topbar {
-        padding: 13px 15px;
-      }
-
-      .intro h1 {
-        font-size: 21px;
-      }
-
-      .navigation-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .mushaf-content {
-        padding: 19px 12px;
-      }
-
-      .mushaf-header {
-        padding: 13px;
-      }
-
-      .mushaf-meta {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .quran-line {
-        gap: 3px 5px;
-        margin-bottom: 8px;
-      }
-
-      .quran-word {
-        font-size: 23px;
-      }
-
-      .side-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .page-button {
-        padding: 9px 11px;
-      }
+    @media(max-width:850px) {
+      .reader-layout { grid-template-columns:1fr; }
+      .side-panel { display:grid; grid-template-columns:1fr 1fr; }
+      .navigation-grid { grid-template-columns:1fr 1fr; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
+    @media(max-width:520px) {
+      .page-container { padding:17px 10px 30px; }
+      .topbar { padding:13px 15px; }
+      .intro h1 { font-size:21px; }
+      .navigation-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .mushaf-content { padding:19px 12px; }
+      .mushaf-header { padding:13px; }
+      .mushaf-meta { width:100%; justify-content:space-between; }
+      .mushaf-lines { font-size:25px; line-height:2.05; }
+      .side-panel { grid-template-columns:1fr; }
+      .page-button { padding:9px 11px; }
+      .verse-end { width:28px; height:28px; font-size:15px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition:none!important;
       }
     }
   </style>
 </head>
 
 <body>
-
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">۞</span>
@@ -493,7 +579,6 @@
   </header>
 
   <main class="page-container">
-
     <section class="intro">
       <h1>القرآن الكريم</h1>
       <p>اقرأ بتدبر، واقترب من كلام الله.</p>
@@ -501,11 +586,9 @@
 
     <section class="navigation-panel">
       <div class="navigation-grid">
-
         <div class="field">
           <label for="pageSelect">رقم الصفحة</label>
-          <select id="pageSelect">
-          </select>
+          <select id="pageSelect"></select>
         </div>
 
         <div class="field">
@@ -518,24 +601,33 @@
         <div class="field">
           <label for="juzSelect">الجزء</label>
           <select id="juzSelect">
-            <option value="">اختر الصفحة أولًا</option>
+            <option value="">جاري التحميل...</option>
           </select>
         </div>
 
+        <div class="field">
+          <label for="rubSelect">الربع داخل الجزء</label>
+          <select id="rubSelect" disabled>
+            <option value="">اختاري الجزء أولًا</option>
+          </select>
+        </div>
       </div>
     </section>
 
     <section class="reader-layout">
-
       <article class="mushaf-card">
-
         <div class="mushaf-header">
           <strong id="currentSurah">القرآن الكريم</strong>
-
           <div class="mushaf-meta">
             <span id="currentPage">الصفحة 1</span>
             <span id="currentJuz">الجزء 1</span>
           </div>
+        </div>
+
+        <div class="mushaf-toolbar">
+          <button class="tool-button" id="memorizationButton">اختبر حفظك</button>
+          <button class="tool-button active" id="tajweedButton">إظهار التجويد</button>
+          <span id="tajweedStatus" class="small-note" style="color:#7A817A;margin:0">جاري تحميل أحكام التجويد...</span>
         </div>
 
         <div class="mushaf-content" id="mushafContent">
@@ -550,530 +642,840 @@
           <span class="page-indicator" id="pageIndicator">1 / 604</span>
           <button class="page-button" id="nextPage">→ التالي</button>
         </div>
-
       </article>
 
       <aside class="side-panel">
-
         <section class="side-card">
           <h3>رفيق التدبر</h3>
-
           <div class="side-buttons">
             <button class="side-tab active" data-panel="meanings">معاني الكلمات</button>
             <button class="side-tab" data-panel="tafsir">التفسير</button>
             <button class="side-tab" data-panel="reflection">وقفات تدبرية</button>
             <button class="side-tab" data-panel="actions">العمل بالآيات</button>
           </div>
-
           <div class="side-content" id="sideContent">
-            اضغطي على أي كلمة في المصحف لعرض بياناتها ومعناها المتاح.
+            اختاري آية أو كلمة لعرض البيانات المتاحة عنها.
           </div>
         </section>
 
         <section class="audio-card">
           <h3>التلاوة القرآنية</h3>
-          <p>
-            سيتم ربط التلاوات الكاملة واختيار القراء والتحكم في التكرار
-            والسرعة بعد تجهيز مصادر الصوت المعتمدة.
-          </p>
 
-          <div class="reader-options">
-            <select id="readerSelect">
-              <option value="">اختيار القارئ لاحقًا</option>
-              <option>محمود خليل الحصري</option>
-              <option>محمد صديق المنشاوي</option>
-              <option>عبد الباسط عبد الصمد</option>
-              <option>مصطفى إسماعيل</option>
-              <option>أحمد العجمي</option>
-              <option>ياسر الدوسري</option>
-              <option>ماهر المعيقلي</option>
-            </select>
+          <label for="readerSelect">القارئ</label>
+          <select id="readerSelect">
+            <option value="">جاري تحميل القراء...</option>
+          </select>
+
+          <div class="audio-controls">
+            <button id="previousAudio">السابق</button>
+            <button class="main-play" id="playAudio">تشغيل</button>
+            <button id="nextAudio">التالي</button>
+          </div>
+
+          <div class="audio-status" id="audioStatus">
+            اختاري قارئًا لبدء تحميل التلاوة.
+          </div>
+
+          <audio id="quranAudio" preload="none"></audio>
+          <input class="audio-progress" id="audioProgress" type="range" min="0" max="100" value="0" aria-label="موضع التلاوة">
+
+          <div class="audio-settings">
+            <div>
+              <label for="audioSpeed">سرعة التشغيل</label>
+              <select id="audioSpeed">
+                <option value="0.75">0.75</option>
+                <option value="1" selected>1</option>
+                <option value="1.25">1.25</option>
+                <option value="1.5">1.5</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+            <div>
+              <label for="repeatCount">عدد التكرارات</label>
+              <select id="repeatCount">
+                <option value="1">مرة واحدة</option>
+                <option value="2">مرتين</option>
+                <option value="3">3 مرات</option>
+                <option value="5">5 مرات</option>
+                <option value="10">10 مرات</option>
+                <option value="0">بدون حد</option>
+              </select>
+            </div>
+            <div>
+              <label for="repeatStart">بداية التكرار</label>
+              <input id="repeatStart" type="number" min="1" placeholder="رقم الآية">
+            </div>
+            <div>
+              <label for="repeatEnd">نهاية التكرار</label>
+              <input id="repeatEnd" type="number" min="1" placeholder="رقم الآية">
+            </div>
+            <div class="full">
+              <button class="audio-action" id="applyRepeat" style="width:100%">تطبيق نطاق التكرار</button>
+            </div>
+          </div>
+
+          <div class="small-note">
+            التلاوة تعمل بملفات الآيات الصوتية من مصدر القراء، وليس بملفات نطق الكلمات.
           </div>
         </section>
-
       </aside>
-
     </section>
-
   </main>
 
   <script>
     const API_BASE = "https://awab.assmaakhaled715.workers.dev/api/quran";
 
     const state = {
-      page: 1,
-      chapters: [],
-      verses: [],
-      selectedWord: null,
-      selectedPanel: "meanings"
+      page:1,
+      chapters:[],
+      verses:[],
+      tajweedVerses:[],
+      selectedWord:null,
+      selectedPanel:"meanings",
+      tajweedEnabled:true,
+      memorization:false,
+      juzCache:new Map(),
+      rubCache:new Map(),
+      recitations:[],
+      audioFiles:[],
+      audioIndex:0,
+      audioRepeatRemaining:1,
+      repeatStart:null,
+      repeatEnd:null,
+      repeatCount:1,
+      audioReady:false,
+      currentChapter:null,
+      requestNumber:0
     };
 
-    const pageSelect = document.getElementById("pageSelect");
-    const surahSelect = document.getElementById("surahSelect");
-    const juzSelect = document.getElementById("juzSelect");
-    const mushafContent = document.getElementById("mushafContent");
+    const pageSelect=document.getElementById("pageSelect");
+    const surahSelect=document.getElementById("surahSelect");
+    const juzSelect=document.getElementById("juzSelect");
+    const rubSelect=document.getElementById("rubSelect");
+    const mushafContent=document.getElementById("mushafContent");
+    const audio=document.getElementById("quranAudio");
 
     function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
+      return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
       })[char]);
     }
 
-    function getChapterName(chapterId) {
-      const chapter = state.chapters.find(
-        item => Number(item.id) === Number(chapterId)
-      );
-
-      if (!chapter) {
-        return "القرآن الكريم";
-      }
-
-      return chapter.name_arabic ||
-        chapter.name_complex ||
-        chapter.name_simple ||
-        "القرآن الكريم";
+    function getArray(data,key) {
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data?.[key])) return data[key];
+      if(Array.isArray(data?.data?.[key])) return data.data[key];
+      if(Array.isArray(data?.data)) return data.data;
+      return [];
     }
 
     async function fetchJSON(url) {
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error("تعذر تحميل البيانات. رمز الاستجابة: " + response.status);
+      const response=await fetch(url);
+      if(!response.ok) {
+        throw new Error("تعذر تحميل البيانات. رمز الاستجابة: "+response.status);
       }
-
       return response.json();
     }
 
-    function buildPageSelector() {
-      pageSelect.innerHTML = "";
+    function getChapterName(chapterId) {
+      const chapter=state.chapters.find(item=>Number(item.id)===Number(chapterId));
+      return chapter?.name_arabic||chapter?.name_complex||chapter?.name_simple||"القرآن الكريم";
+    }
 
-      for (let page = 1; page <= 604; page++) {
-        const option = document.createElement("option");
-        option.value = page;
-        option.textContent = "صفحة " + page;
+    function buildPageSelector() {
+      pageSelect.innerHTML="";
+      for(let page=1;page<=604;page++) {
+        const option=document.createElement("option");
+        option.value=page;
+        option.textContent="صفحة "+page;
         pageSelect.appendChild(option);
       }
     }
 
     async function loadChapters() {
-      try {
-        const data = await fetchJSON(
-          API_BASE + "/chapters?language=ar"
-        );
-
-        state.chapters = Array.isArray(data.chapters)
-          ? data.chapters
-          : [];
-
-        surahSelect.innerHTML = "";
-
-        state.chapters.forEach(chapter => {
-          const option = document.createElement("option");
-          option.value = chapter.id;
-          option.textContent =
-            chapter.name_arabic ||
-            chapter.name_complex ||
-            chapter.name_simple ||
-            ("السورة " + chapter.id);
-
-          surahSelect.appendChild(option);
-        });
-
-      } catch (error) {
-        surahSelect.innerHTML =
-          '<option value="">تعذر تحميل السور</option>';
-      }
+      const data=await fetchJSON(API_BASE+"/chapters?language=ar");
+      state.chapters=getArray(data,"chapters");
+      surahSelect.innerHTML="";
+      state.chapters.forEach(chapter=>{
+        const option=document.createElement("option");
+        option.value=chapter.id;
+        option.textContent=getChapterName(chapter.id);
+        surahSelect.appendChild(option);
+      });
     }
 
-    function renderPage(data) {
-      const verses = Array.isArray(data.verses)
-        ? data.verses
-        : [];
-
-      state.verses = verses;
-      state.selectedWord = null;
-
-      if (!verses.length) {
-        mushafContent.innerHTML =
-          '<div class="empty-message">لا توجد آيات متاحة لهذه الصفحة.</div>';
-        return;
-      }
-
-      const firstVerse = verses[0];
-      const chapterId = firstVerse.chapter_id ||
-        Number(String(firstVerse.verse_key).split(":")[0]);
-
-      const juzNumber = firstVerse.juz_number || 1;
-
-      document.getElementById("currentSurah").textContent =
-        getChapterName(chapterId);
-
-      document.getElementById("currentPage").textContent =
-        "الصفحة " + state.page;
-
-      document.getElementById("currentJuz").textContent =
-        "الجزء " + juzNumber;
-
-      document.getElementById("pageIndicator").textContent =
-        state.page + " / 604";
-
-      pageSelect.value = String(state.page);
-
-      updateJuzSelector(juzNumber);
-
-      const lines = new Map();
-
-      verses.forEach(verse => {
-        const words = Array.isArray(verse.words)
-          ? verse.words
-          : [];
-
-        words.forEach(word => {
-          const lineNumber = word.line_number || 0;
-
-          if (!lines.has(lineNumber)) {
-            lines.set(lineNumber, []);
-          }
-
-          lines.get(lineNumber).push({
-            ...word,
-            verseKey: verse.verse_key,
-            verseNumber: verse.verse_number
-          });
-        });
-      });
-
-      const sortedLines = [...lines.entries()].sort(
-        (a, b) => Number(a[0]) - Number(b[0])
+    function getVerseKey(verse) {
+      return verse.verse_key||(
+        verse.chapter_id&&verse.verse_number
+          ?verse.chapter_id+":"+verse.verse_number
+          :""
       );
-
-      let html = '<div class="mushaf-lines">';
-
-      sortedLines.forEach(([lineNumber, words]) => {
-        html += '<div class="quran-line" data-line="' +
-          escapeHTML(lineNumber) + '">';
-
-        words.forEach(word => {
-          if (word.char_type_name === "end") {
-            html += '<span class="verse-end" aria-label="نهاية الآية">' +
-              escapeHTML(word.text_uthmani || word.text || "۞") +
-              '</span>';
-            return;
-          }
-
-          html += `
-            <button
-              type="button"
-              class="quran-word"
-              data-word-id="${escapeHTML(word.id)}"
-              aria-label="كلمة من الآية ${escapeHTML(word.verseKey)}"
-            >${escapeHTML(word.text_uthmani || word.text || "")}</button>
-          `;
-        });
-
-        html += '</div>';
-      });
-
-      html += '</div>';
-
-      html += `
-        <div class="word-details" id="wordDetails">
-          <h3 id="wordTitle"></h3>
-          <div id="wordInformation"></div>
-        </div>
-      `;
-
-      mushafContent.innerHTML = html;
-
-      mushafContent.querySelectorAll(".quran-word").forEach(button => {
-        button.addEventListener("click", () => {
-          const word = findWord(button.dataset.wordId);
-
-          if (word) {
-            showWordDetails(word, button);
-          }
-        });
-      });
-
-      document.getElementById("previousPage").disabled =
-        state.page <= 1;
-
-      document.getElementById("nextPage").disabled =
-        state.page >= 604;
-
-      updateSurahSelector(chapterId);
     }
 
-    function findWord(wordId) {
-      for (const verse of state.verses) {
-        const words = verse.words || [];
-
-        const found = words.find(
-          word => String(word.id) === String(wordId)
-        );
-
-        if (found) {
-          return found;
-        }
-      }
-
-      return null;
-    }
-
-    function showWordDetails(word, button) {
-      document.querySelectorAll(".quran-word.selected").forEach(item => {
-        item.classList.remove("selected");
-      });
-
-      button.classList.add("selected");
-
-      state.selectedWord = word;
-
-      const details = document.getElementById("wordDetails");
-      const title = document.getElementById("wordTitle");
-      const information = document.getElementById("wordInformation");
-
-      if (!details || !title || !information) return;
-
-      title.textContent = word.text_uthmani || word.text || "";
-
-      const translation = word.translation || {};
-      const transliteration = word.transliteration || {};
-
-      let html = `
-        <div class="detail-row">
-          <span class="detail-label">رقم الكلمة: </span>
-          ${escapeHTML(word.position || "—")}
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">الآية: </span>
-          ${escapeHTML(findVerseKey(word.id))}
-        </div>
-      `;
-
-      if (translation.text) {
-        html += `
-          <div class="detail-row">
-            <span class="detail-label">الترجمة: </span>
-            ${escapeHTML(translation.text)}
-            <span class="detail-label">
-              (${escapeHTML(translation.language_name || "")})
-            </span>
-          </div>
-        `;
-      }
-
-      if (transliteration.text) {
-        html += `
-          <div class="detail-row">
-            <span class="detail-label">النطق اللاتيني: </span>
-            ${escapeHTML(transliteration.text)}
-          </div>
-        `;
-      }
-
-      html += `
-        <div class="detail-row">
-          <span class="detail-label">رقم السطر: </span>
-          ${escapeHTML(word.line_number || "—")}
-        </div>
-      `;
-
-      information.innerHTML = html;
-      details.classList.add("show");
-
-      document.getElementById("sideContent").textContent =
-        "تم اختيار الكلمة. يمكنك الاطلاع على بياناتها وترجمتها المتاحة هنا.";
-    }
-
-    function findVerseKey(wordId) {
-      for (const verse of state.verses) {
-        if ((verse.words || []).some(
-          word => String(word.id) === String(wordId)
-        )) {
-          return verse.verse_key || "—";
-        }
-      }
-
-      return "—";
-    }
-
-    function updateJuzSelector(currentJuz) {
-      if (!juzSelect.options.length ||
-          juzSelect.options.length !== 30) {
-        juzSelect.innerHTML = "";
-
-        for (let i = 1; i <= 30; i++) {
-          const option = document.createElement("option");
-          option.value = i;
-          option.textContent = "الجزء " + i;
-          juzSelect.appendChild(option);
-        }
-      }
-
-      juzSelect.value = String(currentJuz);
+    function getVerseNumber(verse) {
+      const key=getVerseKey(verse);
+      return Number(verse.verse_number||key.split(":")[1]||0);
     }
 
     function updateSurahSelector(chapterId) {
-      if (chapterId && state.chapters.length) {
-        surahSelect.value = String(chapterId);
+      if(chapterId&&state.chapters.length) {
+        surahSelect.value=String(chapterId);
       }
     }
 
-    async function loadPage(pageNumber) {
-      const page = Number(pageNumber);
+    function updateJuzDisplay(juz) {
+      juzSelect.value=String(juz||1);
+      document.getElementById("currentJuz").textContent="الجزء "+(juz||1);
+    }
 
-      if (!Number.isInteger(page) || page < 1 || page > 604) {
+    async function loadJuzData(juz) {
+      if(state.juzCache.has(juz)) return state.juzCache.get(juz);
+      const data=await fetchJSON(API_BASE+"/juz/"+juz+"?language=ar&per_page=300");
+      const verses=getArray(data,"verses");
+      state.juzCache.set(juz,verses);
+      return verses;
+    }
+
+    async function populateRubSelector(juz) {
+      rubSelect.disabled=true;
+      rubSelect.innerHTML='<option value="">جاري تحميل الأرباع...</option>';
+
+      try {
+        const verses=await loadJuzData(juz);
+        const rubs=[...new Set(
+          verses.map(v=>Number(v.rub_el_hizb_number)).filter(n=>Number.isInteger(n)&&n>0)
+        )].sort((a,b)=>a-b);
+
+        rubSelect.innerHTML="";
+        if(!rubs.length) {
+          rubSelect.innerHTML='<option value="">لا توجد بيانات أرباع لهذا الجزء</option>';
+          return;
+        }
+
+        rubs.forEach(rub=>{
+          const option=document.createElement("option");
+          option.value=rub;
+          option.textContent="الربع رقم "+rub;
+          rubSelect.appendChild(option);
+        });
+
+        const currentRub=state.verses[0]?.rub_el_hizb_number;
+        if(currentRub&&rubs.includes(Number(currentRub))) {
+          rubSelect.value=String(currentRub);
+        }
+
+        rubSelect.disabled=false;
+      } catch(error) {
+        rubSelect.innerHTML='<option value="">تعذر تحميل الأرباع</option>';
+      }
+    }
+
+    function sanitizeTajweedHTML(input) {
+      const allowedClasses=new Set([
+        "ham_wasl","slnt","laam_shamsiyah","madda_normal",
+        "madda_permissible","madda_necessary","madda_obligatory",
+        "qalaqah","ikhafa","idgham_ghunnah","idgham_wo_ghunnah",
+        "iqlab","ghunnah","idgham_shafawi","ikhafa_shafawi"
+      ]);
+
+      const parser=new DOMParser();
+      const doc=parser.parseFromString("<div>"+String(input||"")+"</div>","text/html");
+      const root=doc.body.firstElementChild;
+
+      function cleanNode(node) {
+        if(node.nodeType===Node.TEXT_NODE) {
+          return escapeHTML(node.nodeValue);
+        }
+
+        if(node.nodeType!==Node.ELEMENT_NODE) return "";
+
+        const tag=node.tagName.toLowerCase();
+        const children=[...node.childNodes].map(cleanNode).join("");
+
+        if(tag==="tajweed") {
+          const classes=[...node.classList].filter(c=>allowedClasses.has(c));
+          if(!classes.length) return children;
+          return '<span class="'+classes.join(" ")+'">'+children+"</span>";
+        }
+
+        if(tag==="span"&&node.classList.contains("end")) {
+          return '<span class="verse-end">۞</span>';
+        }
+
+        return children;
+      }
+
+      return [...root.childNodes].map(cleanNode).join("");
+    }
+
+    function getTajweedText(verse) {
+      return verse.text_uthmani_tajweed||verse.text_tajweed||"";
+    }
+
+    async function loadTajweedPage(page) {
+      try {
+        const data=await fetchJSON(API_BASE+"/tajweed/pages/"+page+"?language=ar");
+        state.tajweedVerses=getArray(data,"verses");
+        document.getElementById("tajweedStatus").textContent=
+          state.tajweedVerses.length?"أحكام التجويد متاحة":"لم تتوفر بيانات التجويد لهذه الصفحة";
+      } catch(error) {
+        state.tajweedVerses=[];
+        document.getElementById("tajweedStatus").textContent="تعذر تحميل ألوان التجويد";
+      }
+    }
+
+    function getTajweedVerse(key) {
+      return state.tajweedVerses.find(v=>getVerseKey(v)===key);
+    }
+
+    function renderVerse(verse) {
+      const key=getVerseKey(verse);
+      const number=getVerseNumber(verse);
+      const tajweedVerse=getTajweedVerse(key);
+      const tajweedText=getTajweedText(tajweedVerse||{});
+
+      let textHTML="";
+      if(state.tajweedEnabled&&tajweedText) {
+        textHTML=sanitizeTajweedHTML(tajweedText);
+      } else {
+        textHTML=escapeHTML(verse.text_uthmani||verse.text||"");
+      }
+
+      const words=Array.isArray(verse.words)?verse.words:[];
+      const wordButtons=words.filter(w=>w.char_type_name!=="end").map(word=>{
+        const wordText=word.text_uthmani||word.text||"";
+        return '<button type="button" class="word-chip" data-word-id="'+
+          escapeHTML(word.id)+'">'+escapeHTML(wordText)+'</button>';
+      }).join("");
+
+      return `
+        <span class="quran-verse" data-verse-key="${escapeHTML(key)}" tabindex="0" role="button" aria-label="الآية ${escapeHTML(key)}">
+          <span class="verse-text tajweed-text">${textHTML}</span>
+          <span class="verse-end" aria-label="رقم الآية">${number}</span>
+        </span>
+        <div class="verse-words" data-words-for="${escapeHTML(key)}">
+          <div style="font-size:12px;color:#7A817A;margin-bottom:7px">اختاري كلمة لعرض بياناتها:</div>
+          ${wordButtons||"لا تتوفر بيانات الكلمات لهذه الآية."}
+        </div>
+      `;
+    }
+
+    function renderPage(data) {
+      const verses=getArray(data,"verses");
+      state.verses=verses;
+      state.selectedWord=null;
+
+      if(!verses.length) {
+        mushafContent.innerHTML='<div class="empty-message">لا توجد آيات متاحة لهذه الصفحة.</div>';
         return;
       }
 
-      state.page = page;
+      const first=verses[0];
+      const chapterId=first.chapter_id||Number(getVerseKey(first).split(":")[0]);
+      const juz=first.juz_number||1;
 
-      mushafContent.innerHTML = `
-        <div class="loading">
-          <span class="loading-dot"></span>
-          جاري تحميل الصفحة ${page}...
-        </div>
+      document.getElementById("currentSurah").textContent=getChapterName(chapterId);
+      document.getElementById("currentPage").textContent="الصفحة "+state.page;
+      document.getElementById("pageIndicator").textContent=state.page+" / 604";
+      pageSelect.value=String(state.page);
+
+      updateJuzDisplay(juz);
+      updateSurahSelector(chapterId);
+
+      const basmalaNeeded=chapterId!==1&&chapterId!==9&&
+        Number(first.verse_number||1)===1;
+
+      let html=basmalaNeeded
+        ?'<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>'
+        :"";
+
+      html+='<div class="memorization-note">وضع اختبار الحفظ مفعل: نص الآيات مخفي وأرقامها ظاهرة.</div>';
+      html+='<div class="mushaf-lines">';
+      verses.forEach(verse=>{html+=renderVerse(verse);});
+      html+="</div>";
+      html+='<div class="word-details" id="wordDetails"><h3 id="wordTitle"></h3><div id="wordInformation"></div></div>';
+
+      mushafContent.innerHTML=html;
+      mushafContent.classList.toggle("memorization-mode",state.memorization);
+
+      document.getElementById("previousPage").disabled=state.page<=1;
+      document.getElementById("nextPage").disabled=state.page>=604;
+
+      mushafContent.querySelectorAll(".quran-verse").forEach(element=>{
+        const activate=()=>{
+          const key=element.dataset.verseKey;
+          const wordsBox=mushafContent.querySelector('[data-words-for="'+CSS.escape(key)+'"]');
+          if(wordsBox) wordsBox.classList.toggle("show");
+          document.getElementById("sideContent").textContent=
+            "الآية "+key+" — اختاري إحدى كلماتها لعرض البيانات المتاحة.";
+        };
+        element.addEventListener("click",activate);
+        element.addEventListener("keydown",event=>{
+          if(event.key==="Enter"||event.key===" ") {
+            event.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      mushafContent.querySelectorAll(".word-chip").forEach(button=>{
+        button.addEventListener("click",()=>{
+          const word=findWord(button.dataset.wordId);
+          if(word) showWordDetails(word,button);
+        });
+      });
+
+      populateRubSelector(juz);
+      document.getElementById("tajweedButton").classList.toggle("active",state.tajweedEnabled);
+      document.getElementById("memorizationButton").classList.toggle("active",state.memorization);
+    }
+
+    function findWord(wordId) {
+      for(const verse of state.verses) {
+        const found=(verse.words||[]).find(w=>String(w.id)===String(wordId));
+        if(found) return {word:found,verse};
+      }
+      return null;
+    }
+
+    function showWordDetails(result,button) {
+      const {word,verse}=result;
+      document.querySelectorAll(".word-chip.selected").forEach(item=>item.classList.remove("selected"));
+      button.classList.add("selected");
+      state.selectedWord=word;
+
+      const details=document.getElementById("wordDetails");
+      const title=document.getElementById("wordTitle");
+      const information=document.getElementById("wordInformation");
+      if(!details||!title||!information) return;
+
+      title.textContent=word.text_uthmani||word.text||"";
+      const translation=word.translation||{};
+      const transliteration=word.transliteration||{};
+
+      let html=`
+        <div class="detail-row"><span class="detail-label">رقم الكلمة: </span>${escapeHTML(word.position||"—")}</div>
+        <div class="detail-row"><span class="detail-label">الآية: </span>${escapeHTML(getVerseKey(verse))}</div>
       `;
 
+      if(translation.text) {
+        html+='<div class="detail-row"><span class="detail-label">الترجمة: </span>'+
+          escapeHTML(translation.text)+" "+
+          escapeHTML(translation.language_name||"")+"</div>";
+      }
+
+      if(transliteration.text) {
+        html+='<div class="detail-row"><span class="detail-label">النطق اللاتيني: </span>'+
+          escapeHTML(transliteration.text)+"</div>";
+      }
+
+      html+='<div class="detail-row"><span class="detail-label">رقم السطر: </span>'+
+        escapeHTML(word.line_number||"—")+"</div>";
+
+      information.innerHTML=html;
+      details.classList.add("show");
+      document.getElementById("sideContent").textContent=
+        "تم اختيار الكلمة. البيانات المعروضة هي البيانات المتاحة من مصدر المصحف.";
+    }
+
+    async function loadPage(pageNumber) {
+      const page=Number(pageNumber);
+      if(!Number.isInteger(page)||page<1||page>604) return;
+
+      const request=++state.requestNumber;
+      state.page=page;
+      mushafContent.innerHTML='<div class="loading"><span class="loading-dot"></span> جاري تحميل الصفحة '+page+'...</div>';
+
       try {
-        const data = await fetchJSON(
-          API_BASE + "/pages/" + page + "?language=ar"
-        );
+        const [pageData]=await Promise.all([
+          fetchJSON(API_BASE+"/pages/"+page+"?language=ar&mushaf=5&words=true")
+            .catch(()=>fetchJSON(API_BASE+"/pages/"+page+"?language=ar")),
+          loadTajweedPage(page)
+        ]);
 
-        renderPage(data);
-
-      } catch (error) {
-        mushafContent.innerHTML = `
+        if(request!==state.requestNumber) return;
+        renderPage(pageData);
+      } catch(error) {
+        if(request!==state.requestNumber) return;
+        mushafContent.innerHTML=`
           <div class="error-message">
             تعذر تحميل الصفحة حاليًا.
-            <br>
-            ${escapeHTML(error.message)}
-            <br>
-            <button class="retry-button" id="retryPage">إعادة المحاولة</button>
-          </div>
-        `;
-
-        document.getElementById("retryPage").addEventListener(
-          "click",
-          () => loadPage(page)
-        );
+            <br>${escapeHTML(error.message)}
+            <br><button class="retry-button" id="retryPage">إعادة المحاولة</button>
+          </div>`;
+        document.getElementById("retryPage").addEventListener("click",()=>loadPage(page));
       }
     }
 
     async function goToSurah(chapterId) {
-      if (!chapterId) return;
-
-      mushafContent.innerHTML = `
-        <div class="loading">جاري تحديد بداية السورة...</div>
-      `;
+      if(!chapterId) return;
+      mushafContent.innerHTML='<div class="loading">جاري تحديد بداية السورة...</div>';
 
       try {
-        const data = await fetchJSON(
-          API_BASE + "/verses/" + chapterId + "?language=ar"
-        );
-
-        const verses = Array.isArray(data.verses)
-          ? data.verses
-          : [];
-
-        if (!verses.length || !verses[0].page_number) {
+        const data=await fetchJSON(API_BASE+"/verses/"+chapterId+"?language=ar&per_page=1");
+        const verses=getArray(data,"verses");
+        if(!verses.length||!verses[0].page_number) {
           throw new Error("لم يتم العثور على الصفحة الأولى للسورة.");
         }
-
         await loadPage(verses[0].page_number);
+      } catch(error) {
+        mushafContent.innerHTML='<div class="error-message">تعذر الانتقال إلى السورة.<br>'+
+          escapeHTML(error.message)+"</div>";
+      }
+    }
 
-      } catch (error) {
-        mushafContent.innerHTML = `
-          <div class="error-message">
-            تعذر الانتقال إلى السورة.
-            <br>
-            ${escapeHTML(error.message)}
-          </div>
-        `;
+    async function goToJuz(juz) {
+      if(!juz) return;
+      mushafContent.innerHTML='<div class="loading">جاري تحديد بداية الجزء...</div>';
+
+      try {
+        const verses=await loadJuzData(juz);
+        const first=verses.find(v=>v.page_number);
+        if(!first) throw new Error("لم يتم العثور على بداية الجزء.");
+        await loadPage(first.page_number);
+      } catch(error) {
+        mushafContent.innerHTML='<div class="error-message">تعذر الانتقال للجزء.<br>'+
+          escapeHTML(error.message)+"</div>";
+      }
+    }
+
+    async function goToRub(rub) {
+      if(!rub) return;
+      mushafContent.innerHTML='<div class="loading">جاري تحديد موضع الربع...</div>';
+
+      try {
+        let verses=state.rubCache.get(Number(rub));
+        if(!verses) {
+          const data=await fetchJSON(API_BASE+"/rub/"+rub+"?language=ar&per_page=300");
+          verses=getArray(data,"verses");
+          state.rubCache.set(Number(rub),verses);
+        }
+
+        const first=verses.find(v=>v.page_number);
+        if(!first) throw new Error("لم يتم العثور على بداية الربع.");
+        await loadPage(first.page_number);
+      } catch(error) {
+        mushafContent.innerHTML='<div class="error-message">تعذر الانتقال للربع.<br>'+
+          escapeHTML(error.message)+"</div>";
       }
     }
 
     function setSidePanel(panel) {
-      state.selectedPanel = panel;
-
-      document.querySelectorAll(".side-tab").forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.panel === panel
-        );
+      state.selectedPanel=panel;
+      document.querySelectorAll(".side-tab").forEach(button=>{
+        button.classList.toggle("active",button.dataset.panel===panel);
       });
 
-      const content = document.getElementById("sideContent");
-
-      const messages = {
-        meanings:
-          "اضغطي على أي كلمة في المصحف لعرض بياناتها ومعناها المتاح.",
-        tafsir:
-          "مساحة التفسير ستُربط بمصدر التفسير المعتمد بعد تجهيز بياناته.",
-        reflection:
-          "هنا ستظهر الوقفات التدبرية المرتبطة بآيات الصفحة.",
-        actions:
-          "هنا ستظهر الأعمال والفوائد المستفادة من الآيات."
+      const messages={
+        meanings:"اضغطي على آية ثم اختاري كلمة منها لعرض بيانات الكلمة المتاحة.",
+        tafsir:"التفسير لم يتم ربطه بمصدر معتمد حتى الآن.",
+        reflection:"الوقفات التدبرية لم يتم ربط محتواها بعد.",
+        actions:"قسم العمل بالآيات لم يتم ربط محتواه بعد."
       };
 
-      content.textContent = messages[panel] || "";
+      document.getElementById("sideContent").textContent=messages[panel]||"";
     }
 
-    pageSelect.addEventListener("change", event => {
-      loadPage(event.target.value);
+    function normalizeAudioURL(url) {
+      if(!url) return "";
+      if(url.startsWith("//")) return "https:"+url;
+      if(url.startsWith("/")) return "https://verses.quran.foundation"+url;
+      return url;
+    }
+
+    function extractRecitations(data) {
+      return getArray(data,"recitations");
+    }
+
+    async function loadRecitations() {
+      const select=document.getElementById("readerSelect");
+      try {
+        const data=await fetchJSON(API_BASE+"/recitations?language=ar");
+        state.recitations=extractRecitations(data);
+
+        select.innerHTML="";
+        if(!state.recitations.length) {
+          select.innerHTML='<option value="">لا توجد قائمة قراء متاحة</option>';
+          return;
+        }
+
+        state.recitations.forEach(recitation=>{
+          const option=document.createElement("option");
+          option.value=recitation.id;
+          option.textContent=recitation.reciter_name||recitation.name||recitation.translated_name?.name||("القارئ "+recitation.id);
+          select.appendChild(option);
+        });
+
+        await loadSurahAudio();
+      } catch(error) {
+        select.innerHTML='<option value="">تعذر تحميل القراء</option>';
+        document.getElementById("audioStatus").textContent="تعذر تحميل قائمة القراء.";
+      }
+    }
+
+    function extractAudioFiles(data) {
+      let files=getArray(data,"audio_files");
+      if(!files.length) files=getArray(data,"files");
+      return files.map(file=>({
+        ...file,
+        verse_key:file.verse_key||file.verseKey||"",
+        audio_url:normalizeAudioURL(file.audio_url||file.url||file.path||"")
+      })).filter(file=>file.verse_key&&file.audio_url);
+    }
+
+    async function loadSurahAudio() {
+      const recitationId=document.getElementById("readerSelect").value;
+      const currentVerse=state.verses[0];
+      const chapterId=currentVerse
+        ?Number(getVerseKey(currentVerse).split(":")[0])
+        :Number(surahSelect.value);
+
+      if(!recitationId||!chapterId) return;
+
+      state.audioReady=false;
+      state.audioFiles=[];
+      state.currentChapter=chapterId;
+      document.getElementById("audioStatus").textContent="جاري تحميل ملفات السورة...";
+
+      try {
+        let page=1;
+        let allFiles=[];
+        let keepGoing=true;
+
+        while(keepGoing&&page<=20) {
+          const data=await fetchJSON(
+            API_BASE+"/recitations/"+recitationId+"/chapters/"+chapterId+
+            "?language=ar&per_page=50&page="+page
+          );
+
+          const files=extractAudioFiles(data);
+          allFiles=allFiles.concat(files);
+
+          const pagination=data.pagination||data.meta?.pagination||{};
+          const totalPages=Number(pagination.total_pages||0);
+          const nextPage=Boolean(pagination.next_page);
+
+          if(totalPages) keepGoing=page<totalPages;
+          else if(nextPage) keepGoing=true;
+          else keepGoing=files.length>=50;
+
+          if(!files.length) keepGoing=false;
+          page++;
+        }
+
+        const unique=new Map();
+        allFiles.forEach(file=>unique.set(file.verse_key,file));
+        state.audioFiles=[...unique.values()].sort((a,b)=>{
+          const [ac,av]=a.verse_key.split(":").map(Number);
+          const [bc,bv]=b.verse_key.split(":").map(Number);
+          return ac-bc||av-bv;
+        });
+
+        if(!state.audioFiles.length) {
+          throw new Error("لم تصل ملفات صوتية لهذه السورة.");
+        }
+
+        state.audioReady=true;
+        state.audioIndex=0;
+        state.audioRepeatRemaining=Number(document.getElementById("repeatCount").value);
+        document.getElementById("audioStatus").textContent=
+          "تم تحميل "+state.audioFiles.length+" ملفًا صوتيًا. اختاري تشغيل.";
+        setAudioIndexForCurrentPage();
+      } catch(error) {
+        state.audioReady=false;
+        document.getElementById("audioStatus").textContent=
+          "تعذر تجهيز التلاوة: "+error.message;
+      }
+    }
+
+    function setAudioIndexForCurrentPage() {
+      if(!state.audioFiles.length||!state.verses.length) return;
+      const firstKey=getVerseKey(state.verses[0]);
+      const index=state.audioFiles.findIndex(f=>f.verse_key===firstKey);
+      if(index>=0) state.audioIndex=index;
+    }
+
+    function highlightPlayingVerse(key) {
+      document.querySelectorAll(".quran-verse.playing").forEach(el=>el.classList.remove("playing"));
+      const element=document.querySelector('.quran-verse[data-verse-key="'+CSS.escape(key)+'"]');
+      if(element) {
+        element.classList.add("playing");
+        element.scrollIntoView({behavior:"smooth",block:"nearest"});
+      }
+    }
+
+    function getCurrentAudioFile() {
+      return state.audioFiles[state.audioIndex]||null;
+    }
+
+    function playCurrentAudio() {
+      const file=getCurrentAudioFile();
+      if(!file) {
+        document.getElementById("audioStatus").textContent="لا يوجد ملف صوتي محدد.";
+        return;
+      }
+
+      audio.src=file.audio_url;
+      audio.playbackRate=Number(document.getElementById("audioSpeed").value);
+      audio.play().then(()=>{
+        document.getElementById("playAudio").textContent="إيقاف مؤقت";
+        highlightPlayingVerse(file.verse_key);
+        document.getElementById("audioStatus").textContent="تُتلى الآية "+file.verse_key;
+      }).catch(()=>{
+        document.getElementById("audioStatus").textContent="تعذر تشغيل الملف الصوتي. حاولي مرة أخرى.";
+      });
+    }
+
+    function isInsideRepeatRange(file) {
+      if(state.repeatStart===null||state.repeatEnd===null) return true;
+      const number=Number(file.verse_key.split(":")[1]);
+      return number>=state.repeatStart&&number<=state.repeatEnd;
+    }
+
+    function advanceAudio() {
+      if(!state.audioFiles.length) return;
+
+      const next=state.audioIndex+1;
+      const nextFile=state.audioFiles[next];
+
+      if(state.repeatStart!==null&&state.repeatEnd!==null) {
+        if(!nextFile||!isInsideRepeatRange(nextFile)) {
+          if(state.audioRepeatRemaining===0||state.audioRepeatRemaining>1) {
+            if(state.audioRepeatRemaining>1) state.audioRepeatRemaining--;
+            const startIndex=state.audioFiles.findIndex(f=>
+              Number(f.verse_key.split(":")[1])===state.repeatStart
+            );
+            if(startIndex>=0) {
+              state.audioIndex=startIndex;
+              playCurrentAudio();
+              return;
+            }
+          }
+          audio.pause();
+          document.getElementById("playAudio").textContent="تشغيل";
+          document.getElementById("audioStatus").textContent="انتهى نطاق التكرار.";
+          return;
+        }
+      }
+
+      if(next>=state.audioFiles.length) {
+        audio.pause();
+        document.getElementById("playAudio").textContent="تشغيل";
+        document.getElementById("audioStatus").textContent="انتهت تلاوة السورة.";
+        return;
+      }
+
+      state.audioIndex=next;
+      playCurrentAudio();
+    }
+
+    function moveAudio(direction) {
+      if(!state.audioReady) return;
+      state.audioIndex=Math.max(0,Math.min(state.audioFiles.length-1,state.audioIndex+direction));
+      state.audioRepeatRemaining=Number(document.getElementById("repeatCount").value);
+      playCurrentAudio();
+    }
+
+    function applyRepeatRange() {
+      const start=Number(document.getElementById("repeatStart").value);
+      const end=Number(document.getElementById("repeatEnd").value);
+
+      if(!start||!end||start>end) {
+        document.getElementById("audioStatus").textContent="اكتبي رقم آية صحيحًا للبداية والنهاية.";
+        return;
+      }
+
+      const first=state.audioFiles.findIndex(f=>Number(f.verse_key.split(":")[1])===start);
+      const last=state.audioFiles.findIndex(f=>Number(f.verse_key.split(":")[1])===end);
+
+      if(first<0||last<0||first>last) {
+        document.getElementById("audioStatus").textContent="النطاق غير متاح ضمن الملفات المحملة.";
+        return;
+      }
+
+      state.repeatStart=start;
+      state.repeatEnd=end;
+      state.audioIndex=first;
+      state.audioRepeatRemaining=Number(document.getElementById("repeatCount").value);
+      document.getElementById("audioStatus").textContent="تم تحديد التكرار من الآية "+start+" إلى "+end+".";
+    }
+
+    pageSelect.addEventListener("change",event=>loadPage(event.target.value));
+    surahSelect.addEventListener("change",event=>goToSurah(event.target.value));
+    juzSelect.addEventListener("change",event=>goToJuz(Number(event.target.value)));
+    rubSelect.addEventListener("change",event=>goToRub(Number(event.target.value)));
+
+    document.getElementById("previousPage").addEventListener("click",()=>loadPage(state.page-1));
+    document.getElementById("nextPage").addEventListener("click",()=>loadPage(state.page+1));
+
+    document.querySelectorAll(".side-tab").forEach(button=>{
+      button.addEventListener("click",()=>setSidePanel(button.dataset.panel));
     });
 
-    surahSelect.addEventListener("change", event => {
-      goToSurah(event.target.value);
+    document.getElementById("memorizationButton").addEventListener("click",()=>{
+      state.memorization=!state.memorization;
+      mushafContent.classList.toggle("memorization-mode",state.memorization);
+      document.getElementById("memorizationButton").classList.toggle("active",state.memorization);
     });
 
-    juzSelect.addEventListener("change", event => {
-      const selectedJuz = Number(event.target.value);
+    document.getElementById("tajweedButton").addEventListener("click",()=>{
+      state.tajweedEnabled=!state.tajweedEnabled;
+      document.getElementById("tajweedButton").classList.toggle("active",state.tajweedEnabled);
+      if(state.verses.length) renderPage({verses:state.verses});
+    });
 
-      if (!selectedJuz) return;
+    document.getElementById("readerSelect").addEventListener("change",loadSurahAudio);
 
-      const verse = state.verses.find(
-        item => Number(item.juz_number) === selectedJuz
-      );
-
-      if (verse && verse.page_number) {
-        loadPage(verse.page_number);
-      } else {
-        document.getElementById("sideContent").textContent =
-          "اختيار الجزء " + selectedJuz +
-          " سيتم ربطه بجدول بدايات الأجزاء الكامل.";
+    document.getElementById("playAudio").addEventListener("click",()=>{
+      if(!state.audioReady) {
+        document.getElementById("audioStatus").textContent="اختاري قارئًا وانتظري تحميل الملفات أولًا.";
+        return;
+      }
+      if(audio.paused) playCurrentAudio();
+      else {
+        audio.pause();
+        document.getElementById("playAudio").textContent="تشغيل";
       }
     });
 
-    document.getElementById("previousPage").addEventListener(
-      "click",
-      () => loadPage(state.page - 1)
-    );
+    document.getElementById("previousAudio").addEventListener("click",()=>moveAudio(-1));
+    document.getElementById("nextAudio").addEventListener("click",()=>moveAudio(1));
+    document.getElementById("applyRepeat").addEventListener("click",applyRepeatRange);
 
-    document.getElementById("nextPage").addEventListener(
-      "click",
-      () => loadPage(state.page + 1)
-    );
+    document.getElementById("audioSpeed").addEventListener("change",event=>{
+      audio.playbackRate=Number(event.target.value);
+    });
 
-    document.querySelectorAll(".side-tab").forEach(button => {
-      button.addEventListener("click", () => {
-        setSidePanel(button.dataset.panel);
-      });
+    document.getElementById("repeatCount").addEventListener("change",event=>{
+      state.audioRepeatRemaining=Number(event.target.value);
+    });
+
+    audio.addEventListener("ended",advanceAudio);
+
+    audio.addEventListener("timeupdate",()=>{
+      if(audio.duration) {
+        document.getElementById("audioProgress").value=
+          Math.round((audio.currentTime/audio.duration)*100);
+      }
+    });
+
+    document.getElementById("audioProgress").addEventListener("input",event=>{
+      if(audio.duration) audio.currentTime=(Number(event.target.value)/100)*audio.duration;
     });
 
     async function initialize() {
       buildPageSelector();
-      await loadChapters();
+      try {
+        await loadChapters();
+      } catch(error) {
+        surahSelect.innerHTML='<option value="">تعذر تحميل السور</option>';
+      }
+
       await loadPage(1);
+      loadRecitations();
     }
 
     initialize();
   </script>
-
 </body>
 </html>
