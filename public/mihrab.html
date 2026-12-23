@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073F38">
+  <meta name="description" content="محرابك في أوّاب: مساحة للذكر والأذكار والمناجاة.">
+  <title>محرابك | أوّاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#073F38;--emerald:#0B6658;--gold:#C9A45F;--ivory:#F6F0E4;--cream:#FBF9F4;--text:#183D35;--muted:#718078;--white:#fff;--line:rgba(201,164,95,.3);--shadow:0 12px 32px rgba(7,63,56,.07)}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--cream);color:var(--text);font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.9}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(7,63,56,.97);backdrop-filter:blur(12px);color:var(--ivory);padding:14px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+    .brand{font-size:25px;font-weight:700;color:var(--gold)}
+    .top-links{display:flex;gap:22px;font-size:14px}
+    .top-links a:hover{color:var(--gold)}
+    main{width:min(1120px,calc(100% - 34px));margin:auto}
+    .hero{text-align:center;padding:54px 12px 25px}
+    .eyebrow{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:8px}
+    h1{color:var(--green);font-size:clamp(32px,5vw,46px);margin:0 0 8px;line-height:1.5}
+    .hero-subtitle{color:var(--muted);margin:0 auto 22px;max-width:650px}
+    .main-verse{max-width:850px;margin:24px auto 0;padding:23px 20px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(135deg,#073F38,#0B6658);color:var(--ivory);box-shadow:var(--shadow)}
+    .main-verse .verse{font-family:"Amiri",serif;font-size:clamp(25px,4vw,34px);line-height:1.9;color:#F7EBD1}
+    .main-verse small{display:block;color:#E7D2A6;margin-top:6px}
+    .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 38px}
+    .door{border:1px solid var(--line);border-radius:18px;background:var(--white);padding:22px 14px;text-align:center;box-shadow:0 5px 18px rgba(7,63,56,.035);transition:.2s;min-width:0}
+    .door:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
+    .door-symbol{width:52px;height:52px;border-radius:16px;margin:0 auto 10px;background:var(--green);color:#EBD6A9;display:grid;place-items:center;font-size:25px}
+    .door strong{display:block;color:var(--green);font-size:16px}
+    .door span:last-child{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .panel{margin:0 0 42px;scroll-margin-top:90px}
+    .panel-head{text-align:center;margin-bottom:22px}
+    .panel-head h2{margin:0;color:var(--green);font-size:27px}
+    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+    .back-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:25px;background:#fff;padding:7px 15px;color:var(--green);font-size:13px;margin-bottom:15px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 6px 22px rgba(7,63,56,.035)}
+    .category-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+    .category-tab,.dhikr-choice{border:1px solid var(--line);background:#F8F4EB;color:var(--green);border-radius:24px;padding:8px 14px;font-size:13px;transition:.18s}
+    .category-tab.active,.dhikr-choice.active{background:var(--green);color:var(--ivory);border-color:var(--green)}
+    .azkar-list{display:grid;gap:13px}
+    .zekr-card{border:1px solid rgba(201,164,95,.25);border-radius:15px;background:#FFFEFB;padding:17px}
+    .zekr-text{font-family:"Amiri",serif;font-size:23px;line-height:2;color:var(--green);white-space:pre-line}
+    .zekr-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
+    .zekr-count{color:#80683E;background:#F5EEDC;border-radius:20px;padding:3px 10px}
+    .source-note{font-size:12px;color:var(--muted);margin-top:8px}
+    .notice{background:#F5F0E5;border-right:3px solid var(--gold);padding:12px 15px;border-radius:10px;color:#5D6D63;font-size:13px;margin-bottom:17px}
+    .tasbih-layout{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+    .choices-card h3,.counter-card h3{color:var(--green);font-size:17px;margin:0 0 13px}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .dhikr-choice{border-radius:12px;text-align:right;min-height:47px;padding:9px 11px}
+    .add-zekr{display:flex;gap:8px;margin-top:14px}
+    .add-zekr input,.target-input,.dua-field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#fffdf9;padding:10px 12px;color:var(--text);outline:none}
+    .add-zekr input:focus,.target-input:focus,.dua-field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(11,102,88,.08)}
+    .small-button{border:0;border-radius:11px;padding:9px 15px;background:var(--green);color:var(--ivory);white-space:nowrap}
+    .counter-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:390px;background:linear-gradient(155deg,#fffefa,#f4efe3)}
+    .selected-zekr{color:var(--green);font-family:"Amiri",serif;font-size:24px;line-height:1.8;min-height:48px;margin-bottom:8px;transition:background .2s}
+    .selected-zekr.pulse{animation:zekrPulse .55s ease}
+    @keyframes zekrPulse{0%{background:transparent}35%{background:#efe3c7}100%{background:transparent}}
+    .counter-number{font-size:54px;font-weight:700;line-height:1.3;color:var(--green);font-variant-numeric:tabular-nums}
+    .counter-caption{font-size:12px;color:var(--muted);margin:2px 0 14px}
+    .bead-button{width:176px;height:176px;border-radius:50%;border:7px solid #D6B979;background:radial-gradient(circle at 35% 28%,#176F60,#073F38 72%);color:#F8EBD0;box-shadow:inset 0 0 0 5px rgba(255,255,255,.1),0 12px 24px rgba(7,63,56,.2);display:grid;place-items:center;position:relative;transition:transform .12s,filter .12s;touch-action:manipulation}
+    .bead-button::before{content:"";position:absolute;inset:10px;border:1px solid rgba(240,217,167,.42);border-radius:50%}
+    .bead-button:active{transform:scale(.96);filter:brightness(1.12)}
+    .bead-button span{position:relative;font-size:19px;font-weight:600}
+    .target-row{display:flex;align-items:center;gap:8px;margin-top:15px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted)}
+    .target-input{width:88px;text-align:center;padding:6px}
+    .counter-actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap;justify-content:center}
+    .secondary-button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:8px 17px;font-size:13px}
+    .primary-button{border:0;border-radius:22px;background:var(--green);color:var(--ivory);padding:9px 19px;font-size:13px}
+    .progress-track{height:6px;width:min(270px,85%);border-radius:10px;background:#e8e1d2;margin-top:14px;overflow:hidden}
+    .progress-fill{height:100%;width:0;background:var(--gold);transition:width .2s}
+    .counter-status{min-height:25px;color:#8A7042;font-size:12px;margin-top:7px}
+    .duas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .dua-field{background:#FFFEFB;border:1px solid var(--line);border-radius:15px;padding:17px}
+    .dua-field h3{margin:0 0 4px;color:var(--green);font-size:16px}
+    .dua-field p{margin:0 0 10px;color:var(--muted);font-size:12px}
+    .dua-field textarea{min-height:120px;resize:vertical;line-height:1.9}
+    .save-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+    .saved-note{font-size:11px;color:var(--muted)}
+    .names-note{margin-top:18px;padding:17px;border-radius:15px;background:#F5F0E5;border:1px solid var(--line);font-size:13px;color:#566A60}
+    .names-note strong{color:var(--green)}
+    footer{margin-top:25px;background:#052F2A;color:rgba(255,255,255,.8);padding:26px 15px;text-align:center;font-size:13px;line-height:2}
+    footer strong{display:block;color:var(--gold);font-size:20px}
+    @media(max-width:850px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.tasbih-layout{grid-template-columns:1fr}.counter-card{min-height:350px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){main{width:calc(100% - 24px)}.topbar{padding:12px 16px}.top-links{gap:13px;font-size:12px}.hero{padding:37px 4px 18px}.main-verse{padding:18px 12px}.doors{gap:10px;margin:20px 0 30px}.door{padding:16px 9px}.door-symbol{width:45px;height:45px}.door strong{font-size:14px}.door span:last-child{font-size:11px}.card{padding:14px}.duas-grid{grid-template-columns:1fr}.counter-card{min-height:335px}.bead-button{width:158px;height:158px}.choices{grid-template-columns:1fr 1fr}.zekr-text{font-size:21px}}
+    @media(max-width:360px){.choices{grid-template-columns:1fr}.door strong{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="home.html">أوّاب</a>
+    <nav class="top-links" aria-label="التنقل الرئيسي">
+      <a href="home.html">الرئيسية</a>
+      <a href="library.html">المكتبة</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">مَسَاحَةٌ لِلذِّكْرِ وَالْمُنَاجَاة</div>
+      <h1>محرابك</h1>
+      <p class="hero-subtitle">مساحتك الهادئة للذكر، وتعلّم الأذكار، ومناجاة الله بما في قلبك.</p>
+      <div class="main-verse">
+        <div class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+        <small>سورة الرعد · الآية ٢٨</small>
+      </div>
+    </section>
+
+    <section class="doors" aria-label="أبواب محرابك">
+      <a class="door" href="section.html?section=dhikr">
+        <span class="door-symbol">✦</span><strong>دروس عن الذكر</strong><span>السلاسل العلمية والدروس المنفردة</span>
+      </a>
+      <button class="door" type="button" data-open-panel="azkar">
+        <span class="door-symbol">۞</span><strong>الأذكار</strong><span>أذكار الأوقات والأحوال</span>
+      </button>
+      <button class="door" type="button" data-open-panel="duas">
+        <span class="door-symbol">♡</span><strong>مناجاتك</strong><span>دعواتك وما ترجوه من الله</span>
+      </button>
+      <button class="door" type="button" data-open-panel="tasbih">
+        <span class="door-symbol">◉</span><strong>تسبيحاتك</strong><span>وردك من الذكر على طريقتك</span>
+      </button>
+    </section>
+
+    <section class="panel" id="azkarPanel" hidden>
+      <a class="back-link" href="#doors" data-back>← العودة إلى أبواب محرابك</a>
+      <div class="panel-head"><h2>الأذكار</h2><p>أذكار مأثورة من القرآن والسنة، مع بيان المصدر والعدد الوارد إن ثبت.</p></div>
+      <div class="card">
+        <div class="notice">نحرص على إيراد الأذكار الثابتة، ونذكر العدد حيث ورد بدليل. وما لم يثبت له عدد مخصوص نتركه دون تقييد. هذه مجموعة أولية قابلة للاستكمال والمراجعة، وليست حصرًا لكل ما ورد.</div>
+        <div class="category-tabs" id="azkarCategories"></div>
+        <div class="azkar-list" id="azkarList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tasbihPanel" hidden>
+      <a class="back-link" href="#doors" data-back>← العودة إلى أبواب محرابك</a>
+      <div class="panel-head"><h2>تسبيحاتك</h2><p>اختر ذكرك، واجعل لك وردًا تستطيع المحافظة عليه.</p></div>
+      <div class="notice" style="text-align:center">«أحب الأعمال إلى الله أدومها وإن قل» — متفق عليه.<br>حافظ على وردك من الذكر، ولو كان قليلًا.</div>
+      <div class="tasbih-layout">
+        <div class="card choices-card">
+          <h3>اختر الذكر</h3>
+          <div class="choices" id="dhikrChoices"></div>
+          <form class="add-zekr" id="addDhikrForm">
+            <input id="newDhikr" type="text" maxlength="140" placeholder="أضف ذكرًا آخر..." aria-label="ذكر جديد" required>
+            <button class="small-button" type="submit">إضافة</button>
+          </form>
+          <p class="source-note">يمكنك إضافة أذكارك الخاصة، وستبقى محفوظة على هذا الجهاز والمتصفح.</p>
+        </div>
+        <div class="card counter-card">
+          <h3>وردك الآن</h3>
+          <div class="selected-zekr" id="selectedDhikrText">سبحان الله</div>
+          <div class="counter-number" id="counterNumber" aria-live="polite">٠</div>
+          <div class="counter-caption">عدد مرات الذكر</div>
+          <button class="bead-button" id="countButton" type="button" aria-label="اضغط لزيادة عداد التسبيح"><span>سبّح</span></button>
+          <div class="target-row">
+            <label for="targetInput">هدفي الاختياري</label>
+            <input class="target-input" id="targetInput" type="number" min="0" max="1000000" inputmode="numeric" placeholder="بلا هدف">
+            <span>مرة</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="counter-status" id="counterStatus" aria-live="polite">اضغط على السبحة لزيادة العدد.</div>
+          <div class="counter-actions">
+            <button class="secondary-button" id="resetCounter" type="button">تصفير العداد</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="duasPanel" hidden>
+      <a class="back-link" href="#doors" data-back>← العودة إلى أبواب محرابك</a>
+      <div class="panel-head"><h2>مناجاتك</h2><p>اكتب ما في قلبك، واسأل الله من فضله؛ فهو القريب المجيب.</p></div>
+      <div class="card">
+        <div class="main-verse" style="margin:0 0 18px">
+          <div class="verse" style="font-size:25px">﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ﴾</div>
+          <small>سورة البقرة · الآية ١٨٦</small>
+        </div>
+        <div class="notice">هذه مساحة تكتب فيها أدعيتك لنفسك ولمن تحب. اكتب بحرية، وعد إليها متى شئت. لا يلزمك ملء كل الخانات.</div>
+        <div class="duas-grid">
+          <div class="dua-field">
+            <h3>أهلي وأحبتي</h3><p>دعاء لأهلك وأصحابك ومن تحب، ولمن أوصاك بالدعاء.</p>
+            <textarea data-dua="family" placeholder="اللهم احفظ أهلي وأحبتي، واغفر لهم، وارزقهم خير الدنيا والآخرة..."></textarea>
+            <div class="save-row"><button class="small-button" type="button" data-save-dua="family">حفظ المناجاة</button><span class="saved-note" id="saved-family">مسودتك محفوظة على هذا الجهاز فقط.</span></div>
+          </div>
+          <div class="dua-field">
+            <h3>صلاح قلبي وعلاقتي بالله</h3><p>ما تتمنى أن يصلح الله من قلبك وعملك وصلتك به.</p>
+            <textarea data-dua="heart" placeholder="اللهم أصلح قلبي، وردني إليك ردًا جميلًا..."></textarea>
+            <div class="save-row"><button class="small-button" type="button" data-save-dua="heart">حفظ المناجاة</button><span class="saved-note" id="saved-heart"></span></div>
+          </div>
+          <div class="dua-field">
+            <h3>أمنياتي ودعواتي</h3><p>أمانيك وما ترجوه من الله في دينك ودنياك وآخرتك.</p>
+            <textarea data-dua="wishes" placeholder="يا رب، إنك تعلم ما أتمنى وما أرجوه، فاقدر لي الخير..."></textarea>
+            <div class="save-row"><button class="small-button" type="button" data-save-dua="wishes">حفظ المناجاة</button><span class="saved-note" id="saved-wishes"></span></div>
+          </div>
+          <div class="dua-field">
+            <h3>ذنوب أسأل الله أن يتوب عليّ منها</h3><p>اكتب ما تريد أن تستغفر الله منه، واجعلها بينك وبين ربك.</p>
+            <textarea data-dua="sins" placeholder="اللهم اغفر لي ما أعلم وما لا أعلم، وتب عليّ إنك أنت التواب الرحيم..."></textarea>
+            <div class="save-row"><button class="small-button" type="button" data-save-dua="sins">حفظ المناجاة</button><span class="saved-note" id="saved-sins"></span></div>
+          </div>
+          <div class="dua-field">
+            <h3>عبادات أسأل الله أن يعينني عليها</h3><p>عبادات تتمنى أن يفتح الله لك بابها ويثبتك عليها.</p>
+            <textarea data-dua="worship" placeholder="اللهم أعني على ذكرك وشكرك وحسن عبادتك..."></textarea>
+            <div class="save-row"><button class="small-button" type="button" data-save-dua="worship">حفظ المناجاة</button><span class="saved-note" id="saved-worship"></span></div>
+          </div>
+        </div>
+        <div class="names-note"><strong>ادعُ الله بأسمائه الحسنى:</strong> فاسأله المغفرة باسمه الغفور والغفار، والرحمة باسمه الرحمن الرحيم، والرزق باسمه الرزاق، والهبة والعطاء باسمه الوهاب والمعطي. واختر من أسمائه ما يناسب حاجتك، مع حسن الظن به.</div>
+        <p class="source-note">تنبيه للخصوصية: تُحفظ هذه النصوص محليًا في هذا المتصفح على جهازك، ولا تُرفع إلى حساب أو خادم، ولا تتزامن تلقائيًا مع أجهزتك الأخرى. احرص على عدم مسح بيانات المتصفح إذا أردت الاحتفاظ بها.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>أوّاب</strong><div>نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم ونافعًا لعباده.</div></footer>
+
+  <script>
+    const AZKAR = {
+      morning: {
+        label:"أذكار الصباح",
+        items:[
+          {text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",count:"مرة واحدة",source:"صحيح مسلم (2723)."},
+          {text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",count:"مرة واحدة صباحًا",source:"سنن أبي داود (5068)، وجامع الترمذي (3391)."},
+          {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:"مرة واحدة",source:"صحيح البخاري (6306)؛ سيد الاستغفار."},
+          {text:"قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... \nقُلْ أَعُوذُ بِرَبِّ النَّاسِ...",count:"ثلاث مرات لكل سورة",source:"سنن أبي داود (5082)، وجامع الترمذي (3575). تُقرأ السور كاملة."}
+        ]
+      },
+      evening: {
+        label:"أذكار المساء",
+        items:[
+          {text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",count:"مرة واحدة",source:"صحيح مسلم (2723)."},
+          {text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",count:"مرة واحدة مساءً",source:"سنن أبي داود (5068)، وجامع الترمذي (3391)."},
+          {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:"مرة واحدة",source:"صحيح البخاري (6306)؛ سيد الاستغفار."},
+          {text:"قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ...",count:"ثلاث مرات لكل سورة",source:"سنن أبي داود (5082)، وجامع الترمذي (3575). تُقرأ السور كاملة."}
+        ]
+      },
+      sleep: {
+        label:"أذكار النوم",
+        items:[
+          {text:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",count:"عند النوم",source:"صحيح البخاري (6324)."},
+          {text:"اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.",count:"عند النوم",source:"صحيح البخاري (6311)، وصحيح مسلم (2710)."},
+          {text:"آخِرُ آيَتَيْنِ مِنْ سُورَةِ الْبَقَرَةِ: ﴿آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ...﴾ إلى آخر السورة.",count:"في ليلة",source:"صحيح البخاري (5009)، وصحيح مسلم (808)."}
+        ]
+      },
+      wake: {
+        label:"أذكار الاستيقاظ",
+        items:[
+          {text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",count:"عند الاستيقاظ",source:"صحيح البخاري (6312)."}
+        ]
+      },
+      toilet: {
+        label:"دخول الخلاء",
+        items:[
+          {text:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ.",count:"قبل الدخول",source:"صحيح البخاري (142)، وصحيح مسلم (375)."}
+        ]
+      },
+      travel: {
+        label:"السفر",
+        items:[
+          {text:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ.",count:"عند ركوب وسيلة السفر",source:"سورة الزخرف، الآيتان 13–14."},
+          {text:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ. سُبْحَانَكَ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",count:"في دعاء السفر",source:"صحيح مسلم (1342)، من دعاء السفر."}
+        ]
+      },
+      prayer: {
+        label:"أذكار بعد الصلاة",
+        items:[
+          {text:"أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.",count:"ثلاث مرات للاستغفار، ثم الدعاء",source:"صحيح مسلم (591)."},
+          {text:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.",count:"33 لكل منها، وتُتم المائة بقول: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",source:"صحيح مسلم (597)."}
+        ]
+      },
+      general: {
+        label:"أذكار جامعة ومطلقة",
+        items:[
+          {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",count:"ورد في فضلها مائة مرة في اليوم",source:"صحيح البخاري (6405)، وصحيح مسلم (2691)."},
+          {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ.",count:"دون تقييد بعدد هنا",source:"صحيح البخاري (6406)، وصحيح مسلم (2694)."},
+          {text:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.",count:"ذكر مطلق",source:"صحيح البخاري (6384)، وصحيح مسلم (2704)."},
+          {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",count:"ورد في فضلها مائة مرة في اليوم",source:"صحيح البخاري (3293)، وصحيح مسلم (2691)."},
+          {text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",count:"الصلاة على النبي ﷺ من الذكر المشروع، ولا نحدد هنا عددًا",source:"قال الله تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ﴾ [الأحزاب: 56]."},
+          {text:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",count:"دعاء قرآني",source:"سورة إبراهيم، الآية 41."}
+        ]
+      }
+    };
+
+    const DEFAULT_DHIKR = [
+      ["سبحان الله","subhanallah"],["الحمد لله","alhamdulillah"],["لا إله إلا الله","tahlil"],
+      ["الله أكبر","takbir"],["لا حول ولا قوة إلا بالله","hawqala"],["سبحان الله وبحمده","subhan-bihamdih"],
+      ["سبحان الله وبحمده، سبحان الله العظيم","subhan-azeem"],["أستغفر الله العظيم وأتوب إليه","istighfar"],
+      ["اللهم صل وسلم وبارك على نبينا محمد","salawat"],["الصلاة الإبراهيمية","ibrahimi"],
+      ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير","tahlil-complete"],
+      ["رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب","dua-quran"]
+    ].map(function(x){return {id:x[1],text:x[0],custom:false};});
+
+    const STORE_KEY="awab_mihrab_tasbih_v1";
+    const DUA_KEY="awab_mihrab_duas_v1";
+    function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==="object"?v:fallback;}catch(e){return fallback;}}
+    function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
+
+    const panels={azkar:document.getElementById("azkarPanel"),tasbih:document.getElementById("tasbihPanel"),duas:document.getElementById("duasPanel")};
+    document.querySelectorAll("[data-open-panel]").forEach(function(btn){btn.addEventListener("click",function(){openPanel(btn.dataset.openPanel);});});
+    document.querySelectorAll("[data-back]").forEach(function(btn){btn.addEventListener("click",function(){closePanels();});});
+    function openPanel(name){closePanels();if(panels[name]){panels[name].hidden=false;panels[name].scrollIntoView({behavior:"smooth",block:"start"});}}
+    function closePanels(){Object.values(panels).forEach(function(p){p.hidden=true;});}
+
+    // عرض أبواب الأذكار بحسب الوقت والحال.
+    const categoryBox=document.getElementById("azkarCategories");
+    const azkarList=document.getElementById("azkarList");
+    function renderAzkar(key){
+      const group=AZKAR[key];azkarList.replaceChildren();
+      group.items.forEach(function(item){
+        const card=document.createElement("article");card.className="zekr-card";
+        const text=document.createElement("div");text.className="zekr-text";text.textContent=item.text;
+        const meta=document.createElement("div");meta.className="zekr-meta";
+        const count=document.createElement("span");count.className="zekr-count";count.textContent=item.count;
+        const source=document.createElement("span");source.textContent=item.source;
+        meta.append(count,source);card.append(text,meta);azkarList.append(card);
+      });
+      categoryBox.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.category===key);});
+    }
+    Object.keys(AZKAR).forEach(function(key){const b=document.createElement("button");b.type="button";b.className="category-tab";b.dataset.category=key;b.textContent=AZKAR[key].label;b.addEventListener("click",function(){renderAzkar(key);});categoryBox.append(b);});
+    renderAzkar("morning");
+
+    // السبحة تحفظ العدّاد والهدف والذكر المختار، لكل ذكر على حدة.
+    const savedTasbih=readStore(STORE_KEY,{});
+    let dhikrItems=Array.isArray(savedTasbih.items)&&savedTasbih.items.length?savedTasbih.items:DEFAULT_DHIKR.slice();
+    if(!Array.isArray(dhikrItems)||!dhikrItems.length)dhikrItems=DEFAULT_DHIKR.slice();
+    let selectedId=savedTasbih.selectedId||dhikrItems[0].id;
+    if(!dhikrItems.some(function(x){return x.id===selectedId;}))selectedId=dhikrItems[0].id;
+    let counts=savedTasbih.counts&&typeof savedTasbih.counts==="object"?savedTasbih.counts:{};
+    let targets=savedTasbih.targets&&typeof savedTasbih.targets==="object"?savedTasbih.targets:{};
+    function selectedItem(){return dhikrItems.find(function(x){return x.id===selectedId;})||dhikrItems[0];}
+    function saveTasbih(){writeStore(STORE_KEY,{items:dhikrItems,selectedId:selectedId,counts:counts,targets:targets});}
+    const choices=document.getElementById("dhikrChoices"),counterNumber=document.getElementById("counterNumber"),selectedText=document.getElementById("selectedDhikrText"),targetInput=document.getElementById("targetInput"),progressFill=document.getElementById("progressFill"),counterStatus=document.getElementById("counterStatus");
+    function fmt(n){return Number(n||0).toLocaleString("ar-EG");}
+    function renderCounter(){
+      const item=selectedItem();const count=Number(counts[selectedId]||0);const target=Number(targets[selectedId]||0);
+      selectedText.textContent=item.text;counterNumber.textContent=fmt(count);targetInput.value=target>0?target:"";
+      progressFill.style.width=target>0?Math.min(100,count/target*100)+"%":"0%";
+      counterStatus.textContent=target>0?(count>=target?"أتممت هدفك، ويمكنك مواصلة الذكر.":"باقٍ على هدفك "+fmt(target-count)+" مرة."):"لا يوجد هدف محدد؛ اذكر الله بالقدر الذي تيسّر لك.";
+      choices.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.id===selectedId);});
+    }
+    function renderChoices(){
+      choices.replaceChildren();
+      dhikrItems.forEach(function(item){
+        const b=document.createElement("button");b.type="button";b.className="dhikr-choice";b.dataset.id=item.id;b.textContent=item.text;
+        b.addEventListener("click",function(){selectedId=item.id;saveTasbih();renderCounter();});
+        choices.append(b);
+      });
+      renderCounter();
+    }
+    document.getElementById("countButton").addEventListener("click",function(){
+      counts[selectedId]=Number(counts[selectedId]||0)+1;saveTasbih();renderCounter();
+      selectedText.classList.remove("pulse");void selectedText.offsetWidth;selectedText.classList.add("pulse");
+      if(Number(targets[selectedId]||0)>0&&counts[selectedId]===Number(targets[selectedId]))counterStatus.textContent="ما شاء الله، أتممت الهدف الذي اخترته. يمكنك الاستمرار دون تصفير.";
+    });
+    targetInput.addEventListener("change",function(){const n=Math.max(0,Math.min(1000000,Math.floor(Number(targetInput.value)||0)));if(n>0)targets[selectedId]=n;else delete targets[selectedId];saveTasbih();renderCounter();});
+    document.getElementById("resetCounter").addEventListener("click",function(){counts[selectedId]=0;saveTasbih();renderCounter();counterStatus.textContent="بدأت عدًّا جديدًا، تقبّل الله ذكرك.";});
+    document.getElementById("addDhikrForm").addEventListener("submit",function(e){
+      e.preventDefault();const input=document.getElementById("newDhikr");const value=input.value.trim();if(!value)return;
+      const id="custom-"+Date.now();dhikrItems.push({id:id,text:value,custom:true});selectedId=id;counts[id]=0;input.value="";saveTasbih();renderChoices();
+    });
+    renderChoices();
+
+    // مناجاتك: نصوص المستخدم لا تغادر هذا المتصفح.
+    const savedDuas=readStore(DUA_KEY,{});
+    document.querySelectorAll("[data-dua]").forEach(function(area){area.value=typeof savedDuas[area.dataset.dua]==="string"?savedDuas[area.dataset.dua]:"";});
+    document.querySelectorAll("[data-save-dua]").forEach(function(button){
+      button.addEventListener("click",function(){
+        const key=button.dataset.saveDua;const area=document.querySelector('[data-dua="'+key+'"]');
+        savedDuas[key]=area.value;const ok=writeStore(DUA_KEY,savedDuas);
+        document.getElementById("saved-"+key).textContent=ok?"تم حفظ المناجاة على هذا الجهاز.":"تعذر الحفظ؛ قد تكون مساحة تخزين المتصفح ممتلئة.";
+      });
+    });
+  </script>
+</body>
+</html>
