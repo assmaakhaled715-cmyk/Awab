@@ -129,11 +129,30 @@ function copyPaginationParams(incomingUrl, apiUrl) {
   if (fields) apiUrl.searchParams.set("fields", fields);
 }
 
+/*
+ * الحقول الإضافية ضرورية للتنقل:
+ * page_number: بداية السورة والجزء والربع.
+ * juz_number: معرفة الجزء الحالي.
+ * rub_el_hizb_number: استخراج الأرباع.
+ */
 function setVerseParams(apiUrl, language) {
   apiUrl.searchParams.set("language", language);
   apiUrl.searchParams.set("mushaf", String(MUSHAF_ID));
   apiUrl.searchParams.set("words", "true");
-  apiUrl.searchParams.set("fields", "text_uthmani");
+
+  apiUrl.searchParams.set(
+    "fields",
+    [
+      "text_uthmani",
+      "page_number",
+      "juz_number",
+      "rub_el_hizb_number",
+      "chapter_id",
+      "verse_number",
+      "verse_key"
+    ].join(",")
+  );
+
   apiUrl.searchParams.set(
     "word_fields",
     [
@@ -147,6 +166,7 @@ function setVerseParams(apiUrl, language) {
       "char_type_name"
     ].join(",")
   );
+
   apiUrl.searchParams.set("per_page", String(MAX_PER_PAGE));
 }
 
@@ -174,8 +194,6 @@ async function getMushafPage(request, env, pageNumber) {
   );
 
   setVerseParams(apiUrl, getLanguage(request));
-  apiUrl.searchParams.set("mushaf", String(MUSHAF_ID));
-
   return callQuranAPI(apiUrl.toString(), env);
 }
 
