@@ -442,6 +442,18 @@
       font-size: 11px;
     }
 
+    /* قسم التلاوات متاح؛ لا تظهر عليه شارة قيد الإعداد حتى لو أضيفت له
+       هذه الفئة بالخطأ مستقبلًا. */
+    .department-card[data-section="recitations"] {
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .department-card[data-section="recitations"] .department-info::after {
+      content: none !important;
+      display: none !important;
+    }
+
     /* رسالة إلى قلبك */
 
     .message-section {
@@ -1085,9 +1097,11 @@
           </a>
 
           <!-- 11. تلاوات قرآنية -->
-          <a href="recitations.html"
-             class="department-card"
-             data-section="recitations">
+          <a href="/recitations.html"
+             class="department-card active-section"
+             data-section="recitations"
+             data-section-state="available"
+             aria-label="فتح قسم التلاوات القرآنية">
             <div class="department-art" data-image-key="recitations">
               <img class="department-art-image" alt="" aria-hidden="true">
               <span class="art-mark">♫</span>
@@ -1216,6 +1230,14 @@
 
     // يمكن ربط setDepartmentImage بمصدر الصور عند إنشاء لوحة الإدارة مستقبلًا.
     window.setDepartmentImage = setDepartmentImage;
+
+    // تأكيد أن قسم التلاوات متاح دائمًا ولا يُعامل كقسم قيد الإعداد.
+    const recitationsCard = document.querySelector('[data-section="recitations"]');
+    if (recitationsCard) {
+      recitationsCard.classList.remove("coming-soon");
+      recitationsCard.removeAttribute("aria-disabled");
+      recitationsCard.setAttribute("href", "/recitations.html");
+    }
 
     // منع فتح الأقسام التي لم تُجهّز بعد
     document.querySelectorAll(".coming-soon").forEach(function (card) {
