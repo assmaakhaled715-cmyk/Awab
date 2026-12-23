@@ -73,7 +73,11 @@ button:disabled {opacity:.45;cursor:not-allowed}
   gap:10px;flex-wrap:wrap;
 }
 .mushaf-header strong {color:#E8D3A5;font-size:17px}
-.mushaf-meta {display:flex;gap:15px;font-size:12px;color:#F4EBD8}
+.mushaf-meta {
+  display:flex;gap:12px;flex-wrap:wrap;
+  font-size:12px;color:#F4EBD8
+}
+.mushaf-meta span {white-space:nowrap}
 .mushaf-toolbar {
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   padding:11px 16px;background:#F4EFE4;
@@ -84,29 +88,58 @@ button:disabled {opacity:.45;cursor:not-allowed}
   border-radius:9px;padding:8px 12px;font-size:12px;
 }
 .tool-button.active {background:var(--green);color:white;border-color:var(--green)}
-.mushaf-content {padding:20px 24px;min-height:470px}
+
+/* أبعاد صفحة المصحف ونسبة الطول إلى العرض */
+.mushaf-content {padding:12px 10px 16px;min-height:0}
 .mushaf-page {
-  width:100%;max-width:720px;min-height:760px;
-  margin:0 auto;padding:30px clamp(16px,4vw,40px) 22px;
-  background:#FBF8EF;border:5px double #C9A45F;
-  border-radius:5px;box-shadow:0 8px 24px rgba(45,35,18,.10);
-  display:flex;flex-direction:column;
+  width:min(100%,595px);
+  max-width:595px;
+  min-height:0;
+  aspect-ratio:595 / 842;
+  margin:0 auto;
+  padding:22px 27px 18px;
+  background:#FBF8EF;
+  border:5px double #C9A45F;
+  border-radius:5px;
+  box-shadow:0 8px 24px rgba(45,35,18,.10);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
 }
 .mushaf-lines {
-  direction:rtl;width:100%;font-family:"Amiri",serif;
-  font-size:clamp(22px,2.35vw,30px);color:#172F29;
+  direction:rtl;
+  width:100%;
+  font-family:"Amiri",serif;
+  font-size:clamp(17px,2.1vw,26px);
+  color:#172F29;
   flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
 }
 .quran-line {
-  direction:rtl;width:100%;min-height:48px;
-  line-height:1.9;border-bottom:1px solid rgba(231,222,204,.34);
+  direction:rtl;
+  width:100%;
+  min-height:0;
+  line-height:1.7;
   white-space:normal;
 }
-.quran-line:last-child {border-bottom:0}
 .quran-line-content {
-  width:100%;text-align:right;text-align-last:right;
-  line-height:1.85;word-spacing:normal;
+  width:100%;
+  text-align:justify;
+  text-align-last:justify;
+  line-height:1.7;
+  word-spacing:normal;
 }
+.quran-line-content.compact-line {
+  text-align:right;
+  text-align-last:right;
+}
+.quran-line-content.fallback-flow {
+  text-align:justify;
+  text-align-last:right;
+}
+
 .basmala {
   text-align:center;font-family:"Amiri",serif;font-size:27px;
   color:var(--green);line-height:1.8;margin-bottom:7px;
@@ -138,6 +171,7 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .memorization-mode .qword:not(.revealed) {visibility:hidden}
 .memorization-mode .qword.revealed {visibility:visible}
 .memorization-mode .verse-end {background:#E8D7B2;color:var(--green);border-color:var(--gold)}
+
 .tajweed-text {font-family:"Amiri",serif}
 .tajweed-text .ham_wasl,
 .tajweed-text .slnt,
@@ -158,7 +192,11 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .tajweed-text .idgham_mutajanisayn,
 .tajweed-text .idgham_mutaqaribayn {color:#A1A1A1}
 .tajweed-text .ghunnah {color:#FF7E1E}
-.tajweed-legend {display:none;padding:14px 16px;background:#FBF8F0;border-top:1px solid var(--border)}
+
+.tajweed-legend {
+  display:none;padding:14px 16px;
+  background:#FBF8F0;border-top:1px solid var(--border)
+}
 .tajweed-legend.show {display:block}
 .legend-title {color:var(--green);font-size:13px;font-weight:700;margin-bottom:10px}
 .legend-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 12px}
@@ -228,6 +266,7 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .retry-button {margin-top:12px;background:var(--green);color:white;border:0;border-radius:9px;padding:10px 20px}
 .loading-dot {display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:5px}
 .small-note {color:#7A817A;font-size:11px;line-height:1.8;margin:0}
+
 @media(max-width:1050px) {
   .navigation-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .reader-layout {grid-template-columns:minmax(0,1fr) 290px}
@@ -241,17 +280,18 @@ button:disabled {opacity:.45;cursor:not-allowed}
   .topbar {padding:13px 15px}
   .intro h1 {font-size:21px}
   .navigation-grid {grid-template-columns:1fr 1fr;gap:10px}
-  .mushaf-content {padding:15px 9px}
+  .mushaf-content {padding:8px 5px 12px}
   .mushaf-header {padding:13px}
-  .mushaf-meta {width:100%;justify-content:space-between}
-  .mushaf-lines {font-size:23px}
-  .quran-line {min-height:43px}
-  .quran-line-content {line-height:1.8}
+  .mushaf-meta {width:100%;justify-content:space-between;gap:7px}
+  .mushaf-page {width:100%;padding:14px 13px 12px;border-width:3px}
+  .mushaf-lines {font-size:clamp(15px,4.2vw,22px)}
+  .quran-line {line-height:1.55}
+  .quran-line-content {line-height:1.55}
   .side-panel {grid-template-columns:1fr}
   .page-button {padding:9px 11px}
   .verse-end {width:23px;height:23px;font-size:13px}
   .legend-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mushaf-page {min-height:620px;padding:20px 11px 16px;border-width:3px}
+  .mushaf-page {min-height:0;padding:14px 13px 12px;border-width:3px}
 }
 @media(max-width:370px) {
   .navigation-grid {grid-template-columns:1fr}
@@ -287,7 +327,11 @@ button:disabled {opacity:.45;cursor:not-allowed}
     <article class="mushaf-card">
       <div class="mushaf-header">
         <strong id="currentSurah">القرآن الكريم</strong>
-        <div class="mushaf-meta"><span id="currentPage">الصفحة 1</span><span id="currentJuz">الجزء 1</span></div>
+        <div class="mushaf-meta">
+          <span id="currentPage">الصفحة 1</span>
+          <span id="currentJuz">الجزء 1</span>
+          <span id="currentRub">الربع —</span>
+        </div>
       </div>
 
       <div class="mushaf-toolbar">
@@ -308,6 +352,7 @@ button:disabled {opacity:.45;cursor:not-allowed}
           <div class="legend-item"><span class="legend-dot" style="background:#4050FF"></span>المد الجائز</div>
           <div class="legend-item"><span class="legend-dot" style="background:#2144C1"></span>المد الواجب</div>
           <div class="legend-item"><span class="legend-dot" style="background:#AAAAAA"></span>علامات الوصل</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#FF7E1E"></span>الغنة – النون والميم المشددتان</div>
         </div>
       </div>
 
@@ -652,13 +697,15 @@ function renderLines(verses,chapterId){
     const numbers=[...lineMap.keys()];
     const minLine=Math.min(...numbers),maxLine=Math.max(...numbers);
     for(let line=minLine;line<=maxLine;line++){
-      const lineHTML=(lineMap.get(line)||[]).join("");
-      html+='<div class="quran-line" data-line="'+line+'"><div class="quran-line-content">'+lineHTML+"</div></div>";
+      const lineItems=lineMap.get(line)||[];
+      const lineHTML=lineItems.join("");
+      const compactClass=lineItems.length<=3?" compact-line":"";
+      html+='<div class="quran-line" data-line="'+line+'"><div class="quran-line-content'+compactClass+'">'+lineHTML+"</div></div>";
     }
   }else{
     const allItems=[];
     lineMap.forEach(items=>allItems.push(...items));
-    html+='<div class="quran-line"><div class="quran-line-content">'+allItems.join("")+"</div></div>";
+    html+='<div class="quran-line"><div class="quran-line-content fallback-flow">'+allItems.join("")+"</div></div>";
   }
   return html+"</div>";
 }
@@ -677,6 +724,8 @@ function renderPage(data){
   document.getElementById("pageIndicator").textContent=state.page+" / 604";
   pageSelect.value=String(state.page);
   updateJuzDisplay(juz);
+  const rubNumber=Number(first.rub_el_hizb_number||0);
+  document.getElementById("currentRub").textContent=rubNumber?"الربع "+rubNumber:"الربع —";
   updateSurahSelector(chapterId);
 
   let html='<div class="mushaf-page" aria-label="صفحة المصحف">';
