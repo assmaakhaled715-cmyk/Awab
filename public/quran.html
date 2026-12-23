@@ -55,10 +55,7 @@
       font-weight:700;
     }
 
-    .brand-mark {
-      color:var(--gold);
-      font-size:25px;
-    }
+    .brand-mark { color:var(--gold); font-size:25px; }
 
     .topbar a {
       color:var(--ivory);
@@ -73,18 +70,8 @@
     }
 
     .intro { margin-bottom:22px; }
-
-    .intro h1 {
-      margin:0 0 5px;
-      color:var(--green);
-      font-size:25px;
-    }
-
-    .intro p {
-      margin:0;
-      color:var(--muted);
-      font-size:13px;
-    }
+    .intro h1 { margin:0 0 5px; color:var(--green); font-size:25px; }
+    .intro p { margin:0; color:var(--muted); font-size:13px; }
 
     .navigation-panel,.side-card {
       background:white;
@@ -109,7 +96,7 @@
       margin-bottom:7px;
     }
 
-    .field select,.field input {
+    .field select {
       width:100%;
       min-height:43px;
       border:1px solid var(--border);
@@ -120,9 +107,7 @@
       outline:none;
     }
 
-    .field select:focus,.field input:focus {
-      border-color:var(--emerald);
-    }
+    .field select:focus { border-color:var(--emerald); }
 
     .reader-layout {
       display:grid;
@@ -151,10 +136,7 @@
       flex-wrap:wrap;
     }
 
-    .mushaf-header strong {
-      color:#E8D3A5;
-      font-size:17px;
-    }
+    .mushaf-header strong { color:#E8D3A5; font-size:17px; }
 
     .mushaf-meta {
       display:flex;
@@ -193,7 +175,6 @@
       min-height:470px;
     }
 
-    /* مؤشر المصحف المفتوح */
     .book-spread {
       width:100%;
       max-width:290px;
@@ -202,7 +183,6 @@
       grid-template-columns:1fr 1fr;
       gap:5px;
       direction:rtl;
-      align-items:stretch;
     }
 
     .book-face {
@@ -220,9 +200,7 @@
       transition:background .2s,border-color .2s;
     }
 
-    .book-face.left {
-      border-radius:10px 5px 5px 10px;
-    }
+    .book-face.left { border-radius:10px 5px 5px 10px; }
 
     .book-face.active {
       background:#E6D5B1;
@@ -241,15 +219,8 @@
       pointer-events:none;
     }
 
-    .book-face span {
-      position:relative;
-      z-index:1;
-    }
-
-    .book-page-number {
-      font-family:Georgia,serif;
-      font-size:13px;
-    }
+    .book-face span { position:relative; z-index:1; }
+    .book-page-number { font-family:Georgia,serif; font-size:13px; }
 
     .memorization-note {
       display:none;
@@ -270,11 +241,7 @@
       font-size:27px;
       color:var(--green);
       line-height:1.8;
-      min-height:54px;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      white-space:nowrap;
+      margin-bottom:7px;
     }
 
     .mushaf-lines {
@@ -287,16 +254,11 @@
 
     .quran-line {
       direction:rtl;
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      gap:3px;
       width:100%;
       min-height:48px;
       line-height:1.9;
       border-bottom:1px solid rgba(231,222,204,.34);
-      white-space:nowrap;
-      overflow:visible;
+      white-space:normal;
     }
 
     .quran-line:last-child { border-bottom:0; }
@@ -305,14 +267,10 @@
       width:100%;
       text-align:justify;
       text-align-last:justify;
-      white-space:normal;
       line-height:1.85;
     }
 
-    .verse-word-group {
-      display:inline;
-      white-space:normal;
-    }
+    .verse-word-group { display:inline; }
 
     .qword {
       display:inline;
@@ -328,21 +286,21 @@
       vertical-align:baseline;
     }
 
-    .qword:hover {
-      background:#F0E8D8;
-    }
+    .qword:hover { background:#F0E8D8; }
+    .qword.selected { background:#E8D7B2; border-radius:5px; }
 
-    .qword.selected {
-      background:#E8D7B2;
-      border-radius:5px;
+    .qword.playing {
+      background:#E6D5B1;
+      border-radius:4px;
+      box-shadow:inset 0 -2px 0 var(--gold);
     }
 
     .verse-end {
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      width:25px;
-      height:25px;
+      width:24px;
+      height:24px;
       margin:0 3px;
       vertical-align:middle;
       border:1px solid #B99757;
@@ -350,22 +308,20 @@
       color:#94702F;
       background:#FBF7ED;
       font-family:"Amiri",serif;
-      font-size:14px;
+      font-size:13px;
       line-height:1;
       white-space:nowrap;
       cursor:pointer;
       padding:0;
     }
 
-    .verse-end:hover {
-      background:#E8D7B2;
-    }
+    .verse-end:hover { background:#E8D7B2; }
 
-    .memorization-mode .verse-word-group:not(.revealed) .qword {
+    .memorization-mode .qword:not(.revealed) {
       visibility:hidden;
     }
 
-    .memorization-mode .verse-word-group.revealed .qword {
+    .memorization-mode .qword.revealed {
       visibility:visible;
     }
 
@@ -378,52 +334,24 @@
     .tajweed-text { font-family:"Amiri",serif; }
 
     .tajweed-text .ham_wasl,
-    .tajweed-text .laam_shamsiyah {
-      color:#777777;
-    }
+    .tajweed-text .laam_shamsiyah,
+    .tajweed-text .slnt { color:#777777; }
 
-    .tajweed-text .madda_normal {
-      color:#1767B1;
-    }
-
-    .tajweed-text .madda_permissible {
-      color:#8C4E9E;
-    }
-
-    .tajweed-text .madda_necessary {
-      color:#B34C28;
-    }
-
-    .tajweed-text .madda_obligatory {
-      color:#087F83;
-    }
-
-    .tajweed-text .qalaqah {
-      color:#B34C28;
-    }
+    .tajweed-text .madda_normal { color:#1767B1; }
+    .tajweed-text .madda_permissible { color:#8C4E9E; }
+    .tajweed-text .madda_necessary { color:#B34C28; }
+    .tajweed-text .madda_obligatory { color:#087F83; }
+    .tajweed-text .qalaqah { color:#B34C28; }
 
     .tajweed-text .ikhafa,
-    .tajweed-text .ikhafa_shafawi {
-      color:#A66B13;
-    }
+    .tajweed-text .ikhafa_shafawi { color:#A66B13; }
 
     .tajweed-text .idgham_ghunnah,
     .tajweed-text .idgham_shafawi,
-    .tajweed-text .ghunnah {
-      color:#16845B;
-    }
+    .tajweed-text .ghunnah { color:#16845B; }
 
-    .tajweed-text .idgham_wo_ghunnah {
-      color:#79519A;
-    }
-
-    .tajweed-text .iqlab {
-      color:#C04444;
-    }
-
-    .tajweed-text .slnt {
-      color:#888888;
-    }
+    .tajweed-text .idgham_wo_ghunnah { color:#79519A; }
+    .tajweed-text .iqlab { color:#C04444; }
 
     .tajweed-legend {
       display:none;
@@ -481,10 +409,7 @@
       font-size:13px;
     }
 
-    .page-indicator {
-      font-size:13px;
-      color:var(--muted);
-    }
+    .page-indicator { font-size:13px; color:var(--muted); }
 
     .word-details {
       display:none;
@@ -504,16 +429,8 @@
       margin:0 0 10px;
     }
 
-    .detail-row {
-      font-size:13px;
-      margin:7px 0;
-      line-height:1.9;
-    }
-
-    .detail-label {
-      color:var(--muted);
-      font-weight:600;
-    }
+    .detail-row { font-size:13px; margin:7px 0; line-height:1.9; }
+    .detail-label { color:var(--muted); font-weight:600; }
 
     .detail-unavailable {
       color:#777D75;
@@ -585,7 +502,8 @@
       margin:10px 0 5px;
     }
 
-    .audio-card select,.audio-card input[type="number"] {
+    .audio-card select,
+    .audio-card input[type="number"] {
       width:100%;
       border:1px solid #50766D;
       border-radius:9px;
@@ -651,12 +569,7 @@
       min-height:40px;
     }
 
-    .volume-row {
-      display:flex;
-      align-items:center;
-      gap:9px;
-    }
-
+    .volume-row { display:flex; align-items:center; gap:9px; }
     .volume-row input { flex:1; }
 
     .volume-value {
@@ -801,7 +714,7 @@
           <button class="tool-button" id="memorizationButton">اختبر حفظك</button>
           <button class="tool-button active" id="tajweedButton">إظهار التجويد</button>
           <button class="tool-button" id="legendButton">دليل الألوان</button>
-          <span id="tajweedStatus" class="small-note">جاري تحميل أحكام التجويد...</span>
+          <span id="tajweedStatus" class="small-note">ألوان التجويد من بيانات الكلمات المتاحة.</span>
         </div>
 
         <div class="tajweed-legend" id="tajweedLegend">
@@ -818,7 +731,7 @@
             <div class="legend-item"><span class="legend-dot" style="background:#777777"></span>علامات وصل أو حروف لا تُنطق</div>
           </div>
           <p class="small-note" style="margin-top:10px">
-            الألوان مرتبطة بتصنيفات التجويد التي يرسلها مصدر المصحف، وليست تلوينًا اجتهاديًا للحروف.
+            الألوان تعرض تصنيفات التجويد التي يرسلها مصدر المصحف.
           </p>
         </div>
 
@@ -918,8 +831,8 @@
             </div>
           </div>
 
-          <div class="small-note" style="margin-top:10px">
-            يتم تشغيل ملفات التلاوة الخاصة بالآيات، مع تظليل الآية أثناء الاستماع.
+          <div class="small-note" style="margin-top:10px;color:#D8E5E0">
+            عند تحديد نطاق، يتكرر النطاق كاملًا. وعند عدم تحديده، تتكرر الآية الحالية ثم تنتقل التلاوة للآية التالية.
           </div>
         </section>
       </aside>
@@ -933,8 +846,8 @@
       page:1,
       chapters:[],
       verses:[],
-      tajweedVerses:[],
       selectedWord:null,
+      selectedWordId:null,
       selectedVerse:null,
       selectedPanel:"meanings",
       tajweedEnabled:true,
@@ -949,9 +862,13 @@
       repeatStart:null,
       repeatEnd:null,
       repeatCount:1,
+      repeatRangeApplied:false,
       audioReady:false,
       currentChapter:null,
+      currentRecitation:null,
       requestNumber:0,
+      navigationRequest:0,
+      audioRequest:0,
       wordMap:new Map()
     };
 
@@ -982,15 +899,19 @@
 
     async function fetchJSON(url) {
       const response=await fetch(url);
+
       if(!response.ok) {
         let message="تعذر تحميل البيانات. رمز الاستجابة: "+response.status;
+
         try {
           const errorData=await response.json();
           if(errorData?.details) message=errorData.details;
           else if(errorData?.error) message=errorData.error;
         } catch(error) {}
+
         throw new Error(message);
       }
+
       return response.json();
     }
 
@@ -998,6 +919,7 @@
       const chapter=state.chapters.find(
         item=>Number(item.id)===Number(chapterId)
       );
+
       return chapter?.name_arabic||
         chapter?.name_complex||
         chapter?.name_simple||
@@ -1006,6 +928,7 @@
 
     function buildPageSelector() {
       pageSelect.innerHTML="";
+
       for(let page=1;page<=604;page++) {
         const option=document.createElement("option");
         option.value=page;
@@ -1016,6 +939,7 @@
 
     function buildJuzSelector() {
       juzSelect.innerHTML="";
+
       for(let juz=1;juz<=30;juz++) {
         const option=document.createElement("option");
         option.value=juz;
@@ -1028,7 +952,12 @@
       const data=await fetchJSON(API_BASE+"/chapters?language=ar");
       state.chapters=getArray(data,"chapters");
 
+      if(!state.chapters.length) {
+        throw new Error("لم تصل قائمة السور من المصدر.");
+      }
+
       surahSelect.innerHTML="";
+
       state.chapters.forEach(chapter=>{
         const option=document.createElement("option");
         option.value=chapter.id;
@@ -1073,12 +1002,13 @@
     function updateBookSpread(page) {
       const right=document.getElementById("bookRight");
       const left=document.getElementById("bookLeft");
-      const rightNumber=document.getElementById("bookRightNumber");
-      const leftNumber=document.getElementById("bookLeftNumber");
 
       if(!right||!left) return;
 
+      const rightNumber=document.getElementById("bookRightNumber");
+      const leftNumber=document.getElementById("bookLeftNumber");
       const isRight=Number(page)%2===1;
+
       right.classList.toggle("active",isRight);
       left.classList.toggle("active",!isRight);
 
@@ -1087,13 +1017,14 @@
 
       document.getElementById("bookRightLabel").textContent=
         isRight?"الوجه الحالي":"الوجه الأيمن";
+
       document.getElementById("bookLeftLabel").textContent=
         isRight?"الوجه الأيسر":"الوجه الحالي";
     }
 
     async function fetchAllPages(path) {
       let page=1;
-      let all=[];
+      const all=[];
       let keepGoing=true;
 
       while(keepGoing&&page<=30) {
@@ -1103,7 +1034,7 @@
         );
 
         const items=getArray(data,"verses");
-        all=all.concat(items);
+        all.push(...items);
 
         const pagination=
           data.pagination||
@@ -1135,6 +1066,7 @@
 
     async function loadJuzData(juz) {
       const number=Number(juz);
+
       if(state.juzCache.has(number)) {
         return state.juzCache.get(number);
       }
@@ -1147,13 +1079,15 @@
       return verses;
     }
 
-    async function populateRubSelector(juz) {
+    async function populateRubSelector(juz,pageRequest) {
       rubSelect.disabled=true;
       rubSelect.innerHTML=
         '<option value="">جاري تحميل الأرباع...</option>';
 
       try {
         const verses=await loadJuzData(juz);
+
+        if(pageRequest!==state.requestNumber) return;
 
         const rubs=[...new Set(
           verses
@@ -1165,7 +1099,7 @@
 
         if(!rubs.length) {
           rubSelect.innerHTML=
-            '<option value="">لا توجد بيانات أرباع لهذا الجزء</option>';
+            '<option value="">بيانات الأرباع غير متاحة</option>';
           return;
         }
 
@@ -1182,12 +1116,15 @@
         });
 
         const currentRub=state.verses[0]?.rub_el_hizb_number;
+
         if(currentRub&&rubs.includes(Number(currentRub))) {
           rubSelect.value=String(currentRub);
         }
 
         rubSelect.disabled=false;
       } catch(error) {
+        if(pageRequest!==state.requestNumber) return;
+
         rubSelect.innerHTML=
           '<option value="">تعذر تحميل الأرباع</option>';
       }
@@ -1217,6 +1154,7 @@
         "<div>"+String(input||"")+"</div>",
         "text/html"
       );
+
       const root=doc.body.firstElementChild;
 
       function cleanNode(node) {
@@ -1233,6 +1171,7 @@
           const classes=[...node.classList].filter(
             c=>allowedClasses.has(c)
           );
+
           if(!classes.length) return children;
 
           return '<span class="'+classes.join(" ")+'">'+
@@ -1249,50 +1188,13 @@
       return [...root.childNodes].map(cleanNode).join("");
     }
 
-    function getTajweedText(verse) {
-      return verse?.text_uthmani_tajweed||
-        verse?.text_tajweed||
-        "";
-    }
-
-    async function loadTajweedPage(page) {
-      const status=document.getElementById("tajweedStatus");
-
-      try {
-        const data=await fetchJSON(
-          API_BASE+"/tajweed/pages/"+page+"?language=ar"
-        );
-
-        state.tajweedVerses=getArray(data,"verses");
-
-        status.textContent=state.tajweedVerses.length
-          ?"بيانات التجويد متاحة"
-          :"لم تتوفر بيانات التجويد لهذه الصفحة";
-      } catch(error) {
-        state.tajweedVerses=[];
-        status.textContent="تعذر تحميل ألوان التجويد";
-      }
-    }
-
-    function getTajweedVerse(key) {
-      return state.tajweedVerses.find(
-        verse=>getVerseKey(verse)===key
-      );
-    }
-
-    function getWordText(word) {
-      if(state.tajweedEnabled&&word.text_uthmani_tajweed) {
-        return sanitizeTajweedHTML(word.text_uthmani_tajweed);
-      }
-      return escapeHTML(word.text_uthmani||word.text||"");
-    }
-
     function getWordLine(word) {
       const number=Number(
         word.line_number||
         word.page_line_number||
         0
       );
+
       return Number.isInteger(number)&&number>0?number:null;
     }
 
@@ -1302,20 +1204,27 @@
         :verseKey+"-"+index;
     }
 
+    function getWordText(word) {
+      if(state.tajweedEnabled&&word.text_uthmani_tajweed) {
+        return sanitizeTajweedHTML(word.text_uthmani_tajweed);
+      }
+
+      return escapeHTML(word.text_uthmani||word.text||"");
+    }
+
     function makeWordMarkup(word,verseKey,index) {
       const wordId=getWordId(word,verseKey,index);
       state.wordMap.set(wordId,{word,verseKey});
 
-      const wordText=getWordText(word);
+      const revealed=state.revealedVerses.has(verseKey);
+      const selected=state.selectedWordId===wordId;
 
-      if(word.char_type_name==="end") {
-        return "";
-      }
-
-      return '<button type="button" class="qword tajweed-text" '+
-        'data-word-id="'+escapeHTML(wordId)+'" '+
-        'data-verse-key="'+escapeHTML(verseKey)+'">'+
-        wordText+"</button> ";
+      return '<button type="button" class="qword tajweed-text'+
+        (revealed?" revealed":"")+
+        (selected?" selected":"")+
+        '" data-word-id="'+escapeHTML(wordId)+
+        '" data-verse-key="'+escapeHTML(verseKey)+'">'+
+        getWordText(word)+"</button> ";
     }
 
     function makeVerseEnd(verse) {
@@ -1324,7 +1233,7 @@
 
       return '<button type="button" class="verse-end" '+
         'data-reveal-verse="'+escapeHTML(key)+'" '+
-        'aria-label="إظهار الآية رقم '+number+'">'+
+        'aria-label="الآية رقم '+number+'">'+
         number+"</button>";
     }
 
@@ -1336,59 +1245,60 @@
       verses.forEach(verse=>{
         const key=getVerseKey(verse);
         const words=Array.isArray(verse.words)?verse.words:[];
-        const tajweedVerse=getTajweedVerse(key);
-        const verseTajweed=tajweedVerse
-          ?getTajweedText(tajweedVerse)
-          :"";
-
-        if(!words.length) {
-          const line=fallbackLine++;
-          if(!lineMap.has(line)) lineMap.set(line,[]);
-          const text=state.tajweedEnabled&&verseTajweed
-            ?sanitizeTajweedHTML(verseTajweed)
-            :escapeHTML(verse.text_uthmani||verse.text||"");
-
-          lineMap.get(line).push({
-            html:
-              '<span class="verse-word-group" data-verse-key="'+
-              escapeHTML(key)+'">'+text+makeVerseEnd(verse)+'</span>'
-          });
-          continue;
-        }
-
         const visibleWords=words.filter(
           word=>word.char_type_name!=="end"
         );
 
+        if(!visibleWords.length) {
+          const line=fallbackLine++;
+
+          if(!lineMap.has(line)) lineMap.set(line,[]);
+
+          const text=escapeHTML(
+            verse.text_uthmani||verse.text||""
+          );
+
+          const revealed=state.revealedVerses.has(key);
+
+          lineMap.get(line).push(
+            '<span class="verse-word-group'+
+            (revealed?" revealed":"")+
+            '" data-verse-key="'+escapeHTML(key)+'">'+
+            (state.tajweedEnabled&&verse.text_uthmani_tajweed
+              ?sanitizeTajweedHTML(verse.text_uthmani_tajweed)
+              :text)+
+            makeVerseEnd(verse)+
+            "</span>"
+          );
+
+          continue;
+        }
+
         visibleWords.forEach((word,index)=>{
           const lineNumber=getWordLine(word);
           const line=lineNumber||fallbackLine;
+
           if(lineNumber) hasActualLineNumbers=true;
 
           if(!lineMap.has(line)) lineMap.set(line,[]);
 
           let html=makeWordMarkup(word,key,index);
 
-          const isLast=index===visibleWords.length-1;
-          if(isLast) html+=makeVerseEnd(verse);
+          if(index===visibleWords.length-1) {
+            html+=makeVerseEnd(verse);
+          }
 
-          lineMap.get(line).push({
-            verseKey:key,
-            html
-          });
+          lineMap.get(line).push(html);
         });
       });
 
       const firstVerse=verses[0];
       const firstVerseNumber=getVerseNumber(firstVerse);
+
       const needsBasmala=
         chapterId!==1&&
         chapterId!==9&&
         firstVerseNumber===1;
-
-      const numbers=[...lineMap.keys()];
-      const maxLine=numbers.length?Math.max(...numbers):0;
-      const minLine=numbers.length?Math.min(...numbers):1;
 
       let html="";
 
@@ -1399,24 +1309,25 @@
       html+='<div class="mushaf-lines">';
 
       if(hasActualLineNumbers) {
-        const startLine=needsBasmala?1:Math.max(1,minLine);
+        const numbers=[...lineMap.keys()];
+        const minLine=Math.min(...numbers);
+        const maxLine=Math.max(...numbers);
 
-        for(let line=startLine;line<=Math.max(maxLine,15);line++) {
-          const items=lineMap.get(line)||[];
-          const lineHTML=items.map(item=>item.html).join("");
+        for(let line=minLine;line<=maxLine;line++) {
+          const lineHTML=(lineMap.get(line)||[]).join("");
 
-          if(needsBasmala&&line===1) {
-            html+='<div class="quran-line"><div class="quran-line-content"></div></div>';
-          } else {
-            html+='<div class="quran-line" data-line="'+line+'">'+
-              '<div class="quran-line-content">'+lineHTML+"</div></div>";
-          }
+          html+='<div class="quran-line" data-line="'+line+'">'+
+            '<div class="quran-line-content">'+lineHTML+"</div>"+
+            "</div>";
         }
       } else {
-        const items=[];
-        lineMap.forEach(value=>items.push(...value));
-        html+='<div class="quran-line"><div class="quran-line-content">'+
-          items.map(item=>item.html).join("")+
+        const allItems=[];
+
+        lineMap.forEach(items=>allItems.push(...items));
+
+        html+='<div class="quran-line">'+
+          '<div class="quran-line-content">'+
+          allItems.join("")+
           "</div></div>";
       }
 
@@ -1427,10 +1338,7 @@
     function renderPage(data) {
       const verses=getArray(data,"verses");
       state.verses=verses;
-      state.selectedWord=null;
-      state.selectedVerse=null;
       state.wordMap.clear();
-      state.revealedVerses.clear();
 
       if(!verses.length) {
         mushafContent.innerHTML=
@@ -1444,15 +1352,16 @@
 
       document.getElementById("currentSurah").textContent=
         getChapterName(chapterId);
+
       document.getElementById("currentPage").textContent=
         "الصفحة "+state.page;
+
       document.getElementById("pageIndicator").textContent=
         state.page+" / 604";
 
       pageSelect.value=String(state.page);
       updateJuzDisplay(juz);
       updateSurahSelector(chapterId);
-      updateBookSpread(state.page);
 
       let html=
         '<div class="book-spread" aria-label="موضع الصفحة في المصحف المفتوح">'+
@@ -1467,7 +1376,7 @@
         '</div>';
 
       html+='<div class="memorization-note">'+
-        'اختبار الحفظ مفعل: اضغطي على رقم الآية لإظهارها، ويمكنك إظهار الآيات واحدة تلو الأخرى.'+
+        'اختبار الحفظ مفعل: اضغطي على رقم الآية لإظهارها، واحدة تلو الأخرى.'+
         '</div>';
 
       html+=renderLines(verses,chapterId);
@@ -1478,6 +1387,7 @@
         '</div>';
 
       mushafContent.innerHTML=html;
+
       mushafContent.classList.toggle(
         "memorization-mode",
         state.memorization
@@ -1492,10 +1402,11 @@
       document.getElementById("tajweedButton")
         .classList.toggle("active",state.tajweedEnabled);
 
-      attachPageEvents();
-      populateRubSelector(juz);
       updateBookSpread(state.page);
+      attachPageEvents();
+      populateRubSelector(juz,state.requestNumber);
       setAudioIndexForCurrentPage();
+      restoreSelectedWord();
     }
 
     function attachPageEvents() {
@@ -1503,20 +1414,24 @@
         button.addEventListener("click",event=>{
           event.stopPropagation();
 
-          if(state.memorization) {
-            const key=button.dataset.verseKey;
-            revealVerse(key);
-            return;
-          }
+          if(state.memorization) return;
 
           const result=state.wordMap.get(button.dataset.wordId);
-          if(result) showWordDetails(result,button);
+
+          if(result) {
+            showWordDetails(
+              result,
+              button,
+              button.dataset.wordId
+            );
+          }
         });
       });
 
       mushafContent.querySelectorAll(".verse-end").forEach(button=>{
         button.addEventListener("click",event=>{
           event.stopPropagation();
+
           const key=button.dataset.revealVerse;
 
           if(state.memorization) {
@@ -1532,6 +1447,12 @@
       state.revealedVerses.add(key);
 
       mushafContent.querySelectorAll(
+        '.qword[data-verse-key="'+CSS.escape(key)+'"]'
+      ).forEach(word=>{
+        word.classList.add("revealed");
+      });
+
+      mushafContent.querySelectorAll(
         '.verse-word-group[data-verse-key="'+CSS.escape(key)+'"]'
       ).forEach(group=>{
         group.classList.add("revealed");
@@ -1543,24 +1464,29 @@
 
     function selectVerse(key) {
       state.selectedVerse=key;
-      document.getElementById("sideContent").textContent=
-        "الآية "+key+". اختاري كلمة منها لعرض بياناتها المتاحة.";
 
-      if(state.selectedPanel==="meanings") {
-        document.getElementById("sideContent").textContent=
-          "الآية "+key+" — اضغطي على الكلمة التي تريدين معرفة ترجمتها.";
-      }
+      const messages={
+        meanings:"الآية "+key+" — اضغطي على الكلمة التي تريدين معرفة ترجمتها المتاحة.",
+        tafsir:"تم اختيار الآية "+key+". التفسير يحتاج إلى ربط مصدر معتمد قبل عرض النص.",
+        reflection:"تم اختيار الآية "+key+". الوقفات التدبرية ستظهر بعد إتمام الربط بالمصدر.",
+        actions:"تم اختيار الآية "+key+". محتوى العمل بالآيات لم يُربط بعد."
+      };
+
+      document.getElementById("sideContent").textContent=
+        messages[state.selectedPanel]||messages.meanings;
     }
 
-    function showWordDetails(result,button) {
+    function showWordDetails(result,button,wordId) {
       const {word,verseKey}=result;
 
       document.querySelectorAll(".qword.selected").forEach(item=>{
         item.classList.remove("selected");
       });
+
       button.classList.add("selected");
 
       state.selectedWord=word;
+      state.selectedWordId=wordId;
       state.selectedVerse=verseKey;
 
       const details=document.getElementById("wordDetails");
@@ -1592,19 +1518,38 @@
 
       html+='<div class="detail-unavailable">'+
         'المعنى العربي المعجمي يحتاج إلى ربط معجم عربي موثوق؛ '+
-        'لم نضع معنى غير موثق أو نستبدله بترجمة تفسيرية غير دقيقة.'+
+        'لم نضع معنى غير موثق.'+
         '</div>';
 
       information.innerHTML=html;
       details.classList.add("show");
-      details.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+      details.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+      });
 
       document.getElementById("sideContent").textContent=
         "الكلمة المختارة من الآية "+verseKey+".";
     }
 
+    function restoreSelectedWord() {
+      if(!state.selectedWordId) return;
+
+      const button=mushafContent.querySelector(
+        '.qword[data-word-id="'+CSS.escape(state.selectedWordId)+'"]'
+      );
+
+      const result=state.wordMap.get(state.selectedWordId);
+
+      if(button&&result) {
+        showWordDetails(result,button,state.selectedWordId);
+      }
+    }
+
     async function loadPage(pageNumber) {
       const page=Number(pageNumber);
+
       if(!Number.isInteger(page)||page<1||page>604) return;
 
       const request=++state.requestNumber;
@@ -1614,19 +1559,21 @@
         '<div class="loading"><span class="loading-dot"></span> جاري تحميل الصفحة '+page+'...</div>';
 
       try {
-        const [pageData]=await Promise.all([
-          fetchJSON(
-            API_BASE+"/pages/"+page+
-            "?language=ar&mushaf=5&words=true"
-          ),
-          loadTajweedPage(page)
-        ]);
+        const pageData=await fetchJSON(
+          API_BASE+"/pages/"+page+
+          "?language=ar&mushaf=5&words=true"
+        );
 
         if(request!==state.requestNumber) return;
 
         renderPage(pageData);
 
-        if(state.currentChapter!==getChapterId(state.verses[0])) {
+        const chapterId=getChapterId(state.verses[0]);
+
+        if(
+          state.currentChapter!==chapterId||
+          !state.audioReady
+        ) {
           loadSurahAudio();
         }
       } catch(error) {
@@ -1647,6 +1594,8 @@
     async function goToSurah(chapterId) {
       if(!chapterId) return;
 
+      const navigationRequest=++state.navigationRequest;
+
       mushafContent.innerHTML=
         '<div class="loading">جاري تحديد بداية السورة...</div>';
 
@@ -1656,13 +1605,19 @@
           "?language=ar&per_page=1&page=1"
         );
 
+        if(navigationRequest!==state.navigationRequest) return;
+
         const verses=getArray(data,"verses");
-        if(!verses.length||!verses[0].page_number) {
+        const firstPage=Number(verses[0]?.page_number);
+
+        if(!verses.length||!firstPage) {
           throw new Error("لم يتم العثور على الصفحة الأولى للسورة.");
         }
 
-        await loadPage(verses[0].page_number);
+        await loadPage(firstPage);
       } catch(error) {
+        if(navigationRequest!==state.navigationRequest) return;
+
         mushafContent.innerHTML=
           '<div class="error-message">تعذر الانتقال إلى السورة.<br>'+
           escapeHTML(error.message)+"</div>";
@@ -1672,11 +1627,16 @@
     async function goToJuz(juz) {
       if(!juz) return;
 
+      const navigationRequest=++state.navigationRequest;
+
       mushafContent.innerHTML=
         '<div class="loading">جاري تحديد بداية الجزء...</div>';
 
       try {
         const verses=await loadJuzData(juz);
+
+        if(navigationRequest!==state.navigationRequest) return;
+
         const first=verses.find(v=>v.page_number);
 
         if(!first) {
@@ -1685,6 +1645,8 @@
 
         await loadPage(first.page_number);
       } catch(error) {
+        if(navigationRequest!==state.navigationRequest) return;
+
         mushafContent.innerHTML=
           '<div class="error-message">تعذر الانتقال للجزء.<br>'+
           escapeHTML(error.message)+"</div>";
@@ -1693,6 +1655,8 @@
 
     async function goToRub(rub) {
       if(!rub) return;
+
+      const navigationRequest=++state.navigationRequest;
 
       mushafContent.innerHTML=
         '<div class="loading">جاري تحديد موضع الربع...</div>';
@@ -1704,8 +1668,11 @@
           verses=await fetchAllPages(
             API_BASE+"/rub/"+rub+"?language=ar"
           );
+
           state.rubCache.set(Number(rub),verses);
         }
+
+        if(navigationRequest!==state.navigationRequest) return;
 
         const first=verses.find(v=>v.page_number);
 
@@ -1715,6 +1682,8 @@
 
         await loadPage(first.page_number);
       } catch(error) {
+        if(navigationRequest!==state.navigationRequest) return;
+
         mushafContent.innerHTML=
           '<div class="error-message">تعذر الانتقال للربع.<br>'+
           escapeHTML(error.message)+"</div>";
@@ -1733,7 +1702,7 @@
 
       const messages={
         meanings:state.selectedWord
-          ?"اختاري كلمة أخرى من الآية لعرض ترجمتها المتاحة."
+          ?"اختاري كلمة من المصحف لعرض ترجمتها المتاحة."
           :"اضغطي على كلمة في المصحف لعرض بياناتها المتاحة.",
         tafsir:"التفسير يحتاج إلى ربط مصدر معتمد قبل عرض النصوص ونسبتها.",
         reflection:"الوقفات التدبرية ستُعرض بعد التحقق من وسيلة الربط بمصدر القرآن تدبر وعمل.",
@@ -1746,12 +1715,15 @@
 
     function normalizeAudioURL(url) {
       if(!url) return "";
+
       const value=String(url);
 
       if(value.startsWith("//")) return "https:"+value;
+
       if(value.startsWith("/")) {
         return "https://verses.quran.foundation"+value;
       }
+
       return value;
     }
 
@@ -1819,77 +1791,20 @@
       })).filter(file=>file.verse_key&&file.audio_url);
     }
 
-    async function loadSurahAudio() {
-      const recitationId=
-        document.getElementById("readerSelect").value;
-
-      const currentVerse=state.verses[0];
-
-      const chapterId=currentVerse
-        ?getChapterId(currentVerse)
-        :Number(surahSelect.value);
-
-      if(!recitationId||!chapterId) return;
-
-      state.audioReady=false;
-      state.audioFiles=[];
-      state.currentChapter=chapterId;
-
-      document.getElementById("audioStatus").textContent=
-        "جاري تحميل ملفات السورة...";
-
-      try {
-        const files=await fetchAllAudioPages(
-          API_BASE+"/recitations/"+
-          recitationId+"/chapters/"+chapterId
-        );
-
-        const unique=new Map();
-        files.forEach(file=>{
-          unique.set(file.verse_key,file);
-        });
-
-        state.audioFiles=[...unique.values()].sort((a,b)=>{
-          const [ac,av]=a.verse_key.split(":").map(Number);
-          const [bc,bv]=b.verse_key.split(":").map(Number);
-          return ac-bc||av-bv;
-        });
-
-        if(!state.audioFiles.length) {
-          throw new Error("لم تصل ملفات صوتية لهذه السورة.");
-        }
-
-        state.audioReady=true;
-        state.audioIndex=0;
-        state.audioRepeatRemaining=
-          Number(document.getElementById("repeatCount").value);
-
-        document.getElementById("audioStatus").textContent=
-          "تم تحميل "+state.audioFiles.length+
-          " ملفًا صوتيًا. اختاري تشغيل.";
-
-        setAudioIndexForCurrentPage();
-      } catch(error) {
-        state.audioReady=false;
-
-        document.getElementById("audioStatus").textContent=
-          "تعذر تجهيز التلاوة: "+error.message;
-      }
-    }
-
     async function fetchAllAudioPages(path) {
       let page=1;
-      let allFiles=[];
+      const allFiles=[];
       let keepGoing=true;
 
       while(keepGoing&&page<=20) {
         const separator=path.includes("?")?"&":"?";
+
         const data=await fetchJSON(
           path+separator+"per_page=50&page="+page
         );
 
         const files=extractAudioFiles(data);
-        allFiles=allFiles.concat(files);
+        allFiles.push(...files);
 
         const pagination=
           data.pagination||
@@ -1919,47 +1834,111 @@
       return allFiles;
     }
 
+    async function loadSurahAudio() {
+      const recitationId=
+        document.getElementById("readerSelect").value;
+
+      const currentVerse=state.verses[0];
+
+      const chapterId=currentVerse
+        ?getChapterId(currentVerse)
+        :Number(surahSelect.value);
+
+      if(!recitationId||!chapterId) return;
+
+      const request=++state.audioRequest;
+
+      state.audioReady=false;
+      state.audioFiles=[];
+      state.currentChapter=chapterId;
+      state.currentRecitation=recitationId;
+
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+
+      document.getElementById("playAudio").textContent="تشغيل";
+      document.getElementById("audioStatus").textContent=
+        "جاري تحميل ملفات السورة...";
+
+      try {
+        const files=await fetchAllAudioPages(
+          API_BASE+"/recitations/"+
+          recitationId+"/chapters/"+chapterId
+        );
+
+        if(request!==state.audioRequest) return;
+
+        const unique=new Map();
+
+        files.forEach(file=>{
+          unique.set(file.verse_key,file);
+        });
+
+        state.audioFiles=[...unique.values()].sort((a,b)=>{
+          const [ac,av]=a.verse_key.split(":").map(Number);
+          const [bc,bv]=b.verse_key.split(":").map(Number);
+          return ac-bc||av-bv;
+        });
+
+        if(!state.audioFiles.length) {
+          throw new Error("لم تصل ملفات صوتية لهذه السورة.");
+        }
+
+        state.audioReady=true;
+        state.audioIndex=0;
+        state.audioRepeatRemaining=state.repeatCount;
+
+        setAudioIndexForCurrentPage();
+
+        document.getElementById("audioStatus").textContent=
+          "تم تحميل "+state.audioFiles.length+
+          " ملفًا صوتيًا.";
+      } catch(error) {
+        if(request!==state.audioRequest) return;
+
+        state.audioReady=false;
+
+        document.getElementById("audioStatus").textContent=
+          "تعذر تجهيز التلاوة: "+error.message;
+      }
+    }
+
     function setAudioIndexForCurrentPage() {
       if(!state.audioFiles.length||!state.verses.length) return;
 
       const firstKey=getVerseKey(state.verses[0]);
+
       const index=state.audioFiles.findIndex(
         file=>file.verse_key===firstKey
       );
 
-      if(index>=0) state.audioIndex=index;
-    }
-
-    function highlightPlayingVerse(key) {
-      document.querySelectorAll(".quran-verse.playing")
-        .forEach(element=>element.classList.remove("playing"));
-
-      const word=document.querySelector(
-        '.qword[data-verse-key="'+CSS.escape(key)+'"]'
-      );
-
-      const group=document.querySelector(
-        '.verse-word-group[data-verse-key="'+CSS.escape(key)+'"]'
-      );
-
-      const target=word||group;
-
-      if(target) {
-        target.classList.add("playing");
-        target.scrollIntoView({
-          behavior:"smooth",
-          block:"nearest"
-        });
+      if(index>=0) {
+        state.audioIndex=index;
       }
-
-      document.querySelectorAll(".qword.playing")
-        .forEach(element=>element.classList.remove("playing"));
-
-      if(word) word.classList.add("playing");
     }
 
     function getCurrentAudioFile() {
       return state.audioFiles[state.audioIndex]||null;
+    }
+
+    function highlightPlayingVerse(key) {
+      document.querySelectorAll(".qword.playing").forEach(element=>{
+        element.classList.remove("playing");
+      });
+
+      const words=document.querySelectorAll(
+        '.qword[data-verse-key="'+CSS.escape(key)+'"]'
+      );
+
+      if(!words.length) return;
+
+      words.forEach(word=>word.classList.add("playing"));
+
+      words[0].scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+      });
     }
 
     function playCurrentAudio() {
@@ -1984,57 +1963,86 @@
         document.getElementById("audioStatus").textContent=
           "تُتلى الآية "+file.verse_key;
       }).catch(()=>{
+        document.getElementById("playAudio").textContent="تشغيل";
+
         document.getElementById("audioStatus").textContent=
           "تعذر تشغيل الملف الصوتي. حاولي مرة أخرى.";
       });
     }
 
-    function isInsideRepeatRange(file) {
-      if(state.repeatStart===null||state.repeatEnd===null) {
-        return true;
+    function getRepeatBounds() {
+      if(state.repeatRangeApplied) {
+        const chapterId=state.currentChapter;
+
+        const startIndex=state.audioFiles.findIndex(file=>
+          getChapterFromKey(file.verse_key)===chapterId&&
+          getNumberFromKey(file.verse_key)===state.repeatStart
+        );
+
+        const endIndex=state.audioFiles.findIndex(file=>
+          getChapterFromKey(file.verse_key)===chapterId&&
+          getNumberFromKey(file.verse_key)===state.repeatEnd
+        );
+
+        if(startIndex>=0&&endIndex>=startIndex) {
+          return {
+            start:startIndex,
+            end:endIndex,
+            explicit:true
+          };
+        }
       }
 
-      const number=Number(file.verse_key.split(":")[1]);
-      return number>=state.repeatStart&&number<=state.repeatEnd;
+      return {
+        start:state.audioIndex,
+        end:state.audioIndex,
+        explicit:false
+      };
+    }
+
+    function getChapterFromKey(key) {
+      return Number(String(key).split(":")[0]||0);
+    }
+
+    function getNumberFromKey(key) {
+      return Number(String(key).split(":")[1]||0);
     }
 
     function advanceAudio() {
       if(!state.audioFiles.length) return;
 
-      const next=state.audioIndex+1;
-      const nextFile=state.audioFiles[next];
+      const bounds=getRepeatBounds();
 
-      if(state.repeatStart!==null&&state.repeatEnd!==null) {
-        if(!nextFile||!isInsideRepeatRange(nextFile)) {
-          if(
-            state.audioRepeatRemaining===0||
-            state.audioRepeatRemaining>1
-          ) {
-            if(state.audioRepeatRemaining>1) {
-              state.audioRepeatRemaining--;
-            }
-
-            const startIndex=state.audioFiles.findIndex(file=>
-              Number(file.verse_key.split(":")[1])===
-              state.repeatStart
-            );
-
-            if(startIndex>=0) {
-              state.audioIndex=startIndex;
-              playCurrentAudio();
-              return;
-            }
-          }
-
-          audio.pause();
-          document.getElementById("playAudio").textContent="تشغيل";
-          document.getElementById("audioStatus").textContent=
-            "انتهى نطاق التكرار.";
-          return;
-        }
+      if(state.audioIndex<bounds.end) {
+        state.audioIndex++;
+        playCurrentAudio();
+        return;
       }
 
-      if(next>=state.audioFiles.length) {
+      if(
+        state.audioRepeatRemaining===0||
+        state.audioRepeatRemaining>1
+      ) {
+        if(state.audioRepeatRemaining>1) {
+          state.audioRepeatRemaining--;
+        }
+
+        state.audioIndex=bounds.start;
+        playCurrentAudio();
+        return;
+      }
+
+      if(bounds.explicit) {
+        audio.pause();
+        document.getElementById("playAudio").textContent="تشغيل";
+        document.getElementById("audioStatus").textContent=
+          "انتهى نطاق التكرار المحدد.";
+        return;
+      }
+
+      const nextIndex=bounds.end+1;
+
+      if(nextIndex>=state.audioFiles.length) {
         audio.pause();
         document.getElementById("playAudio").textContent="تشغيل";
         document.getElementById("audioStatus").textContent=
@@ -2042,7 +2050,8 @@
         return;
       }
 
-      state.audioIndex=next;
+      state.audioIndex=nextIndex;
+      state.audioRepeatRemaining=state.repeatCount;
       playCurrentAudio();
     }
 
@@ -2057,9 +2066,7 @@
         )
       );
 
-      state.audioRepeatRemaining=
-        Number(document.getElementById("repeatCount").value);
-
+      state.audioRepeatRemaining=state.repeatCount;
       playCurrentAudio();
     }
 
@@ -2072,18 +2079,28 @@
         document.getElementById("repeatEnd").value
       );
 
+      if(!state.audioReady) {
+        document.getElementById("audioStatus").textContent=
+          "انتظري تحميل ملفات التلاوة أولًا.";
+        return;
+      }
+
       if(!start||!end||start>end) {
         document.getElementById("audioStatus").textContent=
           "اكتبي رقم آية صحيحًا للبداية والنهاية.";
         return;
       }
 
+      const chapterId=state.currentChapter;
+
       const first=state.audioFiles.findIndex(file=>
-        Number(file.verse_key.split(":")[1])===start
+        getChapterFromKey(file.verse_key)===chapterId&&
+        getNumberFromKey(file.verse_key)===start
       );
 
       const last=state.audioFiles.findIndex(file=>
-        Number(file.verse_key.split(":")[1])===end
+        getChapterFromKey(file.verse_key)===chapterId&&
+        getNumberFromKey(file.verse_key)===end
       );
 
       if(first<0||last<0||first>last) {
@@ -2094,9 +2111,12 @@
 
       state.repeatStart=start;
       state.repeatEnd=end;
+      state.repeatRangeApplied=true;
       state.audioIndex=first;
-      state.audioRepeatRemaining=
-        Number(document.getElementById("repeatCount").value);
+      state.audioRepeatRemaining=state.repeatCount;
+
+      audio.pause();
+      document.getElementById("playAudio").textContent="تشغيل";
 
       document.getElementById("audioStatus").textContent=
         "تم تحديد التكرار من الآية "+start+
@@ -2134,22 +2154,40 @@
     document.getElementById("memorizationButton")
       .addEventListener("click",()=>{
         state.memorization=!state.memorization;
-        state.revealedVerses.clear();
-
-        mushafContent.classList.toggle(
-          "memorization-mode",
-          state.memorization
-        );
-
-        document.getElementById("memorizationButton")
-          .classList.toggle("active",state.memorization);
 
         if(state.memorization) {
+          state.revealedVerses.clear();
+
+          mushafContent.querySelectorAll(".qword.revealed")
+            .forEach(word=>word.classList.remove("revealed"));
+
+          mushafContent.querySelectorAll(".verse-word-group.revealed")
+            .forEach(group=>group.classList.remove("revealed"));
+
+          mushafContent.classList.add("memorization-mode");
+
+          document.getElementById("memorizationButton")
+            .textContent="إنهاء الاختبار";
+
+          document.getElementById("memorizationButton")
+            .classList.add("active");
+
           document.getElementById("sideContent").textContent=
             "اختبار الحفظ مفعل. اضغطي على رقم الآية لإظهار نصها.";
         } else {
-          mushafContent.querySelectorAll(".revealed")
-            .forEach(element=>element.classList.remove("revealed"));
+          mushafContent.classList.remove("memorization-mode");
+
+          mushafContent.querySelectorAll(".qword")
+            .forEach(word=>word.classList.add("revealed"));
+
+          mushafContent.querySelectorAll(".verse-word-group")
+            .forEach(group=>group.classList.add("revealed"));
+
+          document.getElementById("memorizationButton")
+            .textContent="اختبر حفظك";
+
+          document.getElementById("memorizationButton")
+            .classList.remove("active");
 
           document.getElementById("sideContent").textContent=
             "تم إنهاء اختبار الحفظ وإظهار نص الصفحة كاملًا.";
@@ -2163,9 +2201,16 @@
         document.getElementById("tajweedButton")
           .classList.toggle("active",state.tajweedEnabled);
 
-        if(state.verses.length) {
-          renderPage({verses:state.verses});
-        }
+        /*
+         * تحديث الكلمات الموجودة مباشرة دون إعادة رسم الصفحة،
+         * حتى لا نفقد حالة الحفظ أو الكلمة المختارة.
+         */
+        mushafContent.querySelectorAll(".qword").forEach(button=>{
+          const result=state.wordMap.get(button.dataset.wordId);
+          if(!result) return;
+
+          button.innerHTML=getWordText(result.word);
+        });
       });
 
     document.getElementById("legendButton")
@@ -2175,7 +2220,9 @@
       });
 
     document.getElementById("readerSelect")
-      .addEventListener("change",loadSurahAudio);
+      .addEventListener("change",()=>{
+        loadSurahAudio();
+      });
 
     document.getElementById("playAudio")
       .addEventListener("click",()=>{
@@ -2211,6 +2258,7 @@
       .addEventListener("input",event=>{
         const value=Number(event.target.value);
         audio.volume=value;
+
         document.getElementById("volumeValue").textContent=
           Math.round(value*100)+"%";
       });
@@ -2233,6 +2281,10 @@
     audio.addEventListener("play",()=>{
       const file=getCurrentAudioFile();
       if(file) highlightPlayingVerse(file.verse_key);
+    });
+
+    audio.addEventListener("pause",()=>{
+      document.getElementById("playAudio").textContent="تشغيل";
     });
 
     document.getElementById("audioProgress")
