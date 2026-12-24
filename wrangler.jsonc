@@ -7,5 +7,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "awab-db",
+      "database_id": "d87d7d86-3e40-44b7-bd3b-35a2f9e05b67"
+    }
+  ]
 }
